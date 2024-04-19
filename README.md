@@ -10,7 +10,7 @@ It has multiple features such as separate accounts for members and administrator
 ## Code of Conduct
 Please check out our [Code of  Conduct](https://github.com/Djkcool/OneLib/blob/main/CODE_OF_CONDUCT.md) for details on our code of conduct.
 
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](code_of_conduct.md)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](https://github.com/Djkcool/OneLib/blob/main/CODE_OF_CONDUCT.md)
 
 ## Contributing
 Please check out [CONTRIBUTING.md](https://github.com/Djkcool/OneLib/blob/main/CONTRIBUTING.md) for details on how to contribute to this project, **before submitting a pull request or creating an issue**.
