@@ -20,7 +20,7 @@ Please check out [CONTRIBUTING.md](https://github.com/Djkcool/OneLib/blob/main/C
 We use [SemVer](http://semver.org/) for versioning. For the versions available, check out the [releases on this repository](https://github.com/Djkcool/OneLib/releases).
 
 ## License
-This script uses the [MIT License](https://choosealicense.com/licenses/mit/) - Check out the [LICENSE](https://github.com/Djkcool/OneLib/blob/main/LICENSE) file for details.
+This program uses the [MIT License](https://choosealicense.com/licenses/mit/) - Check out the [LICENSE](https://github.com/Djkcool/OneLib/blob/main/LICENSE) file for details.
 
 ## Authors
 * [**Djkcool**](https://github.com/Djkcool) - *Initial work*
