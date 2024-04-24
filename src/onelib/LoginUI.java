@@ -37,6 +37,7 @@ public class LoginUI extends javax.swing.JFrame {
         UserPasswordField = new javax.swing.JPasswordField();
         LogInButton = new javax.swing.JButton();
         CreateAccountButton = new javax.swing.JButton();
+        HelpButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib Login");
@@ -48,7 +49,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridwidth = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(43, 96, 0, 89);
         getContentPane().add(LogoLabel, gridBagConstraints);
@@ -84,7 +85,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.gridwidth = 5;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.ipadx = 143;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
@@ -96,7 +97,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.gridwidth = 5;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.ipadx = 143;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
@@ -129,7 +130,22 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 108, 0);
         getContentPane().add(CreateAccountButton, gridBagConstraints);
 
-        setSize(new java.awt.Dimension(559, 322));
+        HelpButton.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpButton.setText("?");
+        HelpButton.setToolTipText("Help - Opens help pop-up for this page");
+        HelpButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpButtonActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(HelpButton, gridBagConstraints);
+
+        setSize(new java.awt.Dimension(559, 348));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
@@ -140,6 +156,10 @@ public class LoginUI extends javax.swing.JFrame {
     private void CreateAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccountButtonActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_CreateAccountButtonActionPerformed
+
+    private void HelpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_HelpButtonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -178,6 +198,7 @@ public class LoginUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton CreateAccountButton;
+    private javax.swing.JButton HelpButton;
     private javax.swing.JButton LogInButton;
     private javax.swing.JLabel LogoLabel;
     private javax.swing.JLabel PasswordLabel;
