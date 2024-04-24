@@ -31,6 +31,7 @@ public class LoginUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         LogoLabel = new javax.swing.JLabel();
+        LogoSeparatorLabel = new javax.swing.JLabel();
         UsernameLabel = new javax.swing.JLabel();
         PasswordLabel = new javax.swing.JLabel();
         UsernameTextField = new javax.swing.JTextField();
@@ -53,6 +54,12 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(43, 96, 0, 89);
         getContentPane().add(LogoLabel, gridBagConstraints);
+
+        LogoSeparatorLabel.setText(" ");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
+        getContentPane().add(LogoSeparatorLabel, gridBagConstraints);
 
         UsernameLabel.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         UsernameLabel.setForeground(new java.awt.Color(200, 200, 200));
@@ -201,6 +208,7 @@ public class LoginUI extends javax.swing.JFrame {
     private javax.swing.JButton HelpButton;
     private javax.swing.JButton LogInButton;
     private javax.swing.JLabel LogoLabel;
+    private javax.swing.JLabel LogoSeparatorLabel;
     private javax.swing.JLabel PasswordLabel;
     private javax.swing.JPasswordField UserPasswordField;
     private javax.swing.JLabel UsernameLabel;
