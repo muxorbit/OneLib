@@ -30,15 +30,15 @@ public class LoginUI extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        LogoLabel = new javax.swing.JLabel();
-        LogoSeparatorLabel = new javax.swing.JLabel();
-        UsernameLabel = new javax.swing.JLabel();
-        PasswordLabel = new javax.swing.JLabel();
-        UsernameTextField = new javax.swing.JTextField();
-        UserPasswordField = new javax.swing.JPasswordField();
-        LogInButton = new javax.swing.JButton();
-        CreateAccountButton = new javax.swing.JButton();
-        HelpButton = new javax.swing.JButton();
+        LogoLbl = new javax.swing.JLabel();
+        LogoSeparatorLbl = new javax.swing.JLabel();
+        UsernameLbl = new javax.swing.JLabel();
+        PasswordLbl = new javax.swing.JLabel();
+        UsernameTextFld = new javax.swing.JTextField();
+        UserPasswordFld = new javax.swing.JPasswordField();
+        LogInBtn = new javax.swing.JButton();
+        CreateAccountBtn = new javax.swing.JButton();
+        HelpBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib Login");
@@ -46,47 +46,47 @@ public class LoginUI extends javax.swing.JFrame {
         setPreferredSize(new java.awt.Dimension(1280, 720));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        LogoLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/onelib/SmallLogoName.png"))); // NOI18N
+        LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/onelib/SmallLogoName.png"))); // NOI18N
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.gridwidth = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(43, 96, 0, 89);
-        getContentPane().add(LogoLabel, gridBagConstraints);
+        getContentPane().add(LogoLbl, gridBagConstraints);
 
-        LogoSeparatorLabel.setText(" ");
+        LogoSeparatorLbl.setText(" ");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
-        getContentPane().add(LogoSeparatorLabel, gridBagConstraints);
+        getContentPane().add(LogoSeparatorLbl, gridBagConstraints);
 
-        UsernameLabel.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsernameLabel.setForeground(new java.awt.Color(200, 200, 200));
-        UsernameLabel.setText("Username:");
+        UsernameLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsernameLbl.setForeground(new java.awt.Color(200, 200, 200));
+        UsernameLbl.setText("Username:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(15, 156, 0, 0);
-        getContentPane().add(UsernameLabel, gridBagConstraints);
+        getContentPane().add(UsernameLbl, gridBagConstraints);
 
-        PasswordLabel.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        PasswordLabel.setForeground(new java.awt.Color(200, 200, 200));
-        PasswordLabel.setText("Password:");
+        PasswordLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        PasswordLbl.setForeground(new java.awt.Color(200, 200, 200));
+        PasswordLbl.setText("Password:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.ipadx = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(9, 156, 0, 0);
-        getContentPane().add(PasswordLabel, gridBagConstraints);
+        getContentPane().add(PasswordLbl, gridBagConstraints);
 
-        UsernameTextField.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsernameTextField.setToolTipText("Enter username here");
-        UsernameTextField.addActionListener(new java.awt.event.ActionListener() {
+        UsernameTextFld.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsernameTextFld.setToolTipText("Enter username here");
+        UsernameTextFld.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                UsernameTextFieldActionPerformed(evt);
+                UsernameTextFldActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -97,10 +97,10 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.ipadx = 143;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(12, 6, 0, 0);
-        getContentPane().add(UsernameTextField, gridBagConstraints);
+        getContentPane().add(UsernameTextFld, gridBagConstraints);
 
-        UserPasswordField.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UserPasswordField.setToolTipText("Enter password here");
+        UserPasswordFld.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UserPasswordFld.setToolTipText("Enter password here");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -109,11 +109,11 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.ipadx = 143;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
-        getContentPane().add(UserPasswordField, gridBagConstraints);
+        getContentPane().add(UserPasswordFld, gridBagConstraints);
 
-        LogInButton.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        LogInButton.setText("Log In");
-        LogInButton.setToolTipText("Enter password & username then press this button to log in.");
+        LogInBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        LogInBtn.setText("Log In");
+        LogInBtn.setToolTipText("Enter password & username then press this button to log in.");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -121,13 +121,13 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.ipadx = 40;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 156, 108, 0);
-        getContentPane().add(LogInButton, gridBagConstraints);
+        getContentPane().add(LogInBtn, gridBagConstraints);
 
-        CreateAccountButton.setText("Create Account");
-        CreateAccountButton.setToolTipText("Enter username and password and then click this button to create an account if it doesn't exist yet.");
-        CreateAccountButton.addActionListener(new java.awt.event.ActionListener() {
+        CreateAccountBtn.setText("Create Account");
+        CreateAccountBtn.setToolTipText("Enter username and password and then click this button to create an account if it doesn't exist yet.");
+        CreateAccountBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                CreateAccountButtonActionPerformed(evt);
+                CreateAccountBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -135,14 +135,14 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 108, 0);
-        getContentPane().add(CreateAccountButton, gridBagConstraints);
+        getContentPane().add(CreateAccountBtn, gridBagConstraints);
 
-        HelpButton.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HelpButton.setText("?");
-        HelpButton.setToolTipText("Help - Opens help pop-up for this page");
-        HelpButton.addActionListener(new java.awt.event.ActionListener() {
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Help - Opens help pop-up for this page");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                HelpButtonActionPerformed(evt);
+                HelpBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -150,23 +150,23 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 6;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
-        getContentPane().add(HelpButton, gridBagConstraints);
+        getContentPane().add(HelpBtn, gridBagConstraints);
 
         setSize(new java.awt.Dimension(559, 348));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void UsernameTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsernameTextFieldActionPerformed
+    private void UsernameTextFldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsernameTextFldActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_UsernameTextFieldActionPerformed
+    }//GEN-LAST:event_UsernameTextFldActionPerformed
 
-    private void CreateAccountButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccountButtonActionPerformed
+    private void CreateAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccountBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_CreateAccountButtonActionPerformed
+    }//GEN-LAST:event_CreateAccountBtnActionPerformed
 
-    private void HelpButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpButtonActionPerformed
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_HelpButtonActionPerformed
+    }//GEN-LAST:event_HelpBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -204,14 +204,14 @@ public class LoginUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton CreateAccountButton;
-    private javax.swing.JButton HelpButton;
-    private javax.swing.JButton LogInButton;
-    private javax.swing.JLabel LogoLabel;
-    private javax.swing.JLabel LogoSeparatorLabel;
-    private javax.swing.JLabel PasswordLabel;
-    private javax.swing.JPasswordField UserPasswordField;
-    private javax.swing.JLabel UsernameLabel;
-    private javax.swing.JTextField UsernameTextField;
+    private javax.swing.JButton CreateAccountBtn;
+    private javax.swing.JButton HelpBtn;
+    private javax.swing.JButton LogInBtn;
+    private javax.swing.JLabel LogoLbl;
+    private javax.swing.JLabel LogoSeparatorLbl;
+    private javax.swing.JLabel PasswordLbl;
+    private javax.swing.JPasswordField UserPasswordFld;
+    private javax.swing.JLabel UsernameLbl;
+    private javax.swing.JTextField UsernameTextFld;
     // End of variables declaration//GEN-END:variables
 }
