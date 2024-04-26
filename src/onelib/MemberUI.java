@@ -15,6 +15,7 @@ public class MemberUI extends javax.swing.JFrame {
      */
     public MemberUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
     }
 
     /**
@@ -25,19 +26,125 @@ public class MemberUI extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
+
+        WelcomeLbl = new javax.swing.JLabel();
+        ManageBooksBtn = new javax.swing.JButton();
+        ManageAccountBtn = new javax.swing.JButton();
+        StatsHistoryBtn = new javax.swing.JButton();
+        SignOutBtn = new javax.swing.JButton();
+        HelpBtn = new javax.swing.JButton();
+        NotificationScrlPn = new javax.swing.JScrollPane();
+        NotificationTxtA = new javax.swing.JTextArea();
+        NotificationHeadingLbl = new javax.swing.JLabel();
+        SpacerLbl = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        WelcomeLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        WelcomeLbl.setForeground(new java.awt.Color(66, 159, 175));
+        WelcomeLbl.setText("Welcome Member!");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(WelcomeLbl, gridBagConstraints);
+
+        ManageBooksBtn.setBackground(new java.awt.Color(67, 175, 134));
+        ManageBooksBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ManageBooksBtn.setText("Manage Books");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(ManageBooksBtn, gridBagConstraints);
+
+        ManageAccountBtn.setBackground(new java.awt.Color(67, 175, 90));
+        ManageAccountBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ManageAccountBtn.setText("Manage Account");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(ManageAccountBtn, gridBagConstraints);
+
+        StatsHistoryBtn.setBackground(new java.awt.Color(40, 166, 10));
+        StatsHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        StatsHistoryBtn.setText("Statistics and History");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(StatsHistoryBtn, gridBagConstraints);
+
+        SignOutBtn.setBackground(new java.awt.Color(165, 22, 11));
+        SignOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SignOutBtn.setText("Sign out");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(SignOutBtn, gridBagConstraints);
+
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setText("?");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 7;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHEAST;
+        getContentPane().add(HelpBtn, gridBagConstraints);
+
+        NotificationScrlPn.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        NotificationScrlPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+
+        NotificationTxtA.setEditable(false);
+        NotificationTxtA.setColumns(20);
+        NotificationTxtA.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        NotificationTxtA.setRows(5);
+        NotificationScrlPn.setViewportView(NotificationTxtA);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 6;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridheight = 5;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipadx = 175;
+        gridBagConstraints.ipady = 237;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        getContentPane().add(NotificationScrlPn, gridBagConstraints);
+
+        NotificationHeadingLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 14)); // NOI18N
+        NotificationHeadingLbl.setForeground(new java.awt.Color(66, 159, 175));
+        NotificationHeadingLbl.setText("Notifications:");
+        NotificationHeadingLbl.setToolTipText("");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 6;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        getContentPane().add(NotificationHeadingLbl, gridBagConstraints);
+
+        SpacerLbl.setText("     ");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 3;
+        getContentPane().add(SpacerLbl, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -78,5 +185,15 @@ public class MemberUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton HelpBtn;
+    private javax.swing.JButton ManageAccountBtn;
+    private javax.swing.JButton ManageBooksBtn;
+    private javax.swing.JLabel NotificationHeadingLbl;
+    private javax.swing.JScrollPane NotificationScrlPn;
+    private javax.swing.JTextArea NotificationTxtA;
+    private javax.swing.JButton SignOutBtn;
+    private javax.swing.JLabel SpacerLbl;
+    private javax.swing.JButton StatsHistoryBtn;
+    private javax.swing.JLabel WelcomeLbl;
     // End of variables declaration//GEN-END:variables
 }
