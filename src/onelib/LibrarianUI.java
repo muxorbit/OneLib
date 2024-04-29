@@ -42,21 +42,52 @@ public class LibrarianUI extends javax.swing.JFrame {
         WelcomeLbl.setForeground(new java.awt.Color(66, 159, 175));
         WelcomeLbl.setText("Welcome Librarian!");
 
+        ManageBooksBtn.setBackground(new java.awt.Color(67, 175, 134));
+        ManageBooksBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ManageBooksBtn.setForeground(new java.awt.Color(225, 225, 225));
         ManageBooksBtn.setText("Manage Books");
+        ManageBooksBtn.setPreferredSize(new java.awt.Dimension(129, 23));
 
+        ManageMembersBtn.setBackground(new java.awt.Color(67, 175, 90));
+        ManageMembersBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ManageMembersBtn.setForeground(new java.awt.Color(225, 225, 225));
         ManageMembersBtn.setText("Manage Members");
+        ManageMembersBtn.setPreferredSize(new java.awt.Dimension(129, 23));
 
+        ViewRequestsBtn.setBackground(new java.awt.Color(40, 166, 10));
+        ViewRequestsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ViewRequestsBtn.setForeground(new java.awt.Color(225, 225, 225));
         ViewRequestsBtn.setText("View Requests");
+        ViewRequestsBtn.setPreferredSize(new java.awt.Dimension(129, 23));
 
+        SignOutBtn.setBackground(new java.awt.Color(165, 22, 11));
+        SignOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SignOutBtn.setForeground(new java.awt.Color(225, 225, 225));
         SignOutBtn.setText("Sign Out");
+        SignOutBtn.setPreferredSize(new java.awt.Dimension(129, 23));
 
+        ViewStatsBtn.setBackground(new java.awt.Color(67, 141, 175));
+        ViewStatsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ViewStatsBtn.setForeground(new java.awt.Color(225, 225, 225));
         ViewStatsBtn.setText("View Statistics");
+        ViewStatsBtn.setPreferredSize(new java.awt.Dimension(129, 23));
 
+        ViewHistoryBtn.setBackground(new java.awt.Color(14, 109, 152));
+        ViewHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ViewHistoryBtn.setForeground(new java.awt.Color(225, 225, 225));
         ViewHistoryBtn.setText("View History");
+        ViewHistoryBtn.setPreferredSize(new java.awt.Dimension(129, 23));
 
+        UpdateCredsBtn.setBackground(new java.awt.Color(14, 90, 151));
+        UpdateCredsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UpdateCredsBtn.setForeground(new java.awt.Color(225, 225, 225));
         UpdateCredsBtn.setText("Update Credentials");
 
+        HelpBtn.setBackground(new java.awt.Color(14, 66, 150));
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("? - Help");
+        HelpBtn.setPreferredSize(new java.awt.Dimension(129, 23));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -67,22 +98,22 @@ public class LibrarianUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(WelcomeLbl)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(ManageBooksBtn)
+                        .addComponent(ManageBooksBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(ViewStatsBtn))
+                        .addComponent(ViewStatsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(ManageMembersBtn)
+                        .addComponent(ManageMembersBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(ViewHistoryBtn))
+                        .addComponent(ViewHistoryBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(ViewRequestsBtn)
+                        .addComponent(ViewRequestsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(UpdateCredsBtn))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(SignOutBtn)
+                        .addComponent(SignOutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(HelpBtn)))
-                .addContainerGap(153, Short.MAX_VALUE))
+                        .addComponent(HelpBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(130, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -91,20 +122,20 @@ public class LibrarianUI extends javax.swing.JFrame {
                 .addComponent(WelcomeLbl)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ManageBooksBtn)
-                    .addComponent(ViewStatsBtn))
+                    .addComponent(ManageBooksBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ViewStatsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ManageMembersBtn)
-                    .addComponent(ViewHistoryBtn))
+                    .addComponent(ManageMembersBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ViewHistoryBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ViewRequestsBtn)
+                    .addComponent(ViewRequestsBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(UpdateCredsBtn))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(SignOutBtn)
-                    .addComponent(HelpBtn))
+                    .addComponent(SignOutBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(HelpBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(141, Short.MAX_VALUE))
         );
 
