@@ -27,6 +27,14 @@ public class LibrarianUI extends javax.swing.JFrame {
     private void initComponents() {
 
         WelcomeLbl = new javax.swing.JLabel();
+        ManageBooksBtn = new javax.swing.JButton();
+        ManageMembersBtn = new javax.swing.JButton();
+        ViewRequestsBtn = new javax.swing.JButton();
+        SignOutBtn = new javax.swing.JButton();
+        ViewStatsBtn = new javax.swing.JButton();
+        ViewHistoryBtn = new javax.swing.JButton();
+        UpdateCredsBtn = new javax.swing.JButton();
+        HelpBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -34,21 +42,70 @@ public class LibrarianUI extends javax.swing.JFrame {
         WelcomeLbl.setForeground(new java.awt.Color(66, 159, 175));
         WelcomeLbl.setText("Welcome Librarian!");
 
+        ManageBooksBtn.setText("Manage Books");
+
+        ManageMembersBtn.setText("Manage Members");
+
+        ViewRequestsBtn.setText("View Requests");
+
+        SignOutBtn.setText("Sign Out");
+
+        ViewStatsBtn.setText("View Statistics");
+
+        ViewHistoryBtn.setText("View History");
+
+        UpdateCredsBtn.setText("Update Credentials");
+
+        HelpBtn.setText("? - Help");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(WelcomeLbl)
-                .addContainerGap(233, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(WelcomeLbl)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(ManageBooksBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(ViewStatsBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(ManageMembersBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(ViewHistoryBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(ViewRequestsBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(UpdateCredsBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(SignOutBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(HelpBtn)))
+                .addContainerGap(153, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(WelcomeLbl)
-                .addContainerGap(269, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ManageBooksBtn)
+                    .addComponent(ViewStatsBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ManageMembersBtn)
+                    .addComponent(ViewHistoryBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ViewRequestsBtn)
+                    .addComponent(UpdateCredsBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(SignOutBtn)
+                    .addComponent(HelpBtn))
+                .addContainerGap(141, Short.MAX_VALUE))
         );
 
         pack();
@@ -90,6 +147,14 @@ public class LibrarianUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton HelpBtn;
+    private javax.swing.JButton ManageBooksBtn;
+    private javax.swing.JButton ManageMembersBtn;
+    private javax.swing.JButton SignOutBtn;
+    private javax.swing.JButton UpdateCredsBtn;
+    private javax.swing.JButton ViewHistoryBtn;
+    private javax.swing.JButton ViewRequestsBtn;
+    private javax.swing.JButton ViewStatsBtn;
     private javax.swing.JLabel WelcomeLbl;
     // End of variables declaration//GEN-END:variables
 }

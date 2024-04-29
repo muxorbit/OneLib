@@ -23,10 +23,32 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
+          <Group type="102" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="WelcomeLbl" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="233" max="32767" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="WelcomeLbl" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="ManageBooksBtn" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="ViewStatsBtn" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="ManageMembersBtn" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="ViewHistoryBtn" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="ViewRequestsBtn" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="UpdateCredsBtn" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="SignOutBtn" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="HelpBtn" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace pref="153" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -35,7 +57,27 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Component id="WelcomeLbl" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="269" max="32767" attributes="0"/>
+              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="ManageBooksBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="ViewStatsBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="ManageMembersBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="ViewHistoryBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="ViewRequestsBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="UpdateCredsBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="SignOutBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="HelpBtn" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace pref="141" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -50,6 +92,46 @@
           <Color blue="af" green="9f" red="42" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Welcome Librarian!"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="ManageBooksBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Manage Books"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="ManageMembersBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Manage Members"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="ViewRequestsBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="View Requests"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="SignOutBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Sign Out"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="ViewStatsBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="View Statistics"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="ViewHistoryBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="View History"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="UpdateCredsBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Update Credentials"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="HelpBtn">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="? - Help"/>
       </Properties>
     </Component>
   </SubComponents>
