@@ -2,8 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package onelib;
+package main;
 
+import member.MemberUI;
+import librarian.LibrarianUI;
 import java.awt.Color;
 import javax.swing.JFrame;
 
@@ -44,10 +46,9 @@ public class LoginUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Login");
         setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        setPreferredSize(new java.awt.Dimension(1280, 720));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/onelib/SmallLogoName.png"))); // NOI18N
+        LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/SmallLogoName.png"))); // NOI18N
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
