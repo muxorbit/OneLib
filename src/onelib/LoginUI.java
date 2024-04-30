@@ -188,6 +188,7 @@ public class LoginUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         String[] args = new String[] {""};
         MemberUI.main(args);
+        //LibrarianUI.main(args);
         this.setVisible(false); // Temp close
         //this.dispose(); // Perma close
     }//GEN-LAST:event_LogInBtnActionPerformed

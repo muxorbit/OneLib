@@ -18,7 +18,6 @@ public class MemberUI extends javax.swing.JFrame {
     public MemberUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
 
     /**
@@ -42,7 +41,8 @@ public class MemberUI extends javax.swing.JFrame {
         NotificationHeadingLbl = new javax.swing.JLabel();
         SpacerLbl = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("OneLib - Member Page");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         WelcomeLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
