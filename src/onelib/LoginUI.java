@@ -5,6 +5,7 @@
 package onelib;
 
 import java.awt.Color;
+import javax.swing.JFrame;
 
 /**
  *
@@ -18,8 +19,9 @@ public class LoginUI extends javax.swing.JFrame {
     public LoginUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -114,6 +116,11 @@ public class LoginUI extends javax.swing.JFrame {
         LogInBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         LogInBtn.setText("Log In");
         LogInBtn.setToolTipText("Enter password & username then press this button to log in.");
+        LogInBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LogInBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -167,6 +174,13 @@ public class LoginUI extends javax.swing.JFrame {
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void LogInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogInBtnActionPerformed
+        // TODO add your handling code here:
+        String[] args = new String[] {""};
+        MemberUI.main(args);
+        this.setVisible(false);
+    }//GEN-LAST:event_LogInBtnActionPerformed
 
     /**
      * @param args the command line arguments
