@@ -15,6 +15,7 @@ public class LibrarianUI extends javax.swing.JFrame {
      */
     public LibrarianUI() {
         initComponents();
+        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
     }
 
     /**
