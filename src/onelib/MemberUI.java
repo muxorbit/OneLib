@@ -41,7 +41,7 @@ public class MemberUI extends javax.swing.JFrame {
         NotificationHeadingLbl = new javax.swing.JLabel();
         SpacerLbl = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Member Page");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 

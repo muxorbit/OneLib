@@ -41,7 +41,7 @@ public class LoginUI extends javax.swing.JFrame {
         CreateAccountBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Login");
         setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         setPreferredSize(new java.awt.Dimension(1280, 720));
@@ -185,10 +185,14 @@ public class LoginUI extends javax.swing.JFrame {
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void LogInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogInBtnActionPerformed
-        // TODO add your handling code here:
-        String[] args = new String[] {""};
-        MemberUI.main(args);
+        // Call with main
+        //String[] args = new String[] {""};
+        //MemberUI.main(args);
         //LibrarianUI.main(args);
+        MemberUI memberUI = new MemberUI();
+        memberUI.setVisible(true);
+        //LibrarianUI librarianUI = new LibrarianUI();
+        //librarianUI.setVisible(true);
         this.setVisible(false); // Temp close
         //this.dispose(); // Perma close
     }//GEN-LAST:event_LogInBtnActionPerformed

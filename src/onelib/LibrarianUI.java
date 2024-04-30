@@ -41,7 +41,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         NotificationsTxtA = new javax.swing.JTextArea();
         NotificationsHeadingLbl = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Librarian Page");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
