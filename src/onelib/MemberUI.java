@@ -4,6 +4,8 @@
  */
 package onelib;
 
+import javax.swing.JFrame;
+
 /**
  *
  * @author djkpr
@@ -16,6 +18,7 @@ public class MemberUI extends javax.swing.JFrame {
     public MemberUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
 
     /**
