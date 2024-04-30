@@ -58,8 +58,13 @@ public class MemberUI extends javax.swing.JFrame {
 
         ManageBooksBtn.setBackground(new java.awt.Color(67, 175, 134));
         ManageBooksBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        ManageBooksBtn.setForeground(new java.awt.Color(225, 225, 225));
+        ManageBooksBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageBooksBtn.setText("Manage Books");
+        ManageBooksBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ManageBooksBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -72,7 +77,7 @@ public class MemberUI extends javax.swing.JFrame {
 
         ManageAccountBtn.setBackground(new java.awt.Color(67, 175, 90));
         ManageAccountBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        ManageAccountBtn.setForeground(new java.awt.Color(225, 225, 225));
+        ManageAccountBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageAccountBtn.setText("Manage Account");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -86,7 +91,7 @@ public class MemberUI extends javax.swing.JFrame {
 
         StatsHistoryBtn.setBackground(new java.awt.Color(40, 166, 10));
         StatsHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        StatsHistoryBtn.setForeground(new java.awt.Color(225, 225, 225));
+        StatsHistoryBtn.setForeground(new java.awt.Color(50, 50, 50));
         StatsHistoryBtn.setText("Statistics and History");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -112,7 +117,9 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(SignOutBtn, gridBagConstraints);
 
+        HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
@@ -124,6 +131,7 @@ public class MemberUI extends javax.swing.JFrame {
         NotificationScrlPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
         NotificationTxtA.setEditable(false);
+        NotificationTxtA.setBackground(new java.awt.Color(50, 50, 50));
         NotificationTxtA.setColumns(20);
         NotificationTxtA.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         NotificationTxtA.setRows(5);
@@ -133,10 +141,9 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.gridx = 6;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.gridheight = 5;
+        gridBagConstraints.gridheight = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.ipadx = 100;
-        gridBagConstraints.ipady = 237;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
@@ -160,6 +167,10 @@ public class MemberUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void ManageBooksBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageBooksBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ManageBooksBtnActionPerformed
 
     /**
      * @param args the command line arguments
