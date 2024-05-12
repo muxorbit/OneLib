@@ -4,8 +4,8 @@
  */
 package main;
 
-import member.MemberUI;
-import librarian.LibrarianUI;
+import member.*;
+import librarian.*;
 import java.awt.Color;
 import javax.swing.JFrame;
 
@@ -190,10 +190,16 @@ public class LoginUI extends javax.swing.JFrame {
         //String[] args = new String[] {""};
         //MemberUI.main(args);
         //LibrarianUI.main(args);
-        MemberUI memberUI = new MemberUI();
-        memberUI.setVisible(true);
+        
+        //MemberUI memberUI = new MemberUI();
+        //memberUI.setVisible(true);
+        
+        ManageBooksUI manageBooksUI = new ManageBooksUI();
+        manageBooksUI.setVisible(true);
+        
         //LibrarianUI librarianUI = new LibrarianUI();
         //librarianUI.setVisible(true);
+        
         this.setVisible(false); // Temp close
         //this.dispose(); // Perma close
     }//GEN-LAST:event_LogInBtnActionPerformed
