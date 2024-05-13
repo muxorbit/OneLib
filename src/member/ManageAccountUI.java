@@ -27,8 +27,12 @@ public class ManageAccountUI extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
+        HelpBtn = new javax.swing.JButton();
+        DeleteAccBtn = new javax.swing.JButton();
+        SeparatorLbl = new javax.swing.JLabel();
         FullNameLbl = new javax.swing.JLabel();
         FullNameTxtf = new javax.swing.JTextField();
         FullNameSaveBtn = new javax.swing.JButton();
@@ -49,121 +53,32 @@ public class ManageAccountUI extends javax.swing.JFrame {
         PasswordUpdateBtn = new javax.swing.JButton();
         NewPasswordLbl = new javax.swing.JLabel();
         NewPasswordPf = new javax.swing.JPasswordField();
-        HelpBtn = new javax.swing.JButton();
-        DeleteAccBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Account");
+        getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
         TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
         TitleLbl.setText("Manage Account:");
-
-        FullNameLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        FullNameLbl.setForeground(new java.awt.Color(225, 225, 225));
-        FullNameLbl.setText("Full Name:");
-        FullNameLbl.setToolTipText("");
-
-        FullNameTxtf.setBackground(new java.awt.Color(50, 50, 50));
-        FullNameTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        FullNameTxtf.setForeground(new java.awt.Color(225, 225, 225));
-        FullNameTxtf.setText("Name Surname");
-        FullNameTxtf.setToolTipText("Full name goes here - Edit the text here and press the save button to update your full name");
-
-        FullNameSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
-        FullNameSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        FullNameSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
-        FullNameSaveBtn.setText("Save");
-
-        DOBLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        DOBLbl.setForeground(new java.awt.Color(225, 225, 225));
-        DOBLbl.setText("Date of Birth:");
-        DOBLbl.setToolTipText("");
-
-        DOBTxtf.setBackground(new java.awt.Color(50, 50, 50));
-        DOBTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        DOBTxtf.setForeground(new java.awt.Color(225, 225, 225));
-        DOBTxtf.setText("dd/mm/yyyy");
-        DOBTxtf.setToolTipText("Enter date of birth here - Format: dd/mm/yyyy - Edit the text here and press save button to update date of birth");
-
-        DPBSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
-        DPBSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        DPBSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
-        DPBSaveBtn.setText("Save");
-
-        IDNumberbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        IDNumberbl.setForeground(new java.awt.Color(225, 225, 225));
-        IDNumberbl.setText("ID Number:");
-
-        IDNumberTxtf.setEditable(false);
-        IDNumberTxtf.setBackground(new java.awt.Color(30, 30, 30));
-        IDNumberTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        IDNumberTxtf.setForeground(new java.awt.Color(225, 225, 225));
-        IDNumberTxtf.setText("*************");
-        IDNumberTxtf.setToolTipText("Your ID Number is here, it cannot be edited for security reasons - it is also hidden by default for security reasons, click on the show/hide button to show/hide it");
-
-        IDNumberBtn.setBackground(new java.awt.Color(50, 50, 50));
-        IDNumberBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        IDNumberBtn.setForeground(new java.awt.Color(225, 225, 225));
-        IDNumberBtn.setText("Show");
-
-        GenderLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        GenderLbl.setForeground(new java.awt.Color(225, 225, 225));
-        GenderLbl.setText("Gender:");
-
-        GenderTxtf.setBackground(new java.awt.Color(50, 50, 50));
-        GenderTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        GenderTxtf.setForeground(new java.awt.Color(225, 225, 225));
-        GenderTxtf.setText("X");
-        GenderTxtf.setToolTipText("Enter your gender marker/symbol here - Edit the text and click the save button to update it");
-
-        GenderBtn.setBackground(new java.awt.Color(50, 50, 50));
-        GenderBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        GenderBtn.setForeground(new java.awt.Color(225, 225, 225));
-        GenderBtn.setText("Save");
-
-        UsernameLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsernameLbl.setForeground(new java.awt.Color(225, 225, 225));
-        UsernameLbl.setText("Username:");
-
-        UsernameTxtf.setBackground(new java.awt.Color(50, 50, 50));
-        UsernameTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsernameTxtf.setForeground(new java.awt.Color(225, 225, 225));
-        UsernameTxtf.setText("Username");
-        UsernameTxtf.setToolTipText("Your username goes here - Edit your text here and click the save button to update it and if the username is available then it will update it");
-
-        UsernameBtn.setBackground(new java.awt.Color(50, 50, 50));
-        UsernameBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsernameBtn.setForeground(new java.awt.Color(225, 225, 225));
-        UsernameBtn.setText("Save");
-
-        OldPasswordLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        OldPasswordLbl.setForeground(new java.awt.Color(225, 225, 225));
-        OldPasswordLbl.setText("Old Password:");
-
-        OldPasswordPf.setBackground(new java.awt.Color(50, 50, 50));
-        OldPasswordPf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        OldPasswordPf.setForeground(new java.awt.Color(225, 225, 225));
-        OldPasswordPf.setToolTipText("Enter your old password here and then a new password in the new password field and then click the update button to update your password (will only update if the old password is correct)");
-
-        PasswordUpdateBtn.setBackground(new java.awt.Color(50, 50, 50));
-        PasswordUpdateBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        PasswordUpdateBtn.setForeground(new java.awt.Color(225, 225, 225));
-        PasswordUpdateBtn.setText("Update");
-
-        NewPasswordLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        NewPasswordLbl.setForeground(new java.awt.Color(225, 225, 225));
-        NewPasswordLbl.setText("New Password:");
-
-        NewPasswordPf.setBackground(new java.awt.Color(50, 50, 50));
-        NewPasswordPf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        NewPasswordPf.setForeground(new java.awt.Color(225, 225, 225));
-        NewPasswordPf.setToolTipText("Enter your new password here and then a old password in the old password field and then click the update button to update your password (will only update if the old password is correct)");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 19;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(TitleLbl, gridBagConstraints);
 
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("Help - ?");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(HelpBtn, gridBagConstraints);
 
         DeleteAccBtn.setBackground(new java.awt.Color(165, 22, 11));
         DeleteAccBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -174,103 +89,266 @@ public class ManageAccountUI extends javax.swing.JFrame {
                 DeleteAccBtnActionPerformed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 37;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(DeleteAccBtn, gridBagConstraints);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(NewPasswordLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(NewPasswordPf))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(OldPasswordLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(OldPasswordPf))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(UsernameLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(UsernameTxtf))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(GenderLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(GenderTxtf))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(IDNumberbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(IDNumberTxtf))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(DOBLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(DOBTxtf))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(FullNameLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(FullNameTxtf))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(TitleLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 41, Short.MAX_VALUE)
-                        .addComponent(DeleteAccBtn)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(HelpBtn)
-                            .addComponent(FullNameSaveBtn)
-                            .addComponent(DPBSaveBtn)
-                            .addComponent(GenderBtn, javax.swing.GroupLayout.Alignment.TRAILING))
-                        .addComponent(UsernameBtn)
-                        .addComponent(PasswordUpdateBtn, javax.swing.GroupLayout.Alignment.TRAILING))
-                    .addComponent(IDNumberBtn))
-                .addContainerGap())
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(TitleLbl)
-                    .addComponent(HelpBtn)
-                    .addComponent(DeleteAccBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(FullNameLbl)
-                    .addComponent(FullNameTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(FullNameSaveBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(DOBLbl)
-                    .addComponent(DOBTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(DPBSaveBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(IDNumberbl)
-                    .addComponent(IDNumberTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(IDNumberBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(GenderLbl)
-                    .addComponent(GenderTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(GenderBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(UsernameLbl)
-                    .addComponent(UsernameTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(UsernameBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(OldPasswordLbl)
-                    .addComponent(OldPasswordPf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(PasswordUpdateBtn))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(NewPasswordLbl)
-                    .addComponent(NewPasswordPf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(65, Short.MAX_VALUE))
-        );
+        SeparatorLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SeparatorLbl.setText(" ");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 1;
+        getContentPane().add(SeparatorLbl, gridBagConstraints);
+
+        FullNameLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        FullNameLbl.setForeground(new java.awt.Color(225, 225, 225));
+        FullNameLbl.setText("Full Name:");
+        FullNameLbl.setToolTipText("");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(FullNameLbl, gridBagConstraints);
+
+        FullNameTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        FullNameTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        FullNameTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        FullNameTxtf.setText("Name Surname");
+        FullNameTxtf.setToolTipText("Full name goes here - Edit the text here and press the save button to update your full name");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 178;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(FullNameTxtf, gridBagConstraints);
+
+        FullNameSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
+        FullNameSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        FullNameSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
+        FullNameSaveBtn.setText("Save");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(FullNameSaveBtn, gridBagConstraints);
+
+        DOBLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        DOBLbl.setForeground(new java.awt.Color(225, 225, 225));
+        DOBLbl.setText("Date of Birth:");
+        DOBLbl.setToolTipText("");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(DOBLbl, gridBagConstraints);
+
+        DOBTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        DOBTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        DOBTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        DOBTxtf.setText("dd/mm/yyyy");
+        DOBTxtf.setToolTipText("Enter date of birth here - Format: dd/mm/yyyy - Edit the text here and press save button to update date of birth");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 164;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(DOBTxtf, gridBagConstraints);
+
+        DPBSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
+        DPBSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        DPBSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
+        DPBSaveBtn.setText("Save");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(DPBSaveBtn, gridBagConstraints);
+
+        IDNumberbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        IDNumberbl.setForeground(new java.awt.Color(225, 225, 225));
+        IDNumberbl.setText("ID Number:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(IDNumberbl, gridBagConstraints);
+
+        IDNumberTxtf.setEditable(false);
+        IDNumberTxtf.setBackground(new java.awt.Color(30, 30, 30));
+        IDNumberTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        IDNumberTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        IDNumberTxtf.setText("*************");
+        IDNumberTxtf.setToolTipText("Your ID Number is here, it cannot be edited for security reasons - it is also hidden by default for security reasons, click on the show/hide button to show/hide it");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 173;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(IDNumberTxtf, gridBagConstraints);
+
+        IDNumberBtn.setBackground(new java.awt.Color(50, 50, 50));
+        IDNumberBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        IDNumberBtn.setForeground(new java.awt.Color(225, 225, 225));
+        IDNumberBtn.setText("Show");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(IDNumberBtn, gridBagConstraints);
+
+        GenderLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        GenderLbl.setForeground(new java.awt.Color(225, 225, 225));
+        GenderLbl.setText("Gender:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(GenderLbl, gridBagConstraints);
+
+        GenderTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        GenderTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        GenderTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        GenderTxtf.setText("X");
+        GenderTxtf.setToolTipText("Enter your gender marker/symbol here - Edit the text and click the save button to update it");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 193;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(GenderTxtf, gridBagConstraints);
+
+        GenderBtn.setBackground(new java.awt.Color(50, 50, 50));
+        GenderBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        GenderBtn.setForeground(new java.awt.Color(225, 225, 225));
+        GenderBtn.setText("Save");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(GenderBtn, gridBagConstraints);
+
+        UsernameLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsernameLbl.setForeground(new java.awt.Color(225, 225, 225));
+        UsernameLbl.setText("Username:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(UsernameLbl, gridBagConstraints);
+
+        UsernameTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        UsernameTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsernameTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        UsernameTxtf.setText("Username");
+        UsernameTxtf.setToolTipText("Your username goes here - Edit your text here and click the save button to update it and if the username is available then it will update it");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 179;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(UsernameTxtf, gridBagConstraints);
+
+        UsernameBtn.setBackground(new java.awt.Color(50, 50, 50));
+        UsernameBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsernameBtn.setForeground(new java.awt.Color(225, 225, 225));
+        UsernameBtn.setText("Save");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(UsernameBtn, gridBagConstraints);
+
+        OldPasswordLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        OldPasswordLbl.setForeground(new java.awt.Color(225, 225, 225));
+        OldPasswordLbl.setText("Old Password:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridwidth = 7;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(OldPasswordLbl, gridBagConstraints);
+
+        OldPasswordPf.setBackground(new java.awt.Color(50, 50, 50));
+        OldPasswordPf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        OldPasswordPf.setForeground(new java.awt.Color(225, 225, 225));
+        OldPasswordPf.setToolTipText("Enter your old password here and then a new password in the new password field and then click the update button to update your password (will only update if the old password is correct)");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 160;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(OldPasswordPf, gridBagConstraints);
+
+        PasswordUpdateBtn.setBackground(new java.awt.Color(50, 50, 50));
+        PasswordUpdateBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        PasswordUpdateBtn.setForeground(new java.awt.Color(225, 225, 225));
+        PasswordUpdateBtn.setText("Update");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridy = 12;
+        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(PasswordUpdateBtn, gridBagConstraints);
+
+        NewPasswordLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        NewPasswordLbl.setForeground(new java.awt.Color(225, 225, 225));
+        NewPasswordLbl.setText("New Password:");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 14;
+        gridBagConstraints.gridwidth = 10;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(NewPasswordLbl, gridBagConstraints);
+
+        NewPasswordPf.setBackground(new java.awt.Color(50, 50, 50));
+        NewPasswordPf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        NewPasswordPf.setForeground(new java.awt.Color(225, 225, 225));
+        NewPasswordPf.setToolTipText("Enter your new password here and then a old password in the old password field and then click the update button to update your password (will only update if the old password is correct)");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridy = 14;
+        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.ipadx = 155;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(NewPasswordPf, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -334,6 +412,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
     private javax.swing.JLabel OldPasswordLbl;
     private javax.swing.JPasswordField OldPasswordPf;
     private javax.swing.JButton PasswordUpdateBtn;
+    private javax.swing.JLabel SeparatorLbl;
     private javax.swing.JLabel TitleLbl;
     private javax.swing.JButton UsernameBtn;
     private javax.swing.JLabel UsernameLbl;
