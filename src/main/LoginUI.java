@@ -7,6 +7,13 @@ package main;
 import member.*;
 import librarian.*;
 import java.awt.Color;
+import java.awt.Image;
+import java.awt.Toolkit;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 
 /**
@@ -20,7 +27,20 @@ public class LoginUI extends javax.swing.JFrame {
      */
     public LoginUI() {
         initComponents();
+        // Sets background to black
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        
+        // Sets icon
+        Image i;
+        try {
+            i = ImageIO.read(getClass().getResource(
+                    "/resources/Cropped400x400Logo.png"));
+            setIconImage(i);
+        } catch (IOException ex) {
+            System.out.println("Error: File Not Found");
+        }
+
+        
     }
     
     /**
