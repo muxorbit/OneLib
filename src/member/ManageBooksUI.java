@@ -33,8 +33,10 @@ public class ManageBooksUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         RequestBookBtn = new javax.swing.JButton();
-        scrollPane1 = new java.awt.ScrollPane();
-        jPanel1 = new javax.swing.JPanel();
+        listScrollPane = new javax.swing.JScrollPane();
+        bookList = new javax.swing.JList<>();
+        checkInBtn = new javax.swing.JButton();
+        checkOutBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
@@ -101,32 +103,54 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(7, 68, 0, 0);
         getContentPane().add(RequestBookBtn, gridBagConstraints);
 
-        jPanel1.setBackground(new java.awt.Color(50, 50, 50));
-        jPanel1.setForeground(new java.awt.Color(225, 225, 225));
+        listScrollPane.setBackground(new java.awt.Color(50, 50, 50));
+        listScrollPane.setForeground(new java.awt.Color(225, 225, 225));
+        listScrollPane.setPreferredSize(new java.awt.Dimension(400, 300));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 380, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 221, Short.MAX_VALUE)
-        );
-
-        scrollPane1.add(jPanel1);
+        bookList.setBackground(new java.awt.Color(50, 50, 50));
+        bookList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        bookList.setForeground(new java.awt.Color(225, 225, 225));
+        bookList.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Book title - Author - ISBN - Due Date or Availability" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        bookList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        listScrollPane.setViewportView(bookList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
-        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridheight = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.insets = new java.awt.Insets(6, 10, 0, 0);
+        getContentPane().add(listScrollPane, gridBagConstraints);
+
+        checkInBtn.setBackground(new java.awt.Color(50, 50, 50));
+        checkInBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        checkInBtn.setText("Check In");
+        checkInBtn.setEnabled(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 380;
-        gridBagConstraints.ipady = 221;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
-        getContentPane().add(scrollPane1, gridBagConstraints);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(7, 6, 0, 10);
+        getContentPane().add(checkInBtn, gridBagConstraints);
+
+        checkOutBtn.setBackground(new java.awt.Color(50, 50, 50));
+        checkOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        checkOutBtn.setText("Check Out");
+        checkOutBtn.setEnabled(false);
+        checkOutBtn.setOpaque(true);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
+        gridBagConstraints.insets = new java.awt.Insets(7, 6, 0, 10);
+        getContentPane().add(checkOutBtn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -172,7 +196,9 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private javax.swing.JButton SearchBtn;
     private javax.swing.JTextField SearchboxTxtF;
     private javax.swing.JLabel TitleLbl;
-    private javax.swing.JPanel jPanel1;
-    private java.awt.ScrollPane scrollPane1;
+    private javax.swing.JList<String> bookList;
+    private javax.swing.JButton checkInBtn;
+    private javax.swing.JButton checkOutBtn;
+    private javax.swing.JScrollPane listScrollPane;
     // End of variables declaration//GEN-END:variables
 }
