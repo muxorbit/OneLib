@@ -6,16 +6,9 @@ package main;
 
 import member.*;
 import librarian.*;
-import java.awt.Color;
-import java.awt.Image;
-import java.awt.Toolkit;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.imageio.ImageIO;
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
 
 /**
  *
@@ -212,8 +205,8 @@ public class LoginUI extends javax.swing.JFrame {
         //MemberUI memberUI = new MemberUI();
         //memberUI.setVisible(true);
         
-        ManageBooksUI manageBooksUI = new ManageBooksUI();
-        manageBooksUI.setVisible(true);
+        ManageAccountUI manageAccountUI = new ManageAccountUI();
+        manageAccountUI.setVisible(true);
         
         //LibrarianUI librarianUI = new LibrarianUI();
         //librarianUI.setVisible(true);
