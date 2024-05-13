@@ -36,10 +36,11 @@ public class MemberUI extends javax.swing.JFrame {
         StatsHistoryBtn = new javax.swing.JButton();
         SignOutBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
-        NotificationScrlPn = new javax.swing.JScrollPane();
-        NotificationTxtA = new javax.swing.JTextArea();
-        NotificationHeadingLbl = new javax.swing.JLabel();
         SpacerLbl = new javax.swing.JLabel();
+        NotificationHeadingLbl = new javax.swing.JLabel();
+        NotificationScrlPn = new javax.swing.JScrollPane();
+        NotificationList = new javax.swing.JList<>();
+        NotificationBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Member Page");
@@ -127,15 +128,36 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHEAST;
         getContentPane().add(HelpBtn, gridBagConstraints);
 
-        NotificationScrlPn.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        NotificationScrlPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SpacerLbl.setText("     ");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 3;
+        getContentPane().add(SpacerLbl, gridBagConstraints);
 
-        NotificationTxtA.setEditable(false);
-        NotificationTxtA.setBackground(new java.awt.Color(50, 50, 50));
-        NotificationTxtA.setColumns(20);
-        NotificationTxtA.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        NotificationTxtA.setRows(5);
-        NotificationScrlPn.setViewportView(NotificationTxtA);
+        NotificationHeadingLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 14)); // NOI18N
+        NotificationHeadingLbl.setForeground(new java.awt.Color(66, 159, 175));
+        NotificationHeadingLbl.setText("Notifications:");
+        NotificationHeadingLbl.setToolTipText("");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 6;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.VERTICAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        getContentPane().add(NotificationHeadingLbl, gridBagConstraints);
+
+        NotificationScrlPn.setPreferredSize(new java.awt.Dimension(214, 86));
+
+        NotificationList.setBackground(new java.awt.Color(50, 50, 50));
+        NotificationList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        NotificationList.setForeground(new java.awt.Color(225, 225, 225));
+        NotificationList.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Notification 1 - Notification Description" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        NotificationList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        NotificationList.setPreferredSize(new java.awt.Dimension(212, 84));
+        NotificationScrlPn.setViewportView(NotificationList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
@@ -149,21 +171,16 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.weighty = 1.0;
         getContentPane().add(NotificationScrlPn, gridBagConstraints);
 
-        NotificationHeadingLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 14)); // NOI18N
-        NotificationHeadingLbl.setForeground(new java.awt.Color(66, 159, 175));
-        NotificationHeadingLbl.setText("Notifications:");
-        NotificationHeadingLbl.setToolTipText("");
+        NotificationBtn.setBackground(new java.awt.Color(50, 50, 50));
+        NotificationBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        NotificationBtn.setText("Clear");
+        NotificationBtn.setToolTipText("When pressed clears the selected notification");
+        NotificationBtn.setEnabled(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 6;
+        gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        getContentPane().add(NotificationHeadingLbl, gridBagConstraints);
-
-        SpacerLbl.setText("     ");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 3;
-        getContentPane().add(SpacerLbl, gridBagConstraints);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_END;
+        getContentPane().add(NotificationBtn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -211,9 +228,10 @@ public class MemberUI extends javax.swing.JFrame {
     private javax.swing.JButton HelpBtn;
     private javax.swing.JButton ManageAccountBtn;
     private javax.swing.JButton ManageBooksBtn;
+    private javax.swing.JButton NotificationBtn;
     private javax.swing.JLabel NotificationHeadingLbl;
+    private javax.swing.JList<String> NotificationList;
     private javax.swing.JScrollPane NotificationScrlPn;
-    private javax.swing.JTextArea NotificationTxtA;
     private javax.swing.JButton SignOutBtn;
     private javax.swing.JLabel SpacerLbl;
     private javax.swing.JButton StatsHistoryBtn;

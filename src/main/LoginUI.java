@@ -202,11 +202,11 @@ public class LoginUI extends javax.swing.JFrame {
         //MemberUI.main(args);
         //LibrarianUI.main(args);
         
-        //MemberUI memberUI = new MemberUI();
-        //memberUI.setVisible(true);
+        MemberUI memberUI = new MemberUI();
+        memberUI.setVisible(true);
         
-        ManageAccountUI manageAccountUI = new ManageAccountUI();
-        manageAccountUI.setVisible(true);
+        //ManageAccountUI manageAccountUI = new ManageAccountUI();
+        //manageAccountUI.setVisible(true);
         
         //LibrarianUI librarianUI = new LibrarianUI();
         //librarianUI.setVisible(true);
