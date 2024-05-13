@@ -48,7 +48,7 @@ public class LoginUI extends javax.swing.JFrame {
         setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/main/SmallLogoName.png"))); // NOI18N
+        LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/SmallLogoName.png"))); // NOI18N
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
