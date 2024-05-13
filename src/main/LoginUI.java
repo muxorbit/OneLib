@@ -9,6 +9,7 @@ import librarian.*;
 import java.awt.Color;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.io.File;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -31,15 +32,20 @@ public class LoginUI extends javax.swing.JFrame {
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
         
         // Sets icon
-        Image i;
+//        Image i;
+//        try {
+//            i = ImageIO.read(getClass().getResource(
+//                    "/resources/Cropped400x400Logo.png"));
+//            setIconImage(i);
+//        } catch (IOException ex) {
+//            System.out.println("Error: File Not Found");
+//        }
         try {
-            i = ImageIO.read(getClass().getResource(
-                    "/resources/Cropped400x400Logo.png"));
-            setIconImage(i);
-        } catch (IOException ex) {
-            System.out.println("Error: File Not Found");
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            }
+        catch (IOException exc) {
+            exc.printStackTrace();
         }
-
         
     }
     
@@ -68,7 +74,7 @@ public class LoginUI extends javax.swing.JFrame {
         setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
-        LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/SmallLogoName.png"))); // NOI18N
+        LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/SmallLogoName.png"))); // NOI18N
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
