@@ -32,19 +32,11 @@ public class LoginUI extends javax.swing.JFrame {
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
         
         // Sets icon
-//        Image i;
-//        try {
-//            i = ImageIO.read(getClass().getResource(
-//                    "/resources/Cropped400x400Logo.png"));
-//            setIconImage(i);
-//        } catch (IOException ex) {
-//            System.out.println("Error: File Not Found");
-//        }
         try {
             super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
             }
         catch (IOException exc) {
-            exc.printStackTrace();
+            System.out.println("Error: Logo not found!");
         }
         
     }
