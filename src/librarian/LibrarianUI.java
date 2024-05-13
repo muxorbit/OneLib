@@ -37,9 +37,10 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewHistoryBtn = new javax.swing.JButton();
         UpdateCredsBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
-        NotificatoinsScrPn = new javax.swing.JScrollPane();
-        NotificationsTxtA = new javax.swing.JTextArea();
         NotificationsHeadingLbl = new javax.swing.JLabel();
+        NotificationScrlPn = new javax.swing.JScrollPane();
+        NotificationsList = new javax.swing.JList<>();
+        NotificationBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Librarian Page");
@@ -177,15 +178,32 @@ public class LibrarianUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(HelpBtn, gridBagConstraints);
 
-        NotificatoinsScrPn.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        NotificationsHeadingLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 14)); // NOI18N
+        NotificationsHeadingLbl.setForeground(new java.awt.Color(66, 159, 175));
+        NotificationsHeadingLbl.setText("Notifications:");
+        NotificationsHeadingLbl.setToolTipText("");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
+        getContentPane().add(NotificationsHeadingLbl, gridBagConstraints);
 
-        NotificationsTxtA.setEditable(false);
-        NotificationsTxtA.setBackground(new java.awt.Color(50, 50, 50));
-        NotificationsTxtA.setColumns(20);
-        NotificationsTxtA.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        NotificationsTxtA.setForeground(new java.awt.Color(225, 225, 225));
-        NotificationsTxtA.setRows(5);
-        NotificatoinsScrPn.setViewportView(NotificationsTxtA);
+        NotificationScrlPn.setPreferredSize(new java.awt.Dimension(306, 86));
+
+        NotificationsList.setBackground(new java.awt.Color(50, 50, 50));
+        NotificationsList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        NotificationsList.setForeground(new java.awt.Color(225, 225, 225));
+        NotificationsList.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Notification 1 - Notification Description" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        NotificationsList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        NotificationsList.setMaximumSize(new java.awt.Dimension(300, 18));
+        NotificationsList.setMinimumSize(new java.awt.Dimension(300, 18));
+        NotificationsList.setPreferredSize(new java.awt.Dimension(300, 84));
+        NotificationScrlPn.setViewportView(NotificationsList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 5;
@@ -194,22 +212,17 @@ public class LibrarianUI extends javax.swing.JFrame {
         gridBagConstraints.gridheight = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(1, 6, 6, -50);
-        getContentPane().add(NotificatoinsScrPn, gridBagConstraints);
+        gridBagConstraints.insets = new java.awt.Insets(1, 6, 0, 0);
+        getContentPane().add(NotificationScrlPn, gridBagConstraints);
 
-        NotificationsHeadingLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 14)); // NOI18N
-        NotificationsHeadingLbl.setForeground(new java.awt.Color(66, 159, 175));
-        NotificationsHeadingLbl.setText("Notifications:");
-        NotificationsHeadingLbl.setToolTipText("");
+        NotificationBtn.setBackground(new java.awt.Color(50, 50, 50));
+        NotificationBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        NotificationBtn.setText("Clear");
+        NotificationBtn.setToolTipText("When pressed clears the selected notification");
+        NotificationBtn.setEnabled(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTH;
-        gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
-        getContentPane().add(NotificationsHeadingLbl, gridBagConstraints);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
+        getContentPane().add(NotificationBtn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -253,9 +266,10 @@ public class LibrarianUI extends javax.swing.JFrame {
     private javax.swing.JButton HelpBtn;
     private javax.swing.JButton ManageBooksBtn;
     private javax.swing.JButton ManageMembersBtn;
+    private javax.swing.JButton NotificationBtn;
+    private javax.swing.JScrollPane NotificationScrlPn;
     private javax.swing.JLabel NotificationsHeadingLbl;
-    private javax.swing.JTextArea NotificationsTxtA;
-    private javax.swing.JScrollPane NotificatoinsScrPn;
+    private javax.swing.JList<String> NotificationsList;
     private javax.swing.JButton SignOutBtn;
     private javax.swing.JButton UpdateCredsBtn;
     private javax.swing.JButton ViewHistoryBtn;
