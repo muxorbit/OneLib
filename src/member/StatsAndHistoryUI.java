@@ -71,7 +71,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(10, 73, 0, 6);
         getContentPane().add(HelpBtn, gridBagConstraints);
 
+        SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
         SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -101,7 +103,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
         getContentPane().add(HistoryLbl, gridBagConstraints);
 
+        ResetHistoryBtn.setBackground(new java.awt.Color(165, 22, 11));
         ResetHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ResetHistoryBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetHistoryBtn.setText("Reset History");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -112,7 +116,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(ResetHistoryBtn, gridBagConstraints);
 
+        ResetStatsBtn.setBackground(new java.awt.Color(165, 22, 11));
         ResetStatsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ResetStatsBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetStatsBtn.setText("Reset Statistics");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
@@ -122,9 +128,11 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(15, 6, 0, 0);
         getContentPane().add(ResetStatsBtn, gridBagConstraints);
 
+        HistoryList.setBackground(new java.awt.Color(50, 50, 50));
         HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HistoryList.setForeground(new java.awt.Color(225, 225, 225));
         HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "Book title - author - ISBN - date of loan" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -156,8 +164,11 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         BooksLoanedScrPn.setPreferredSize(new java.awt.Dimension(153, 146));
 
+        BooksLoanedList.setBackground(new java.awt.Color(50, 50, 50));
+        BooksLoanedList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BooksLoanedList.setForeground(new java.awt.Color(225, 225, 225));
         BooksLoanedList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "All - 100 - 100%", "Genre 1 - 50 - 50%" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -188,11 +199,15 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         LoanLengthScrPn.setPreferredSize(new java.awt.Dimension(139, 146));
 
+        LoanLengthList.setBackground(new java.awt.Color(50, 50, 50));
+        LoanLengthList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        LoanLengthList.setForeground(new java.awt.Color(225, 225, 225));
         LoanLengthList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "All - 14d", "Genre 1 - 14d" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
+        LoanLengthList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         LoanLengthList.setPreferredSize(new java.awt.Dimension(139, 90));
         LoanLengthScrPn.setViewportView(LoanLengthList);
 
