@@ -27,18 +27,91 @@ public class ViewRequestsUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        TitleLbl = new javax.swing.JLabel();
+        HelpBtn = new javax.swing.JButton();
+        AddRequestBtn = new javax.swing.JButton();
+        EditRequestBtn = new javax.swing.JButton();
+        RemoveRequestBtn = new javax.swing.JButton();
+        ResetRequestsBtn = new javax.swing.JButton();
+        SearchBtn = new javax.swing.JButton();
+        SearchBarTxtf = new javax.swing.JTextField();
+        RequestsScrPn = new javax.swing.JScrollPane();
+        RequestsList = new javax.swing.JList<>();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - View Requests");
+
+        TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setText("View Requests:");
+
+        HelpBtn.setText("jButton1");
+
+        AddRequestBtn.setText("jButton1");
+
+        EditRequestBtn.setText("jButton2");
+
+        RemoveRequestBtn.setText("jButton3");
+
+        ResetRequestsBtn.setText("jButton4");
+
+        SearchBtn.setText("jButton5");
+
+        SearchBarTxtf.setText("jTextField1");
+
+        RequestsList.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        RequestsScrPn.setViewportView(RequestsList);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(RequestsScrPn)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(TitleLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(HelpBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(SearchBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(SearchBarTxtf))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(AddRequestBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(EditRequestBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(RemoveRequestBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(ResetRequestsBtn)
+                        .addGap(0, 70, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(TitleLbl)
+                    .addComponent(HelpBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(AddRequestBtn)
+                    .addComponent(EditRequestBtn)
+                    .addComponent(RemoveRequestBtn)
+                    .addComponent(ResetRequestsBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(SearchBtn)
+                    .addComponent(SearchBarTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(RequestsScrPn, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -80,5 +153,15 @@ public class ViewRequestsUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AddRequestBtn;
+    private javax.swing.JButton EditRequestBtn;
+    private javax.swing.JButton HelpBtn;
+    private javax.swing.JButton RemoveRequestBtn;
+    private javax.swing.JList<String> RequestsList;
+    private javax.swing.JScrollPane RequestsScrPn;
+    private javax.swing.JButton ResetRequestsBtn;
+    private javax.swing.JTextField SearchBarTxtf;
+    private javax.swing.JButton SearchBtn;
+    private javax.swing.JLabel TitleLbl;
     // End of variables declaration//GEN-END:variables
 }
