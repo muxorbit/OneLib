@@ -42,27 +42,63 @@ public class ViewRequestsUI extends javax.swing.JFrame {
         setTitle("OneLib - View Requests");
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
         TitleLbl.setText("View Requests:");
 
-        HelpBtn.setText("jButton1");
+        HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
+        HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Opens a help idialog");
 
-        AddRequestBtn.setText("jButton1");
+        AddRequestBtn.setBackground(new java.awt.Color(50, 50, 50));
+        AddRequestBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        AddRequestBtn.setForeground(new java.awt.Color(225, 225, 225));
+        AddRequestBtn.setText("Add Request");
+        AddRequestBtn.setToolTipText("Opens up a confirmation dialog to add the request as a new book");
 
-        EditRequestBtn.setText("jButton2");
+        EditRequestBtn.setBackground(new java.awt.Color(50, 50, 50));
+        EditRequestBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        EditRequestBtn.setText("Edit Request");
+        EditRequestBtn.setToolTipText("Opens up a dialog to edit the selected requests details");
+        EditRequestBtn.setEnabled(false);
 
-        RemoveRequestBtn.setText("jButton3");
+        RemoveRequestBtn.setBackground(new java.awt.Color(165, 22, 11));
+        RemoveRequestBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RemoveRequestBtn.setText("Remove Request");
+        RemoveRequestBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected request");
+        RemoveRequestBtn.setEnabled(false);
 
-        ResetRequestsBtn.setText("jButton4");
+        ResetRequestsBtn.setBackground(new java.awt.Color(165, 22, 11));
+        ResetRequestsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ResetRequestsBtn.setForeground(new java.awt.Color(225, 225, 225));
+        ResetRequestsBtn.setText("Reset");
+        ResetRequestsBtn.setToolTipText("Opens up a confirmation dialog before deleting all the requests");
 
-        SearchBtn.setText("jButton5");
+        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBtn.setText("Search");
+        SearchBtn.setToolTipText("Searches the list of requests for the text in the search box");
 
-        SearchBarTxtf.setText("jTextField1");
+        SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBarTxtf.setToolTipText("Search bar - input text here and then click the search button to search the requests for that text");
 
+        RequestsScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        RequestsScrPn.setForeground(new java.awt.Color(225, 225, 225));
+
+        RequestsList.setBackground(new java.awt.Color(50, 50, 50));
+        RequestsList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RequestsList.setForeground(new java.awt.Color(225, 225, 225));
         RequestsList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "Book ISBN - Number of Requests - Owned Status" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
+        RequestsList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        RequestsList.setToolTipText("List of requests at the library - select one to either add, edit or remove it");
         RequestsScrPn.setViewportView(RequestsList);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -89,7 +125,7 @@ public class ViewRequestsUI extends javax.swing.JFrame {
                         .addComponent(RemoveRequestBtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(ResetRequestsBtn)
-                        .addGap(0, 70, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
