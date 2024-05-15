@@ -41,25 +41,50 @@ public class ManageBooksUI extends javax.swing.JFrame {
         setTitle("OneLib - Manage Books");
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
         TitleLbl.setText("Manage Books:");
 
-        HelpBtn.setText("jButton1");
+        HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
+        HelpBtn.setText("?");
 
-        AddBookBtn.setText("jButton2");
+        AddBookBtn.setBackground(new java.awt.Color(50, 50, 50));
+        AddBookBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        AddBookBtn.setForeground(new java.awt.Color(225, 225, 225));
+        AddBookBtn.setText("Add Book");
 
-        EditBookBtn.setText("jButton3");
+        EditBookBtn.setBackground(new java.awt.Color(50, 50, 50));
+        EditBookBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        EditBookBtn.setText("Edit Book");
+        EditBookBtn.setEnabled(false);
 
-        RemoveBookBtn.setText("jButton4");
+        RemoveBookBtn.setBackground(new java.awt.Color(50, 50, 50));
+        RemoveBookBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RemoveBookBtn.setText("Remove Book");
+        RemoveBookBtn.setEnabled(false);
 
-        SearchBtn.setText("jButton5");
+        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBtn.setText("Search");
 
-        SearchBarTxtf.setText("jTextField1");
+        SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
 
+        BooksScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        BooksScrPn.setForeground(new java.awt.Color(225, 225, 225));
+
+        BooksList.setBackground(new java.awt.Color(50, 50, 50));
+        BooksList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BooksList.setForeground(new java.awt.Color(225, 225, 225));
         BooksList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "Book title - Author - ISBN - Status" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
+        BooksList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         BooksScrPn.setViewportView(BooksList);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -75,7 +100,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
                         .addComponent(EditBookBtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(RemoveBookBtn)
-                        .addGap(0, 157, Short.MAX_VALUE))
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(BooksScrPn)
@@ -84,9 +109,9 @@ public class ManageBooksUI extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(HelpBtn))
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(SearchBtn)
+                                .addComponent(SearchBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 82, Short.MAX_VALUE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(SearchBarTxtf)))
+                                .addComponent(SearchBarTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addContainerGap())))
         );
         layout.setVerticalGroup(
