@@ -28,18 +28,70 @@ public class ViewHistoryUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        TitleLbl = new javax.swing.JLabel();
+        HelpBtn = new javax.swing.JButton();
+        ResetBtn = new javax.swing.JButton();
+        SearchBtn = new javax.swing.JButton();
+        SearchBarTxtf = new javax.swing.JTextField();
+        HistoryScrPn = new javax.swing.JScrollPane();
+        HistoryList = new javax.swing.JList<>();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - View History");
+
+        TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setText("View History:");
+
+        HelpBtn.setText("jButton1");
+
+        ResetBtn.setText("jButton2");
+
+        SearchBtn.setText("jButton3");
+
+        SearchBarTxtf.setText("jTextField1");
+
+        HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        HistoryScrPn.setViewportView(HistoryList);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(HistoryScrPn)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(TitleLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 122, Short.MAX_VALUE)
+                        .addComponent(ResetBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(HelpBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(SearchBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(SearchBarTxtf)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(TitleLbl)
+                    .addComponent(HelpBtn)
+                    .addComponent(ResetBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(SearchBtn)
+                    .addComponent(SearchBarTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(HistoryScrPn, javax.swing.GroupLayout.DEFAULT_SIZE, 226, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -81,5 +133,12 @@ public class ViewHistoryUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton HelpBtn;
+    private javax.swing.JList<String> HistoryList;
+    private javax.swing.JScrollPane HistoryScrPn;
+    private javax.swing.JButton ResetBtn;
+    private javax.swing.JTextField SearchBarTxtf;
+    private javax.swing.JButton SearchBtn;
+    private javax.swing.JLabel TitleLbl;
     // End of variables declaration//GEN-END:variables
 }
