@@ -59,10 +59,11 @@ public class ManageMembersUI extends javax.swing.JFrame {
         HelpBtn.setText("?");
         HelpBtn.setToolTipText("Opens a help idialog");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
-        gridBagConstraints.insets = new java.awt.Insets(10, 101, 0, 6);
+        gridBagConstraints.insets = new java.awt.Insets(10, 5, 0, 6);
         getContentPane().add(HelpBtn, gridBagConstraints);
 
         AddUserBtn.setBackground(new java.awt.Color(50, 50, 50));
@@ -91,7 +92,7 @@ public class ManageMembersUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(EditUserBtn, gridBagConstraints);
 
-        RemoveUserBtn.setBackground(new java.awt.Color(50, 50, 50));
+        RemoveUserBtn.setBackground(new java.awt.Color(165, 22, 11));
         RemoveUserBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         RemoveUserBtn.setText("Remove User");
         RemoveUserBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected users account");

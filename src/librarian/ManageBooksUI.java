@@ -57,17 +57,20 @@ public class ManageBooksUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Opens a help idialog");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
-        gridBagConstraints.insets = new java.awt.Insets(10, 89, 0, 6);
+        gridBagConstraints.insets = new java.awt.Insets(10, 5, 0, 6);
         getContentPane().add(HelpBtn, gridBagConstraints);
 
         AddBookBtn.setBackground(new java.awt.Color(50, 50, 50));
         AddBookBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         AddBookBtn.setForeground(new java.awt.Color(225, 225, 225));
         AddBookBtn.setText("Add Book");
+        AddBookBtn.setToolTipText("Opens up a dialog to add a new book");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -79,6 +82,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         EditBookBtn.setBackground(new java.awt.Color(50, 50, 50));
         EditBookBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         EditBookBtn.setText("Edit Book");
+        EditBookBtn.setToolTipText("Opens up a dialog to edit the selected books details");
         EditBookBtn.setEnabled(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
@@ -89,22 +93,24 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(EditBookBtn, gridBagConstraints);
 
-        RemoveBookBtn.setBackground(new java.awt.Color(50, 50, 50));
+        RemoveBookBtn.setBackground(new java.awt.Color(165, 22, 11));
         RemoveBookBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         RemoveBookBtn.setText("Remove Book");
+        RemoveBookBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected book");
         RemoveBookBtn.setEnabled(false);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 4;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(RemoveBookBtn, gridBagConstraints);
 
         SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
+        SearchBtn.setToolTipText("Searches the list of books for the text in the search box");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -117,12 +123,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
         SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
         SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBarTxtf.setToolTipText("Search bar - input text here and then click the search button to search the books for that text");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.gridwidth = 5;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 236;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(SearchBarTxtf, gridBagConstraints);
@@ -139,6 +145,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         BooksList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        BooksList.setToolTipText("List of books at the library - select one to either edit or remove them");
         BooksScrPn.setViewportView(BooksList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -146,8 +153,6 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 5;
         gridBagConstraints.gridwidth = 6;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.ipadx = 372;
-        gridBagConstraints.ipady = 181;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
