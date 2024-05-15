@@ -28,18 +28,110 @@ public class ViewStatisticsUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        TitleLbl = new javax.swing.JLabel();
+        HelpBtn = new javax.swing.JButton();
+        MostPopBooksLbl = new javax.swing.JLabel();
+        MostPopBooksTxtf = new javax.swing.JTextField();
+        MostPopGenreLbl = new javax.swing.JLabel();
+        MostPopGenreTxtf = new javax.swing.JTextField();
+        AveLengthLbl = new javax.swing.JLabel();
+        AveLengthTxtf = new javax.swing.JTextField();
+        AveBookDayLbl = new javax.swing.JLabel();
+        AveBookDayTxtf = new javax.swing.JTextField();
+        MostPopHoursLbl = new javax.swing.JLabel();
+        MostPopHoursTxtf = new javax.swing.JTextField();
+        ResetBtn = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - View Statistics");
+
+        TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setText("View Statistics:");
+
+        HelpBtn.setText("jButton1");
+
+        MostPopBooksLbl.setText("jLabel1");
+
+        MostPopBooksTxtf.setText("jTextField1");
+
+        MostPopGenreLbl.setText("jLabel2");
+
+        MostPopGenreTxtf.setText("jTextField2");
+
+        AveLengthLbl.setText("jLabel3");
+
+        AveLengthTxtf.setText("jTextField3");
+
+        AveBookDayLbl.setText("jLabel4");
+
+        AveBookDayTxtf.setText("jTextField4");
+
+        MostPopHoursLbl.setText("jLabel5");
+
+        MostPopHoursTxtf.setText("jTextField5");
+
+        ResetBtn.setText("jButton1");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(TitleLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 184, Short.MAX_VALUE)
+                        .addComponent(HelpBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(MostPopHoursLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(AveBookDayLbl, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(AveLengthLbl, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(MostPopGenreLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(MostPopBooksLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(MostPopBooksTxtf)
+                            .addComponent(MostPopGenreTxtf)
+                            .addComponent(AveLengthTxtf)
+                            .addComponent(AveBookDayTxtf)
+                            .addComponent(MostPopHoursTxtf)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(ResetBtn)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(TitleLbl)
+                    .addComponent(HelpBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(MostPopBooksLbl)
+                    .addComponent(MostPopBooksTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(MostPopGenreLbl)
+                    .addComponent(MostPopGenreTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(AveLengthLbl)
+                    .addComponent(AveLengthTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(AveBookDayLbl)
+                    .addComponent(AveBookDayTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(MostPopHoursLbl)
+                    .addComponent(MostPopHoursTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ResetBtn)
+                .addContainerGap(98, Short.MAX_VALUE))
         );
 
         pack();
@@ -81,5 +173,18 @@ public class ViewStatisticsUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel AveBookDayLbl;
+    private javax.swing.JTextField AveBookDayTxtf;
+    private javax.swing.JLabel AveLengthLbl;
+    private javax.swing.JTextField AveLengthTxtf;
+    private javax.swing.JButton HelpBtn;
+    private javax.swing.JLabel MostPopBooksLbl;
+    private javax.swing.JTextField MostPopBooksTxtf;
+    private javax.swing.JLabel MostPopGenreLbl;
+    private javax.swing.JTextField MostPopGenreTxtf;
+    private javax.swing.JLabel MostPopHoursLbl;
+    private javax.swing.JTextField MostPopHoursTxtf;
+    private javax.swing.JButton ResetBtn;
+    private javax.swing.JLabel TitleLbl;
     // End of variables declaration//GEN-END:variables
 }
