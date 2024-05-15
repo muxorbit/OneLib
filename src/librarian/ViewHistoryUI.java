@@ -40,21 +40,45 @@ public class ViewHistoryUI extends javax.swing.JFrame {
         setTitle("OneLib - View History");
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
         TitleLbl.setText("View History:");
 
-        HelpBtn.setText("jButton1");
+        HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
+        HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Opens a help dialog");
 
-        ResetBtn.setText("jButton2");
+        ResetBtn.setBackground(new java.awt.Color(165, 22, 11));
+        ResetBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ResetBtn.setForeground(new java.awt.Color(225, 225, 225));
+        ResetBtn.setText("Reset");
+        ResetBtn.setToolTipText("Opens up a confirmation dialog before deleting all the history entries");
 
-        SearchBtn.setText("jButton3");
+        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBtn.setText("Search");
+        SearchBtn.setToolTipText("Searches the list of history entries for the text in the search box");
 
-        SearchBarTxtf.setText("jTextField1");
+        SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBarTxtf.setToolTipText("Search bar - input text here and then click the search button to search the history entries for that text");
 
+        HistoryScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        HistoryScrPn.setForeground(new java.awt.Color(225, 225, 225));
+
+        HistoryList.setBackground(new java.awt.Color(50, 50, 50));
+        HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HistoryList.setForeground(new java.awt.Color(225, 225, 225));
         HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "Book Title - Author - ISBN - Date of Loan - Status - Loaning Member - Due date/date of return" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
+        HistoryList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryList.setToolTipText("List of all the loans that have happened at the library (history entries)");
         HistoryScrPn.setViewportView(HistoryList);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -64,10 +88,10 @@ public class ViewHistoryUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(HistoryScrPn)
+                    .addComponent(HistoryScrPn, javax.swing.GroupLayout.DEFAULT_SIZE, 515, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(TitleLbl)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 122, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(ResetBtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(HelpBtn))
