@@ -27,18 +27,87 @@ public class ManageBooksUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        TitleLbl = new javax.swing.JLabel();
+        HelpBtn = new javax.swing.JButton();
+        AddBookBtn = new javax.swing.JButton();
+        EditBookBtn = new javax.swing.JButton();
+        RemoveBookBtn = new javax.swing.JButton();
+        SearchBtn = new javax.swing.JButton();
+        SearchBarTxtf = new javax.swing.JTextField();
+        BooksScrPn = new javax.swing.JScrollPane();
+        BooksList = new javax.swing.JList<>();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
+
+        TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setText("Manage Books:");
+
+        HelpBtn.setText("jButton1");
+
+        AddBookBtn.setText("jButton2");
+
+        EditBookBtn.setText("jButton3");
+
+        RemoveBookBtn.setText("jButton4");
+
+        SearchBtn.setText("jButton5");
+
+        SearchBarTxtf.setText("jTextField1");
+
+        BooksList.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            public int getSize() { return strings.length; }
+            public String getElementAt(int i) { return strings[i]; }
+        });
+        BooksScrPn.setViewportView(BooksList);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(AddBookBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(EditBookBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(RemoveBookBtn)
+                        .addGap(0, 157, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(BooksScrPn)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(TitleLbl)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(HelpBtn))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(SearchBtn)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(SearchBarTxtf)))
+                        .addContainerGap())))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(TitleLbl)
+                    .addComponent(HelpBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(EditBookBtn)
+                    .addComponent(RemoveBookBtn)
+                    .addComponent(AddBookBtn))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(SearchBtn)
+                    .addComponent(SearchBarTxtf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(BooksScrPn, javax.swing.GroupLayout.DEFAULT_SIZE, 197, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -80,5 +149,14 @@ public class ManageBooksUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AddBookBtn;
+    private javax.swing.JList<String> BooksList;
+    private javax.swing.JScrollPane BooksScrPn;
+    private javax.swing.JButton EditBookBtn;
+    private javax.swing.JButton HelpBtn;
+    private javax.swing.JButton RemoveBookBtn;
+    private javax.swing.JTextField SearchBarTxtf;
+    private javax.swing.JButton SearchBtn;
+    private javax.swing.JLabel TitleLbl;
     // End of variables declaration//GEN-END:variables
 }
