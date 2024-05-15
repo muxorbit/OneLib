@@ -144,7 +144,6 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 6;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.ipadx = 244;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
@@ -162,6 +161,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 12, 0, 0);
         getContentPane().add(BooksLoanedLbl, gridBagConstraints);
 
+        BooksLoanedScrPn.setMinimumSize(new java.awt.Dimension(153, 16));
         BooksLoanedScrPn.setPreferredSize(new java.awt.Dimension(153, 146));
 
         BooksLoanedList.setBackground(new java.awt.Color(50, 50, 50));
@@ -172,7 +172,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
-        BooksLoanedList.setPreferredSize(new java.awt.Dimension(139, 90));
+        BooksLoanedList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        BooksLoanedList.setMinimumSize(new java.awt.Dimension(100, 36));
+        BooksLoanedList.setPreferredSize(new java.awt.Dimension(100, 90));
         BooksLoanedScrPn.setViewportView(BooksLoanedList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -208,7 +210,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         LoanLengthList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        LoanLengthList.setPreferredSize(new java.awt.Dimension(139, 90));
+        LoanLengthList.setPreferredSize(new java.awt.Dimension(100, 90));
         LoanLengthScrPn.setViewportView(LoanLengthList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
