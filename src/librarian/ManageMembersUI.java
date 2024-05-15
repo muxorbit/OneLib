@@ -41,25 +41,57 @@ public class ManageMembersUI extends javax.swing.JFrame {
         setTitle("OneLib - Manage Accounts");
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
+        TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
         TitleLbl.setText("Manage Accounts:");
 
-        HelpBtn.setText("jButton1");
+        HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
+        HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Opens a help idialog");
 
-        AddUserBtn.setText("jButton2");
+        AddUserBtn.setBackground(new java.awt.Color(50, 50, 50));
+        AddUserBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        AddUserBtn.setForeground(new java.awt.Color(225, 225, 225));
+        AddUserBtn.setText("Add User");
+        AddUserBtn.setToolTipText("Opens up a dialog to add a new user");
 
-        EditUserBtn.setText("jButton3");
+        EditUserBtn.setBackground(new java.awt.Color(50, 50, 50));
+        EditUserBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        EditUserBtn.setText("Edit User");
+        EditUserBtn.setToolTipText("Opens up a dialog to edit the selected users details");
+        EditUserBtn.setEnabled(false);
 
-        RemoveUserBtn.setText("jButton4");
+        RemoveUserBtn.setBackground(new java.awt.Color(50, 50, 50));
+        RemoveUserBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RemoveUserBtn.setText("Remove User");
+        RemoveUserBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected users account");
+        RemoveUserBtn.setEnabled(false);
 
-        SearchBtn.setText("jButton5");
+        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBtn.setText("Search");
+        SearchBtn.setToolTipText("Searches the list of members for the text in the search box");
 
-        SearchBarTxtf.setText("jTextField1");
+        SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBarTxtf.setToolTipText("Search bar - input text here and then click the search button to search the members for that text");
 
+        MembersScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        MembersScrPn.setForeground(new java.awt.Color(225, 225, 225));
+
+        MembersList.setBackground(new java.awt.Color(50, 50, 50));
+        MembersList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        MembersList.setForeground(new java.awt.Color(225, 225, 225));
         MembersList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Item 1", "Item 2", "Item 3", "Item 4", "Item 5" };
+            String[] strings = { "Member Full Name - Date of Birth - Gender - Username" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
+        MembersList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        MembersList.setToolTipText("List of members at the library - select one to either edit or remove them");
         MembersScrPn.setViewportView(MembersList);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -69,7 +101,7 @@ public class ManageMembersUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(MembersScrPn)
+                    .addComponent(MembersScrPn, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(TitleLbl)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -84,7 +116,7 @@ public class ManageMembersUI extends javax.swing.JFrame {
                         .addComponent(EditUserBtn)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(RemoveUserBtn)
-                        .addGap(0, 151, Short.MAX_VALUE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
