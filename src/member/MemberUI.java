@@ -4,6 +4,9 @@
  */
 package member;
 
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 
 /**
@@ -18,6 +21,14 @@ public class MemberUI extends javax.swing.JFrame {
     public MemberUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        
+        // Sets icon
+        try {
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            }
+        catch (IOException exc) {
+            System.out.println("Error: Logo not found!");
+        }
     }
 
     /**

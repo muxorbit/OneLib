@@ -4,6 +4,10 @@
  */
 package librarian;
 
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+
 /**
  *
  * @author djkpr
@@ -16,6 +20,14 @@ public class ViewRequestsUI extends javax.swing.JFrame {
     public ViewRequestsUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        
+        // Sets icon
+        try {
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            }
+        catch (IOException exc) {
+            System.out.println("Error: Logo not found!");
+        }
     }
 
     /**
