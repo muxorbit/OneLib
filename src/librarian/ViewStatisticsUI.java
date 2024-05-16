@@ -66,6 +66,7 @@ public class ViewStatisticsUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Opens a help dialog");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 9;
         gridBagConstraints.gridy = 0;
@@ -148,6 +149,7 @@ public class ViewStatisticsUI extends javax.swing.JFrame {
         ResetBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ResetBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetBtn.setText("Reset");
+        ResetBtn.setToolTipText("Opens up a confirmation dialog before deleting all the statistics");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 9;
         gridBagConstraints.gridy = 0;
