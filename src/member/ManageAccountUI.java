@@ -44,7 +44,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         TitleLbl = new javax.swing.JLabel();
         HelpBtn = new javax.swing.JButton();
         DeleteAccBtn = new javax.swing.JButton();
-        SeparatorLbl = new javax.swing.JLabel();
         FullNameLbl = new javax.swing.JLabel();
         FullNameTxtf = new javax.swing.JTextField();
         FullNameSaveBtn = new javax.swing.JButton();
@@ -65,6 +64,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         PasswordUpdateBtn = new javax.swing.JButton();
         NewPasswordLbl = new javax.swing.JLabel();
         NewPasswordPf = new javax.swing.JPasswordField();
+        backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Account");
@@ -76,7 +76,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 19;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
@@ -84,12 +84,12 @@ public class ManageAccountUI extends javax.swing.JFrame {
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
-        HelpBtn.setText("Help - ?");
+        HelpBtn.setText("?");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 117);
         getContentPane().add(HelpBtn, gridBagConstraints);
 
         DeleteAccBtn.setBackground(new java.awt.Color(165, 22, 11));
@@ -102,18 +102,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 37;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(DeleteAccBtn, gridBagConstraints);
-
-        SeparatorLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        SeparatorLbl.setText(" ");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
-        gridBagConstraints.gridy = 1;
-        getContentPane().add(SeparatorLbl, gridBagConstraints);
 
         FullNameLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         FullNameLbl.setForeground(new java.awt.Color(225, 225, 225));
@@ -122,7 +115,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(FullNameLbl, gridBagConstraints);
 
@@ -132,11 +124,10 @@ public class ManageAccountUI extends javax.swing.JFrame {
         FullNameTxtf.setText("Name Surname");
         FullNameTxtf.setToolTipText("Full name goes here - Edit the text here and press the save button to update your full name");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 178;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(FullNameTxtf, gridBagConstraints);
@@ -146,7 +137,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         FullNameSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
         FullNameSaveBtn.setText("Save");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
@@ -160,7 +151,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 5;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(DOBLbl, gridBagConstraints);
 
@@ -170,11 +160,10 @@ public class ManageAccountUI extends javax.swing.JFrame {
         DOBTxtf.setText("dd/mm/yyyy");
         DOBTxtf.setToolTipText("Enter date of birth here - Format: dd/mm/yyyy - Edit the text here and press save button to update date of birth");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 164;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(DOBTxtf, gridBagConstraints);
@@ -184,7 +173,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         DPBSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
         DPBSaveBtn.setText("Save");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
@@ -197,7 +186,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(IDNumberbl, gridBagConstraints);
 
@@ -208,9 +196,9 @@ public class ManageAccountUI extends javax.swing.JFrame {
         IDNumberTxtf.setText("*************");
         IDNumberTxtf.setToolTipText("Your ID Number is here, it cannot be edited for security reasons - it is also hidden by default for security reasons, click on the show/hide button to show/hide it");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.ipadx = 173;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
@@ -222,7 +210,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         IDNumberBtn.setForeground(new java.awt.Color(225, 225, 225));
         IDNumberBtn.setText("Show");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 6;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
@@ -244,11 +232,10 @@ public class ManageAccountUI extends javax.swing.JFrame {
         GenderTxtf.setText("X");
         GenderTxtf.setToolTipText("Enter your gender marker/symbol here - Edit the text and click the save button to update it");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 8;
-        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 193;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(GenderTxtf, gridBagConstraints);
@@ -258,7 +245,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         GenderBtn.setForeground(new java.awt.Color(225, 225, 225));
         GenderBtn.setText("Save");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 8;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
@@ -271,7 +258,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 10;
-        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(UsernameLbl, gridBagConstraints);
 
@@ -281,11 +267,10 @@ public class ManageAccountUI extends javax.swing.JFrame {
         UsernameTxtf.setText("Username");
         UsernameTxtf.setToolTipText("Your username goes here - Edit your text here and click the save button to update it and if the username is available then it will update it");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 10;
-        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 179;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(UsernameTxtf, gridBagConstraints);
@@ -295,7 +280,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         UsernameBtn.setForeground(new java.awt.Color(225, 225, 225));
         UsernameBtn.setText("Save");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 10;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
@@ -308,7 +293,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 12;
-        gridBagConstraints.gridwidth = 7;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(OldPasswordLbl, gridBagConstraints);
 
@@ -317,11 +301,10 @@ public class ManageAccountUI extends javax.swing.JFrame {
         OldPasswordPf.setForeground(new java.awt.Color(225, 225, 225));
         OldPasswordPf.setToolTipText("Enter your old password here and then a new password in the new password field and then click the update button to update your password (will only update if the old password is correct)");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 12;
-        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 160;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(OldPasswordPf, gridBagConstraints);
@@ -331,7 +314,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         PasswordUpdateBtn.setForeground(new java.awt.Color(225, 225, 225));
         PasswordUpdateBtn.setText("Update");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 38;
+        gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 12;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
@@ -344,7 +327,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 14;
-        gridBagConstraints.gridwidth = 10;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(NewPasswordLbl, gridBagConstraints);
 
@@ -353,14 +335,25 @@ public class ManageAccountUI extends javax.swing.JFrame {
         NewPasswordPf.setForeground(new java.awt.Color(225, 225, 225));
         NewPasswordPf.setToolTipText("Enter your new password here and then a old password in the old password field and then click the update button to update your password (will only update if the old password is correct)");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 10;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 14;
-        gridBagConstraints.gridwidth = 28;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 155;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(NewPasswordPf, gridBagConstraints);
+
+        backBtn.setBackground(new java.awt.Color(50, 50, 50));
+        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        backBtn.setForeground(new java.awt.Color(225, 225, 225));
+        backBtn.setText("Back");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(backBtn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -424,10 +417,10 @@ public class ManageAccountUI extends javax.swing.JFrame {
     private javax.swing.JLabel OldPasswordLbl;
     private javax.swing.JPasswordField OldPasswordPf;
     private javax.swing.JButton PasswordUpdateBtn;
-    private javax.swing.JLabel SeparatorLbl;
     private javax.swing.JLabel TitleLbl;
     private javax.swing.JButton UsernameBtn;
     private javax.swing.JLabel UsernameLbl;
     private javax.swing.JTextField UsernameTxtf;
+    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
