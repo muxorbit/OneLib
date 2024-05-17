@@ -124,7 +124,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTH;
+        gridBagConstraints.insets = new java.awt.Insets(0, 6, 6, 0);
         getContentPane().add(HistoryLbl, gridBagConstraints);
 
         ResetHistoryBtn.setBackground(new java.awt.Color(165, 22, 11));
@@ -156,7 +157,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HistoryList.setForeground(new java.awt.Color(225, 225, 225));
         HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book title - author - ISBN - date of loan" };
+            String[] strings = { "Book Title - Author - ISBN - Genre - Date of Loan" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -176,7 +177,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         BooksLoanedLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         BooksLoanedLbl.setForeground(new java.awt.Color(225, 225, 225));
-        BooksLoanedLbl.setText("<html> No. books loaned (by genre): <br> Sorted by top to bottom <html>");
+        BooksLoanedLbl.setText("<html>\nNo. books borrowed (by genre):\n<br>\nSorted by most/top to least\n<html>");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
         gridBagConstraints.gridy = 2;
@@ -186,13 +187,13 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         getContentPane().add(BooksLoanedLbl, gridBagConstraints);
 
         BooksLoanedScrPn.setMinimumSize(new java.awt.Dimension(153, 16));
-        BooksLoanedScrPn.setPreferredSize(new java.awt.Dimension(153, 146));
+        BooksLoanedScrPn.setPreferredSize(new java.awt.Dimension(168, 146));
 
         BooksLoanedList.setBackground(new java.awt.Color(50, 50, 50));
         BooksLoanedList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         BooksLoanedList.setForeground(new java.awt.Color(225, 225, 225));
         BooksLoanedList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "All - 100 - 100%", "Genre 1 - 50 - 50%" };
+            String[] strings = { "All - 100", "Genre 1 - 50" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -214,7 +215,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         LoanLengthLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         LoanLengthLbl.setForeground(new java.awt.Color(225, 225, 225));
-        LoanLengthLbl.setText("<html>\nAve length between loans:\n<br>\nSorted by genre top to bot\n<html>");
+        LoanLengthLbl.setText("<html>\nAve. length between loans:\n<br>\nSorted by genre (fast to slow)\n<html>");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 2;
@@ -223,7 +224,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 12, 0, 6);
         getContentPane().add(LoanLengthLbl, gridBagConstraints);
 
-        LoanLengthScrPn.setPreferredSize(new java.awt.Dimension(139, 146));
+        LoanLengthScrPn.setPreferredSize(new java.awt.Dimension(154, 146));
 
         LoanLengthList.setBackground(new java.awt.Color(50, 50, 50));
         LoanLengthList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
