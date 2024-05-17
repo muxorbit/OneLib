@@ -42,6 +42,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
+        backBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         SearchBtn = new javax.swing.JButton();
@@ -72,15 +73,26 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
 
-        HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
-        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
-        HelpBtn.setText("Help - ?");
+        backBtn.setBackground(new java.awt.Color(50, 50, 50));
+        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        backBtn.setForeground(new java.awt.Color(225, 225, 225));
+        backBtn.setText("Back");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
-        gridBagConstraints.insets = new java.awt.Insets(10, 73, 0, 6);
+        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 44);
+        getContentPane().add(backBtn, gridBagConstraints);
+
+        HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
+        HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
+        HelpBtn.setText("?");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 7;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
+        gridBagConstraints.insets = new java.awt.Insets(10, 5, 0, 6);
         getContentPane().add(HelpBtn, gridBagConstraints);
 
         SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
@@ -290,5 +302,6 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
+    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
