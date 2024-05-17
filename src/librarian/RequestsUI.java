@@ -12,14 +12,13 @@ import javax.imageio.ImageIO;
  *
  * @author djkpr
  */
-public class ViewHistoryUI extends javax.swing.JFrame {
+public class RequestsUI extends javax.swing.JFrame {
 
     /**
-     * Creates new form ViewHistoryUI
+     * Creates new form ViewRequestsUI
      */
-    public ViewHistoryUI() {
+    public RequestsUI() {
         initComponents();
-        // Sets background to black
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
         
         // Sets icon
@@ -43,19 +42,22 @@ public class ViewHistoryUI extends javax.swing.JFrame {
 
         TitleLbl = new javax.swing.JLabel();
         HelpBtn = new javax.swing.JButton();
-        ResetBtn = new javax.swing.JButton();
+        AddRequestBtn = new javax.swing.JButton();
+        EditRequestBtn = new javax.swing.JButton();
+        RemoveRequestBtn = new javax.swing.JButton();
+        ResetRequestsBtn = new javax.swing.JButton();
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
-        HistoryScrPn = new javax.swing.JScrollPane();
-        HistoryList = new javax.swing.JList<>();
+        RequestsScrPn = new javax.swing.JScrollPane();
+        RequestsList = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("OneLib - View History");
+        setTitle("OneLib - View Requests");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
         TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
-        TitleLbl.setText("View History:");
+        TitleLbl.setText("View Requests:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -68,34 +70,76 @@ public class ViewHistoryUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
-        HelpBtn.setToolTipText("Opens a help dialog");
+        HelpBtn.setToolTipText("Opens a help idialog");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
-        gridBagConstraints.insets = new java.awt.Insets(10, 6, 0, 6);
+        gridBagConstraints.insets = new java.awt.Insets(10, 5, 0, 6);
         getContentPane().add(HelpBtn, gridBagConstraints);
 
-        ResetBtn.setBackground(new java.awt.Color(165, 22, 11));
-        ResetBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        ResetBtn.setForeground(new java.awt.Color(225, 225, 225));
-        ResetBtn.setText("Reset");
-        ResetBtn.setToolTipText("Opens up a confirmation dialog before deleting all the history entries");
+        AddRequestBtn.setBackground(new java.awt.Color(50, 50, 50));
+        AddRequestBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        AddRequestBtn.setForeground(new java.awt.Color(225, 225, 225));
+        AddRequestBtn.setText("Add Request");
+        AddRequestBtn.setToolTipText("Opens up a confirmation dialog to add the request as a new book");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
-        getContentPane().add(ResetBtn, gridBagConstraints);
+        getContentPane().add(AddRequestBtn, gridBagConstraints);
+
+        EditRequestBtn.setBackground(new java.awt.Color(50, 50, 50));
+        EditRequestBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        EditRequestBtn.setText("Edit Request");
+        EditRequestBtn.setToolTipText("Opens up a dialog to edit the selected requests details");
+        EditRequestBtn.setEnabled(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(EditRequestBtn, gridBagConstraints);
+
+        RemoveRequestBtn.setBackground(new java.awt.Color(165, 22, 11));
+        RemoveRequestBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RemoveRequestBtn.setText("Remove Request");
+        RemoveRequestBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected request");
+        RemoveRequestBtn.setEnabled(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(RemoveRequestBtn, gridBagConstraints);
+
+        ResetRequestsBtn.setBackground(new java.awt.Color(165, 22, 11));
+        ResetRequestsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ResetRequestsBtn.setForeground(new java.awt.Color(225, 225, 225));
+        ResetRequestsBtn.setText("Reset");
+        ResetRequestsBtn.setToolTipText("Opens up a confirmation dialog before deleting all the requests");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
+        getContentPane().add(ResetRequestsBtn, gridBagConstraints);
 
         SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
-        SearchBtn.setToolTipText("Searches the list of history entries for the text in the search box");
+        SearchBtn.setToolTipText("Searches the list of requests for the text in the search box");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -104,41 +148,41 @@ public class ViewHistoryUI extends javax.swing.JFrame {
         SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
         SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
-        SearchBarTxtf.setToolTipText("Search bar - input text here and then click the search button to search the history entries for that text");
+        SearchBarTxtf.setToolTipText("Search bar - input text here and then click the search button to search the requests for that text");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(SearchBarTxtf, gridBagConstraints);
 
-        HistoryScrPn.setBackground(new java.awt.Color(50, 50, 50));
-        HistoryScrPn.setForeground(new java.awt.Color(225, 225, 225));
+        RequestsScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        RequestsScrPn.setForeground(new java.awt.Color(225, 225, 225));
 
-        HistoryList.setBackground(new java.awt.Color(50, 50, 50));
-        HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HistoryList.setForeground(new java.awt.Color(225, 225, 225));
-        HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book Title - Author - ISBN - Date of Loan - Status - Loaning Member - Due date/date of return" };
+        RequestsList.setBackground(new java.awt.Color(50, 50, 50));
+        RequestsList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RequestsList.setForeground(new java.awt.Color(225, 225, 225));
+        RequestsList.setModel(new javax.swing.AbstractListModel<String>() {
+            String[] strings = { "Book ISBN - Number of Requests - Owned Status" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
-        HistoryList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryList.setToolTipText("List of all the loans that have happened at the library (history entries)");
-        HistoryScrPn.setViewportView(HistoryList);
+        RequestsList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        RequestsList.setToolTipText("List of requests at the library - select one to either add, edit or remove it");
+        RequestsScrPn.setViewportView(RequestsList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 5;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
-        getContentPane().add(HistoryScrPn, gridBagConstraints);
+        getContentPane().add(RequestsScrPn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -160,29 +204,33 @@ public class ViewHistoryUI extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(ViewHistoryUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(RequestsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(ViewHistoryUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(RequestsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(ViewHistoryUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(RequestsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(ViewHistoryUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(RequestsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new ViewHistoryUI().setVisible(true);
+                new RequestsUI().setVisible(true);
             }
         });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton AddRequestBtn;
+    private javax.swing.JButton EditRequestBtn;
     private javax.swing.JButton HelpBtn;
-    private javax.swing.JList<String> HistoryList;
-    private javax.swing.JScrollPane HistoryScrPn;
-    private javax.swing.JButton ResetBtn;
+    private javax.swing.JButton RemoveRequestBtn;
+    private javax.swing.JList<String> RequestsList;
+    private javax.swing.JScrollPane RequestsScrPn;
+    private javax.swing.JButton ResetRequestsBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
