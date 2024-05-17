@@ -49,6 +49,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         SearchBarTxtf = new javax.swing.JTextField();
         BooksScrPn = new javax.swing.JScrollPane();
         BooksList = new javax.swing.JList<>();
+        backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
@@ -171,6 +172,18 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
         getContentPane().add(BooksScrPn, gridBagConstraints);
 
+        backBtn.setBackground(new java.awt.Color(50, 50, 50));
+        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        backBtn.setForeground(new java.awt.Color(225, 225, 225));
+        backBtn.setText("Back");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 4;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 45);
+        getContentPane().add(backBtn, gridBagConstraints);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -219,5 +232,6 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
+    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
