@@ -193,7 +193,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         BooksLoanedList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         BooksLoanedList.setForeground(new java.awt.Color(225, 225, 225));
         BooksLoanedList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "All - 100", "Genre 1 - 50" };
+            String[] strings = { "All - 50", "Genre 1 - 50" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
