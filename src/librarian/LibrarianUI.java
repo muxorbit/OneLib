@@ -224,6 +224,8 @@ public class LibrarianUI extends javax.swing.JFrame {
         gridBagConstraints.gridheight = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(1, 6, 0, 0);
         getContentPane().add(NotificationScrlPn, gridBagConstraints);
 
