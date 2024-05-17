@@ -58,6 +58,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         AveLoanList = new javax.swing.JList<>();
         TopHourScrPn = new javax.swing.JScrollPane();
         TopHourList = new javax.swing.JList<>();
+        backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - View Statistics");
@@ -65,11 +66,11 @@ public class StatisticsUI extends javax.swing.JFrame {
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
         TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
-        TitleLbl.setText("View Statistics:");
+        TitleLbl.setText("Statistics:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
@@ -80,7 +81,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         HelpBtn.setText("?");
         HelpBtn.setToolTipText("Opens a help dialog");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 9;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
         gridBagConstraints.insets = new java.awt.Insets(10, 6, 0, 6);
@@ -90,8 +91,9 @@ public class StatisticsUI extends javax.swing.JFrame {
         MostPopBooksLbl.setForeground(new java.awt.Color(225, 225, 225));
         MostPopBooksLbl.setText("Top 3 Books:");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.ipadx = 108;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -101,9 +103,8 @@ public class StatisticsUI extends javax.swing.JFrame {
         MostPopGenreLbl.setForeground(new java.awt.Color(225, 225, 225));
         MostPopGenreLbl.setText("Top 3 Genres:");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 5;
         gridBagConstraints.ipadx = 77;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -126,7 +127,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 9;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
@@ -135,11 +136,11 @@ public class StatisticsUI extends javax.swing.JFrame {
 
         AveBookDayLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         AveBookDayLbl.setForeground(new java.awt.Color(225, 225, 225));
-        AveBookDayLbl.setText("Ave book loans per day:");
+        AveBookDayLbl.setText("Ave. book loans per day:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.ipadx = 22;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -147,11 +148,11 @@ public class StatisticsUI extends javax.swing.JFrame {
 
         MostPopHoursLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         MostPopHoursLbl.setForeground(new java.awt.Color(225, 225, 225));
-        MostPopHoursLbl.setText("Top 3 loans & returns hours:");
+        MostPopHoursLbl.setText("Top 3 Loan & return hours:");
+        MostPopHoursLbl.setPreferredSize(new java.awt.Dimension(100, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.ipadx = 55;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -163,11 +164,14 @@ public class StatisticsUI extends javax.swing.JFrame {
         ResetBtn.setText("Reset");
         ResetBtn.setToolTipText("Opens up a confirmation dialog before deleting all the statistics");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 9;
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
-        gridBagConstraints.insets = new java.awt.Insets(10, 8, 0, 41);
+        gridBagConstraints.insets = new java.awt.Insets(0, 6, 0, 95);
         getContentPane().add(ResetBtn, gridBagConstraints);
+
+        TopGenreScrPn.setPreferredSize(new java.awt.Dimension(55, 70));
 
         TopGenreList.setBackground(new java.awt.Color(50, 50, 50));
         TopGenreList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -181,15 +185,16 @@ public class StatisticsUI extends javax.swing.JFrame {
         TopGenreScrPn.setViewportView(TopGenreList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 5;
-        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TopGenreScrPn, gridBagConstraints);
+
+        TopBookSrPn.setPreferredSize(new java.awt.Dimension(204, 70));
 
         TopBookList.setBackground(new java.awt.Color(50, 50, 50));
         TopBookList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -203,9 +208,9 @@ public class StatisticsUI extends javax.swing.JFrame {
         TopBookSrPn.setViewportView(TopBookList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
@@ -226,15 +231,17 @@ public class StatisticsUI extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 7;
-        gridBagConstraints.gridwidth = 4;
-        gridBagConstraints.gridheight = 2;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.gridheight = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(AveLoanScrPn, gridBagConstraints);
+
+        TopHourScrPn.setPreferredSize(new java.awt.Dimension(104, 70));
 
         TopHourList.setBackground(new java.awt.Color(50, 50, 50));
         TopHourList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -248,15 +255,25 @@ public class StatisticsUI extends javax.swing.JFrame {
         TopHourScrPn.setViewportView(TopHourList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 7;
-        gridBagConstraints.gridwidth = 5;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(TopHourScrPn, gridBagConstraints);
+
+        backBtn.setBackground(new java.awt.Color(50, 50, 50));
+        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        backBtn.setForeground(new java.awt.Color(225, 225, 225));
+        backBtn.setText("Back");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 6, 0, 41);
+        getContentPane().add(backBtn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -315,5 +332,6 @@ public class StatisticsUI extends javax.swing.JFrame {
     private javax.swing.JScrollPane TopGenreScrPn;
     private javax.swing.JList<String> TopHourList;
     private javax.swing.JScrollPane TopHourScrPn;
+    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
