@@ -41,6 +41,7 @@ public class ManageMembersUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
+        backBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         AddUserBtn = new javax.swing.JButton();
         EditUserBtn = new javax.swing.JButton();
@@ -64,6 +65,18 @@ public class ManageMembersUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
+
+        backBtn.setBackground(new java.awt.Color(50, 50, 50));
+        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        backBtn.setForeground(new java.awt.Color(225, 225, 225));
+        backBtn.setText("Back");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 41);
+        getContentPane().add(backBtn, gridBagConstraints);
 
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -151,7 +164,7 @@ public class ManageMembersUI extends javax.swing.JFrame {
         MembersList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         MembersList.setForeground(new java.awt.Color(225, 225, 225));
         MembersList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Member Full Name - Date of Birth - Gender - Username" };
+            String[] strings = { "Member Full Name - Date of Birth - Gender - Username - No. Loans" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -218,5 +231,6 @@ public class ManageMembersUI extends javax.swing.JFrame {
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
+    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
