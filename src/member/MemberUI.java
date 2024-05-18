@@ -47,7 +47,6 @@ public class MemberUI extends javax.swing.JFrame {
         StatsHistoryBtn = new javax.swing.JButton();
         SignOutBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
-        SpacerLbl = new javax.swing.JLabel();
         NotificationHeadingLbl = new javax.swing.JLabel();
         NotificationScrlPn = new javax.swing.JScrollPane();
         NotificationList = new javax.swing.JList<>();
@@ -72,6 +71,8 @@ public class MemberUI extends javax.swing.JFrame {
         ManageBooksBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageBooksBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageBooksBtn.setText("Manage Books");
+        ManageBooksBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ManageBooksBtn.setPreferredSize(new java.awt.Dimension(108, 30));
         ManageBooksBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 ManageBooksBtnActionPerformed(evt);
@@ -81,8 +82,8 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipady = 34;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipady = 20;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(ManageBooksBtn, gridBagConstraints);
@@ -91,12 +92,14 @@ public class MemberUI extends javax.swing.JFrame {
         ManageAccountBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageAccountBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageAccountBtn.setText("Manage Account");
+        ManageAccountBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ManageAccountBtn.setPreferredSize(new java.awt.Dimension(120, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipady = 34;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipady = 20;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(ManageAccountBtn, gridBagConstraints);
@@ -105,12 +108,14 @@ public class MemberUI extends javax.swing.JFrame {
         StatsHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         StatsHistoryBtn.setForeground(new java.awt.Color(50, 50, 50));
         StatsHistoryBtn.setText("Statistics and History");
+        StatsHistoryBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        StatsHistoryBtn.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
         gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipady = 34;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.ipady = 20;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(StatsHistoryBtn, gridBagConstraints);
@@ -119,12 +124,14 @@ public class MemberUI extends javax.swing.JFrame {
         SignOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SignOutBtn.setForeground(new java.awt.Color(225, 225, 225));
         SignOutBtn.setText("Sign out");
+        SignOutBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        SignOutBtn.setPreferredSize(new java.awt.Dimension(74, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 5;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipady = 34;
+        gridBagConstraints.ipady = 20;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(SignOutBtn, gridBagConstraints);
@@ -139,12 +146,6 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHEAST;
         getContentPane().add(HelpBtn, gridBagConstraints);
 
-        SpacerLbl.setText("     ");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 5;
-        gridBagConstraints.gridy = 3;
-        getContentPane().add(SpacerLbl, gridBagConstraints);
-
         NotificationHeadingLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 14)); // NOI18N
         NotificationHeadingLbl.setForeground(new java.awt.Color(66, 159, 175));
         NotificationHeadingLbl.setText("Notifications:");
@@ -154,6 +155,7 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.VERTICAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 26, 0, 0);
         getContentPane().add(NotificationHeadingLbl, gridBagConstraints);
 
         NotificationScrlPn.setPreferredSize(new java.awt.Dimension(214, 86));
@@ -180,6 +182,7 @@ public class MemberUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 26, 0, 0);
         getContentPane().add(NotificationScrlPn, gridBagConstraints);
 
         NotificationBtn.setBackground(new java.awt.Color(50, 50, 50));
@@ -244,7 +247,6 @@ public class MemberUI extends javax.swing.JFrame {
     private javax.swing.JList<String> NotificationList;
     private javax.swing.JScrollPane NotificationScrlPn;
     private javax.swing.JButton SignOutBtn;
-    private javax.swing.JLabel SpacerLbl;
     private javax.swing.JButton StatsHistoryBtn;
     private javax.swing.JLabel WelcomeLbl;
     // End of variables declaration//GEN-END:variables
