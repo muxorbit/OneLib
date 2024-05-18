@@ -73,13 +73,12 @@ public class LibrarianUI extends javax.swing.JFrame {
         ManageBooksBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageBooksBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageBooksBtn.setText("Manage Books");
+        ManageBooksBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageBooksBtn.setPreferredSize(new java.awt.Dimension(129, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 21;
-        gridBagConstraints.ipady = 34;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
         getContentPane().add(ManageBooksBtn, gridBagConstraints);
@@ -88,12 +87,12 @@ public class LibrarianUI extends javax.swing.JFrame {
         ManageMembersBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageMembersBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageMembersBtn.setText("Manage Members");
-        ManageMembersBtn.setPreferredSize(new java.awt.Dimension(129, 23));
+        ManageMembersBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ManageMembersBtn.setPreferredSize(new java.awt.Dimension(150, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 4;
         gridBagConstraints.ipady = 34;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -103,12 +102,12 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewRequestsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ViewRequestsBtn.setForeground(new java.awt.Color(50, 50, 50));
         ViewRequestsBtn.setText("View Requests");
+        ViewRequestsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewRequestsBtn.setPreferredSize(new java.awt.Dimension(129, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.ipadx = 24;
         gridBagConstraints.ipady = 34;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -118,12 +117,12 @@ public class LibrarianUI extends javax.swing.JFrame {
         SignOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SignOutBtn.setForeground(new java.awt.Color(225, 225, 225));
         SignOutBtn.setText("Sign Out");
+        SignOutBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         SignOutBtn.setPreferredSize(new java.awt.Dimension(129, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 53;
         gridBagConstraints.ipady = 34;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -133,13 +132,13 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewStatsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ViewStatsBtn.setForeground(new java.awt.Color(50, 50, 50));
         ViewStatsBtn.setText("View Statistics");
+        ViewStatsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewStatsBtn.setPreferredSize(new java.awt.Dimension(129, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 25;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.ipady = 34;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
@@ -149,13 +148,13 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ViewHistoryBtn.setForeground(new java.awt.Color(225, 225, 225));
         ViewHistoryBtn.setText("View History");
+        ViewHistoryBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewHistoryBtn.setPreferredSize(new java.awt.Dimension(129, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 33;
         gridBagConstraints.ipady = 34;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -165,6 +164,8 @@ public class LibrarianUI extends javax.swing.JFrame {
         UpdateCredsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         UpdateCredsBtn.setForeground(new java.awt.Color(225, 225, 225));
         UpdateCredsBtn.setText("Update Credentials");
+        UpdateCredsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        UpdateCredsBtn.setPreferredSize(new java.awt.Dimension(150, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -178,13 +179,13 @@ public class LibrarianUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("? - Help");
+        HelpBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         HelpBtn.setPreferredSize(new java.awt.Dimension(129, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 57;
         gridBagConstraints.ipady = 34;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
@@ -198,10 +199,10 @@ public class LibrarianUI extends javax.swing.JFrame {
         gridBagConstraints.gridx = 5;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(18, 26, 0, 0);
         getContentPane().add(NotificationsHeadingLbl, gridBagConstraints);
 
-        NotificationScrlPn.setPreferredSize(new java.awt.Dimension(306, 86));
+        NotificationScrlPn.setPreferredSize(new java.awt.Dimension(256, 86));
 
         NotificationsList.setBackground(new java.awt.Color(50, 50, 50));
         NotificationsList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -214,7 +215,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         NotificationsList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         NotificationsList.setMaximumSize(new java.awt.Dimension(300, 18));
         NotificationsList.setMinimumSize(new java.awt.Dimension(300, 18));
-        NotificationsList.setPreferredSize(new java.awt.Dimension(300, 84));
+        NotificationsList.setPreferredSize(new java.awt.Dimension(250, 84));
         NotificationScrlPn.setViewportView(NotificationsList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -226,7 +227,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(1, 6, 0, 0);
+        gridBagConstraints.insets = new java.awt.Insets(1, 26, 0, 0);
         getContentPane().add(NotificationScrlPn, gridBagConstraints);
 
         NotificationBtn.setBackground(new java.awt.Color(50, 50, 50));
