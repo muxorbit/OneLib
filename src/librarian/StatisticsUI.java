@@ -61,7 +61,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("OneLib - View Statistics");
+        setTitle("OneLib - Statistics");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N

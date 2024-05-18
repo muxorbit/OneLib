@@ -52,7 +52,7 @@ public class RequestsUI extends javax.swing.JFrame {
         RequestsList = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("OneLib - View Requests");
+        setTitle("OneLib - Requests");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N

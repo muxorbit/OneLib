@@ -50,7 +50,7 @@ public class HistoryUI extends javax.swing.JFrame {
         HistoryList = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("OneLib - View History");
+        setTitle("OneLib - History");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
