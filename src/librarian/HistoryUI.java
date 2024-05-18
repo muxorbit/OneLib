@@ -133,7 +133,7 @@ public class HistoryUI extends javax.swing.JFrame {
         HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HistoryList.setForeground(new java.awt.Color(225, 225, 225));
         HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book Title - Author - ISBN - Date of Loan - Status - Borrowing Member - Due date/date of return" };
+            String[] strings = { "Book Title - Author - Book ID - ISBN - Date of Loan - Status - Borrowing Member - Due date/date of return" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });

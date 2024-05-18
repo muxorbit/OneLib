@@ -84,10 +84,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         AddBookBtn.setForeground(new java.awt.Color(225, 225, 225));
         AddBookBtn.setText("Add Book");
         AddBookBtn.setToolTipText("Opens up a dialog to add a new book");
+        AddBookBtn.setPreferredSize(new java.awt.Dimension(90, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(AddBookBtn, gridBagConstraints);
@@ -97,11 +98,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
         EditBookBtn.setText("Edit Book");
         EditBookBtn.setToolTipText("Opens up a dialog to edit the selected books details");
         EditBookBtn.setEnabled(false);
+        EditBookBtn.setPreferredSize(new java.awt.Dimension(90, 23));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(EditBookBtn, gridBagConstraints);
@@ -153,7 +155,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         BooksList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         BooksList.setForeground(new java.awt.Color(225, 225, 225));
         BooksList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book Title - Author - ISBN - Genre - Status" };
+            String[] strings = { "Book Title - Author - Book ID - ISBN - Genre - Status" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });

@@ -122,7 +122,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         bookList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         bookList.setForeground(new java.awt.Color(225, 225, 225));
         bookList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book title - Author - ISBN - Genre - Due Date or Availability" };
+            String[] strings = { "Book title - Author - Book ID - ISBN - Genre - Due Date or Availability" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
