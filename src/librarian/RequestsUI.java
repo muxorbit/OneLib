@@ -41,6 +41,7 @@ public class RequestsUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
+        backBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         AddRequestBtn = new javax.swing.JButton();
         EditRequestBtn = new javax.swing.JButton();
@@ -57,7 +58,7 @@ public class RequestsUI extends javax.swing.JFrame {
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
         TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
-        TitleLbl.setText("View Requests:");
+        TitleLbl.setText("Requests:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -65,6 +66,18 @@ public class RequestsUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
+
+        backBtn.setBackground(new java.awt.Color(50, 50, 50));
+        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        backBtn.setForeground(new java.awt.Color(225, 225, 225));
+        backBtn.setText("Back");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LAST_LINE_END;
+        gridBagConstraints.insets = new java.awt.Insets(0, 6, 0, 41);
+        getContentPane().add(backBtn, gridBagConstraints);
 
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -234,5 +247,6 @@ public class RequestsUI extends javax.swing.JFrame {
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
+    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
