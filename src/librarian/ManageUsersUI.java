@@ -12,12 +12,12 @@ import javax.imageio.ImageIO;
  *
  * @author djkpr
  */
-public class ManageAccountsUI extends javax.swing.JFrame {
+public class ManageUsersUI extends javax.swing.JFrame {
 
     /**
      * Creates new form ManageMembersUI
      */
-    public ManageAccountsUI() {
+    public ManageUsersUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
         
@@ -52,12 +52,12 @@ public class ManageAccountsUI extends javax.swing.JFrame {
         MembersList = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("OneLib - Manage Accounts");
+        setTitle("OneLib - Manage Users");
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
         TitleLbl.setForeground(new java.awt.Color(66, 159, 175));
-        TitleLbl.setText("Manage Accounts:");
+        TitleLbl.setText("Manage Users:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -164,7 +164,7 @@ public class ManageAccountsUI extends javax.swing.JFrame {
         MembersList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         MembersList.setForeground(new java.awt.Color(225, 225, 225));
         MembersList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Member Full Name - Date of Birth - Gender - Username - No. Loans" };
+            String[] strings = { "User Full Name - Date of Birth - Gender - Username - No. Loans" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -203,21 +203,23 @@ public class ManageAccountsUI extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageUsersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageUsersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageUsersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageUsersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
+        //</editor-fold>
         //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new ManageAccountsUI().setVisible(true);
+                new ManageUsersUI().setVisible(true);
             }
         });
     }
