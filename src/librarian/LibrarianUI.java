@@ -42,7 +42,7 @@ public class LibrarianUI extends javax.swing.JFrame {
 
         WelcomeLbl = new javax.swing.JLabel();
         ManageBooksBtn = new javax.swing.JButton();
-        ManageMembersBtn = new javax.swing.JButton();
+        ManageAccountsBtn = new javax.swing.JButton();
         ViewRequestsBtn = new javax.swing.JButton();
         SignOutBtn = new javax.swing.JButton();
         ViewStatsBtn = new javax.swing.JButton();
@@ -84,12 +84,13 @@ public class LibrarianUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(18, 6, 0, 0);
         getContentPane().add(ManageBooksBtn, gridBagConstraints);
 
-        ManageMembersBtn.setBackground(new java.awt.Color(67, 175, 90));
-        ManageMembersBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        ManageMembersBtn.setForeground(new java.awt.Color(50, 50, 50));
-        ManageMembersBtn.setText("Manage Members");
-        ManageMembersBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        ManageMembersBtn.setPreferredSize(new java.awt.Dimension(150, 30));
+        ManageAccountsBtn.setBackground(new java.awt.Color(67, 175, 90));
+        ManageAccountsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        ManageAccountsBtn.setForeground(new java.awt.Color(50, 50, 50));
+        ManageAccountsBtn.setText("Manage Accounts");
+        ManageAccountsBtn.setActionCommand("Manage Accounts");
+        ManageAccountsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ManageAccountsBtn.setPreferredSize(new java.awt.Dimension(150, 30));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -97,7 +98,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         gridBagConstraints.ipady = 20;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
-        getContentPane().add(ManageMembersBtn, gridBagConstraints);
+        getContentPane().add(ManageAccountsBtn, gridBagConstraints);
 
         ViewRequestsBtn.setBackground(new java.awt.Color(40, 166, 10));
         ViewRequestsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -281,8 +282,8 @@ public class LibrarianUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton HelpBtn;
+    private javax.swing.JButton ManageAccountsBtn;
     private javax.swing.JButton ManageBooksBtn;
-    private javax.swing.JButton ManageMembersBtn;
     private javax.swing.JButton NotificationBtn;
     private javax.swing.JScrollPane NotificationScrlPn;
     private javax.swing.JLabel NotificationsHeadingLbl;

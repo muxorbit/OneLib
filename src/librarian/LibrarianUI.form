@@ -63,7 +63,7 @@
         </Constraint>
       </Constraints>
     </Component>
-    <Component class="javax.swing.JButton" name="ManageMembersBtn">
+    <Component class="javax.swing.JButton" name="ManageAccountsBtn">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="5a" green="af" red="43" type="rgb"/>
@@ -74,7 +74,8 @@
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="32" green="32" red="32" type="rgb"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Manage Members"/>
+        <Property name="text" type="java.lang.String" value="Manage Accounts"/>
+        <Property name="actionCommand" type="java.lang.String" value="Manage Accounts"/>
         <Property name="horizontalAlignment" type="int" value="2"/>
         <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
           <Dimension value="[150, 30]"/>

@@ -12,12 +12,12 @@ import javax.imageio.ImageIO;
  *
  * @author djkpr
  */
-public class ManageMembersUI extends javax.swing.JFrame {
+public class ManageAccountsUI extends javax.swing.JFrame {
 
     /**
      * Creates new form ManageMembersUI
      */
-    public ManageMembersUI() {
+    public ManageAccountsUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
         
@@ -203,20 +203,21 @@ public class ManageMembersUI extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(ManageMembersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(ManageMembersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(ManageMembersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(ManageMembersUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(ManageAccountsUI.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new ManageMembersUI().setVisible(true);
+                new ManageAccountsUI().setVisible(true);
             }
         });
     }
