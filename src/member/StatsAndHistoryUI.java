@@ -7,6 +7,7 @@ package member;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -88,6 +89,11 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 0;
@@ -251,6 +257,18 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        JOptionPane.showMessageDialog(rootPane, "- The \"Back\" "
+                + "button goes back to the member's page.\n- The \"Reset "
+                + "History\" & \"Reset Statistics\" buttons open up a"
+                + "\nconfirmation dialog box & then resets your history/stats."
+                + "\n- The \"Search\" button searches the list of history "
+                + "entries\nfor any text you entered in the textbox next to it."
+                + "\n- If you click on any item in the list of history entries "
+                + "it selects it.",
+                "OneLib - Members Page - Help", 1);
+    }//GEN-LAST:event_HelpBtnActionPerformed
 
     /**
      * @param args the command line arguments
