@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -140,6 +141,12 @@ public class MemberUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Help - Opens help pop-up for this page");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 0;
@@ -202,6 +209,21 @@ public class MemberUI extends javax.swing.JFrame {
     private void ManageBooksBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageBooksBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_ManageBooksBtnActionPerformed
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        JOptionPane.showMessageDialog(rootPane, "- The \"Manage "
+                + "Books\" button goes to a different page where "
+                + "you can\ncheck in/out books etc.\n- The \"Manage "
+                + "Account\" button goes to a page where you can view or "
+                + "\nchange your accounts details.\n- The \"Statistics and "
+                + "History\" button goes to a page where you can\nview or clear "
+                + "all of your statistics and previous history entries.\n - "
+                + "The \"Sign Out\" button signs out of your account and\n"
+                + "returns to the login page.\n-- The notifications pane will "
+                + "show any important messages such as\nbooks that need to be"
+                + "checked in and the \"Clear\" button will clear all of them",
+                "OneLib - Members Page - Help", 1);
+    }//GEN-LAST:event_HelpBtnActionPerformed
 
     /**
      * @param args the command line arguments

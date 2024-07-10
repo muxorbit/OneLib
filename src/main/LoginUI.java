@@ -9,6 +9,7 @@ import librarian.*;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -193,7 +194,15 @@ public class LoginUI extends javax.swing.JFrame {
     }//GEN-LAST:event_CreateAccountBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(rootPane, "- Enter your "
+                + "username into the block next to \"Username:\"\n- Enter your "
+                + "password into the block next to \"Password:\"\n- If you are "
+                + "trying to go into an already existing account press the "
+                + "\"Log in\" button.\n- If you are trying to make an new "
+                + "account click on the create account button\nand a pop up "
+                + "will appear asking you to enter any other necessary info.",
+                "OneLib - Login - Help", 1); // messageType 1 is
+        // an information message
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void LogInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogInBtnActionPerformed
@@ -204,9 +213,6 @@ public class LoginUI extends javax.swing.JFrame {
         
         MemberUI memberUI = new MemberUI();
         memberUI.setVisible(true);
-        
-        //ViewStatisticsUI viewStatisticsUI = new librarian.ViewStatisticsUI();
-        //viewStatisticsUI.setVisible(true);
         
         //LibrarianUI librarianUI = new LibrarianUI();
         //librarianUI.setVisible(true);
