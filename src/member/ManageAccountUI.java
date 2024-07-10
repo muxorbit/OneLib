@@ -7,6 +7,7 @@ package member;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -85,6 +86,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -361,6 +367,23 @@ public class ManageAccountUI extends javax.swing.JFrame {
     private void DeleteAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteAccBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_DeleteAccBtnActionPerformed
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        JOptionPane.showMessageDialog(rootPane, "- The \"Delete "
+                + "Account\" button opens up a confirmation dialog box\n& "
+                + "asks for your password & then deletes your account.\n- The "
+                + "\"Back\" button goes back to the member's page.\n- The "
+                + "textboxes next to the: full name, date of birth, gender\n& "
+                + "username pieces of text allow you to edit that info "
+                + "\n& then click the save button next to them to update that "
+                + "info.\n- The textbox next to the ID Number text only shows "
+                + "stars\nuntil you press the \"Show\" button then it will "
+                + "show your ID number.\n- To change your password you need to "
+                + "type your old password\ninto the textbox next to the old "
+                + "password text,\nthe new password into the textbox next to "
+                + "the new password text\nand then click the update.",
+                "OneLib - Members Page - Help", 1);
+    }//GEN-LAST:event_HelpBtnActionPerformed
 
     /**
      * @param args the command line arguments
