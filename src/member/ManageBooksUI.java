@@ -7,6 +7,7 @@ package member;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -97,6 +98,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
         HelpBtn.setToolTipText("Click here for help");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -178,6 +184,19 @@ public class ManageBooksUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        JOptionPane.showMessageDialog(rootPane, "- The \"Back\" "
+                + " button goes back to the member's page.\n- The \"Request "
+                + "Book\" opens a dialog box where you can enter info to "
+                + "request a book.\n- The \"Check in\" button checks the "
+                + "selected book in if the user has checked it out.\n- The \""
+                + "Check out\" button checks the selected book out if it's "
+                + "available.\n- The \"Search\" button search the list of "
+                + "books for any text in the search bar next to it.\n- "
+                + "Clicking an book in the list of books selects it.",
+                "OneLib - Member's Manage Books Page - Help", 1);
+    }//GEN-LAST:event_HelpBtnActionPerformed
 
     /**
      * @param args the command line arguments
