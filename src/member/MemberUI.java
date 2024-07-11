@@ -95,6 +95,11 @@ public class MemberUI extends javax.swing.JFrame {
         ManageAccountBtn.setText("Manage Account");
         ManageAccountBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageAccountBtn.setPreferredSize(new java.awt.Dimension(120, 30));
+        ManageAccountBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ManageAccountBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
@@ -111,6 +116,11 @@ public class MemberUI extends javax.swing.JFrame {
         StatsHistoryBtn.setText("Statistics and History");
         StatsHistoryBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         StatsHistoryBtn.setPreferredSize(new java.awt.Dimension(150, 30));
+        StatsHistoryBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                StatsHistoryBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
@@ -207,7 +217,9 @@ public class MemberUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ManageBooksBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageBooksBtnActionPerformed
-        // TODO add your handling code here:
+        ManageBooksUI manageBooksUI = new ManageBooksUI(this);
+        manageBooksUI.setVisible(true);
+        this.setVisible(false); // Temp close
     }//GEN-LAST:event_ManageBooksBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -224,6 +236,18 @@ public class MemberUI extends javax.swing.JFrame {
                 + "checked in and the \"Clear\" button will clear all of them",
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void ManageAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageAccountBtnActionPerformed
+        ManageAccountUI manageAccountUI = new ManageAccountUI();
+        manageAccountUI.setVisible(true);
+        this.setVisible(false); // Temp close
+    }//GEN-LAST:event_ManageAccountBtnActionPerformed
+
+    private void StatsHistoryBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StatsHistoryBtnActionPerformed
+        StatsAndHistoryUI statsAndHistoryUI = new StatsAndHistoryUI();
+        statsAndHistoryUI.setVisible(true);
+        this.setVisible(false); // Temp close
+    }//GEN-LAST:event_StatsHistoryBtnActionPerformed
 
     /**
      * @param args the command line arguments
