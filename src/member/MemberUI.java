@@ -244,7 +244,7 @@ public class MemberUI extends javax.swing.JFrame {
     }//GEN-LAST:event_ManageAccountBtnActionPerformed
 
     private void StatsHistoryBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StatsHistoryBtnActionPerformed
-        StatsAndHistoryUI statsAndHistoryUI = new StatsAndHistoryUI();
+        StatsAndHistoryUI statsAndHistoryUI = new StatsAndHistoryUI(this);
         statsAndHistoryUI.setVisible(true);
         this.setVisible(false); // Temp close
     }//GEN-LAST:event_StatsHistoryBtnActionPerformed
