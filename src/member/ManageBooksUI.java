@@ -15,9 +15,24 @@ import javax.swing.JOptionPane;
  */
 public class ManageBooksUI extends javax.swing.JFrame {
 
+    MemberUI memberUI = new MemberUI();
     /**
      * Creates new form ManageBooksUI
      */
+    public ManageBooksUI(MemberUI temp) {
+        initComponents();
+        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        memberUI = temp;
+        
+        // Sets icon
+        try {
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            }
+        catch (IOException exc) {
+            System.out.println("Error: Logo not found!");
+        }
+    }
+    
     public ManageBooksUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
@@ -175,6 +190,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
         backBtn.setToolTipText("Goes back to the members page");
+        backBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -197,6 +217,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
                 + "Clicking an book in the list of books selects it.",
                 "OneLib - Member's Manage Books Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        memberUI.setVisible(true);
+        this.dispose(); // Perma close
+    }//GEN-LAST:event_backBtnActionPerformed
 
     /**
      * @param args the command line arguments
