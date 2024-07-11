@@ -238,7 +238,7 @@ public class MemberUI extends javax.swing.JFrame {
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void ManageAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageAccountBtnActionPerformed
-        ManageAccountUI manageAccountUI = new ManageAccountUI();
+        ManageAccountUI manageAccountUI = new ManageAccountUI(this);
         manageAccountUI.setVisible(true);
         this.setVisible(false); // Temp close
     }//GEN-LAST:event_ManageAccountBtnActionPerformed

@@ -18,6 +18,24 @@ public class ManageAccountUI extends javax.swing.JFrame {
     /**
      * Creates new form ManageAccountUI
      */
+    
+    MemberUI memberUI = new MemberUI();
+    
+    public ManageAccountUI(MemberUI temp) {
+        initComponents();
+        // Sets background to black
+        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        memberUI = temp;
+        
+        // Sets icon
+        try {
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            }
+        catch (IOException exc) {
+            System.out.println("Error: Logo not found!");
+        }
+    }
+    
     public ManageAccountUI() {
         initComponents();
         // Sets background to black
@@ -353,6 +371,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -384,6 +407,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
                 + "the new password text\nand then click the update.",
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        memberUI.setVisible(true);
+        this.dispose(); // Perma close
+    }//GEN-LAST:event_backBtnActionPerformed
 
     /**
      * @param args the command line arguments
