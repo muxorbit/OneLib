@@ -254,6 +254,17 @@ public class LoginUI extends javax.swing.JFrame {
                 new LoginUI().setVisible(true);
             }
         });
+        
+        // How to use the select method in DatabaseManager
+        //String temp[] = new String[0];
+        //String DB[][] = DatabaseManager.select("tblMembers", temp, 0, false, temp, "", temp, "");
+        //for (int i = 0; i < DB.length; i++) {
+        //        for (int j = 0; j < DB[i].length; j++) {
+        //            System.out.print(DB[i][j] + "\t");
+        //        }
+        //        System.out.println("");
+        //    }
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
