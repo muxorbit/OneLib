@@ -257,13 +257,28 @@ public class LoginUI extends javax.swing.JFrame {
         
         // How to use the select method in DatabaseManager
         //String temp[] = new String[0];
-        //String DB[][] = DatabaseManager.select("tblMembers", temp, 0, false, temp, "", temp, "");
+        //String DB[][] = DatabaseManager.select("tblMembers", temp,
+        //        0, false, temp, "", temp, "");
         //for (int i = 0; i < DB.length; i++) {
         //        for (int j = 0; j < DB[i].length; j++) {
         //            System.out.print(DB[i][j] + "\t");
         //        }
         //        System.out.println("");
         //    }
+        
+        // How to use the insert method in DatabaseManager
+        //LocalDateTime ldt = LocalDateTime.now();
+        //DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
+        //        + " hh:mm:ss a");
+        //String locDateStr = dtf.format(ldt);
+        
+        //String columns [] = new String [2];
+        //columns[0] = "MemberFullName";
+        //columns[1] = "MemberDateOfBirth";
+        //String values [] = new String [2];
+        //values[0] = "\"John Doe\"";
+        //values[1] = "#" + locDateStr + "#";
+        //DatabaseManager.insert("tblMembers", columns, values, "");
         
     }
 

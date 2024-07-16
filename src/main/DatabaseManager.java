@@ -105,8 +105,6 @@ public class DatabaseManager {
             // Adds the conditions part of the statement if there is
             sql += "\n" + conditions;
             
-            System.out.println(sql);
-            
             // Compiles & runs statement
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
             ResultSet rs = sqlStmt.executeQuery();
@@ -137,5 +135,64 @@ public class DatabaseManager {
             ex.printStackTrace();
         }
         return returnStr;
+    }
+    
+    public static void insert(String tbl, String [] columns, String [] values,
+            String conditions) {
+        try {
+            // Variables
+            conn = DriverManager.getConnection(DATABASEPATH);
+            System.out.println("Database connection successful\n");
+            String sql = "INSERT INTO ";
+            
+            sql += tbl;
+            
+            if (columns.length > 0) {
+                sql += "(";
+            }
+            
+            // Adds each column in the array to the statement
+            for (int i = 0; i < columns.length; i++) {
+                sql += columns[i] + ", ";
+            }
+            
+            // Removes the extra ',' & closes the () & if there isn't then that 
+            // means there wasn't any columns & so it adds a star instead
+            if (sql.contains(",")) {
+                String temp = sql.substring(0,
+                        sql.lastIndexOf(","));
+                String temp2 = sql.substring(sql.lastIndexOf(",") + 2);
+                sql = temp + temp2 + ") ";
+            }
+            
+            if (values.length > 0) {
+                sql += "\nVALUES (";
+            }
+            
+            // Temp string to hold the values to check for ',' without
+            // influence from the rest of the program
+            String tempV = "";
+            
+            for (int i = 0; i < values.length; i++) {
+                tempV += values[i] + ", ";
+            }
+            
+            if (tempV.contains(",")) {
+                String temp = tempV.substring(0,
+                        tempV.lastIndexOf(","));
+                String temp2 = tempV.substring(tempV.lastIndexOf(",") + 2);
+                sql += temp + temp2 + ") ";
+            }
+            
+            // Adds the conditions part of the statement if there is
+            sql += "\n" + conditions;
+            
+            // Execute the SQL command
+            PreparedStatement sqlStmt = conn.prepareStatement(sql);
+            sqlStmt.executeUpdate();
+            conn.close();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
     }
 }
