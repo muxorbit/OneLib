@@ -280,6 +280,11 @@ public class LoginUI extends javax.swing.JFrame {
         //values[1] = "#" + locDateStr + "#";
         //DatabaseManager.insert("tblMembers", columns, values, "");
         
+        // Hot to use the update method in DatabaseManager
+        String change [] = new String[1];
+        change[0] = "MemberUsername=\"JDxUpdated\"";
+        DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

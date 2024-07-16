@@ -130,6 +130,7 @@ public class DatabaseManager {
                 
             }
             
+            // Closes the database connection as done with it
             conn.close();
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -142,7 +143,6 @@ public class DatabaseManager {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH);
-            System.out.println("Database connection successful\n");
             String sql = "INSERT INTO ";
             
             sql += tbl;
@@ -182,6 +182,42 @@ public class DatabaseManager {
                         tempV.lastIndexOf(","));
                 String temp2 = tempV.substring(tempV.lastIndexOf(",") + 2);
                 sql += temp + temp2 + ") ";
+            }
+            
+            // Adds the conditions part of the statement if there is
+            sql += "\n" + conditions;
+            
+            // Execute the SQL command
+            PreparedStatement sqlStmt = conn.prepareStatement(sql);
+            sqlStmt.executeUpdate();
+            conn.close();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+    }
+    
+    public static void update(String tbl, String change [], String conditions) {
+        try {
+            // Variables
+            conn = DriverManager.getConnection(DATABASEPATH);
+            String sql = "UPDATE ";
+            
+            // No need for check for whether the change array is empty as this
+            // method does nothing if its empty
+            sql += tbl + "\nSET ";
+            
+            // Adds each change in the array to the statement
+            for (int i = 0; i < change.length; i++) {
+                sql += change[i] + ", ";
+            }
+            
+            // Removes the extra ',' & closes the () & if there isn't then that 
+            // means there wasn't any columns & so it adds a star instead
+            if (sql.contains(",")) {
+                String temp = sql.substring(0,
+                        sql.lastIndexOf(","));
+                String temp2 = sql.substring(sql.lastIndexOf(",") + 1);
+                sql = temp + temp2;
             }
             
             // Adds the conditions part of the statement if there is
