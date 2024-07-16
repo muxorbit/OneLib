@@ -281,9 +281,9 @@ public class LoginUI extends javax.swing.JFrame {
         //DatabaseManager.insert("tblMembers", columns, values, "");
         
         // Hot to use the update method in DatabaseManager
-        String change [] = new String[1];
-        change[0] = "MemberUsername=\"JDxUpdated\"";
-        DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
+        //String change [] = new String[1];
+        //change[0] = "MemberUsername=\"JDxUpdated\"";
+        //DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
         
     }
 
