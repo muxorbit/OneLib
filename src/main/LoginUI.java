@@ -285,6 +285,9 @@ public class LoginUI extends javax.swing.JFrame {
         //change[0] = "MemberUsername=\"JDxUpdated\"";
         //DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
         
+        // How to use the delete method in DatabaseManager
+        //DatabaseManager.delete("tblMembers", "WHERE MemberID=1");
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -231,4 +231,32 @@ public class DatabaseManager {
             ex.printStackTrace();
         }
     }
+    
+    public static void delete(String tbl, String conditions) {
+        try {
+            // Variables
+            conn = DriverManager.getConnection(DATABASEPATH);
+            System.out.println("Database connection successful\n");
+            String sql = "DELETE FROM ";
+            
+            sql += tbl;
+            
+            // Adds the conditions part of the statement if there is
+            sql += "\n" + conditions;
+            
+            System.out.println(sql + "\n");
+            
+            // Execute the SQL command
+            PreparedStatement sqlStmt = conn.prepareStatement(sql);
+            int rows = 0;
+            rows += sqlStmt.executeUpdate();
+            
+            if (rows > 0) {
+                System.out.println(rows + " record was/were deleted.");
+            }
+            conn.close();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+    }
 }
