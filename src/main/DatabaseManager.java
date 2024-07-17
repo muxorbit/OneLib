@@ -259,4 +259,37 @@ public class DatabaseManager {
             ex.printStackTrace();
         }
     }
+    
+    public static String getAvg(String tbl, String column, String conditions) {
+        String returnStr = "";
+        try {
+            // Variables
+            conn = DriverManager.getConnection(DATABASEPATH);
+            System.out.println("Database connection successful\n");
+            String sql = "SELECT AVG(";
+            
+            // Adds the column & table to get the average from
+            sql += column + ")\nFROM " + tbl;
+            
+            // Adds the conditions part of the statement if there is
+            sql += "\n" + conditions;
+            
+            System.out.println(sql + "\n");
+            
+            // Execute the SQL command
+            PreparedStatement sqlStmt = conn.prepareStatement(sql);
+            ResultSet rs = sqlStmt.executeQuery();
+            
+            while (rs.next()) {
+                // Uses getString to avoid any data type mismatch issues with
+                // integers, doubles, dates etc.
+                returnStr = rs.getString(1);
+            }
+            
+            conn.close();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        return returnStr;
+    }
 }

@@ -288,6 +288,10 @@ public class LoginUI extends javax.swing.JFrame {
         // How to use the delete method in DatabaseManager
         //DatabaseManager.delete("tblMembers", "WHERE MemberID=1");
         
+        // How to use the getAvg method in DatabaseManager
+        //System.out.println(DatabaseManager.getAvg("tblMembers",
+        //        "MemberDateOfBirth", ""));
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
