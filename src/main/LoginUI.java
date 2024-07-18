@@ -254,44 +254,6 @@ public class LoginUI extends javax.swing.JFrame {
                 new LoginUI().setVisible(true);
             }
         });
-        
-        // How to use the select method in DatabaseManager
-        //String temp[] = new String[0];
-        //String DB[][] = DatabaseManager.select("tblMembers", temp,
-        //        0, false, temp, "", temp, "");
-        //for (int i = 0; i < DB.length; i++) {
-        //        for (int j = 0; j < DB[i].length; j++) {
-        //            System.out.print(DB[i][j] + "\t");
-        //        }
-        //        System.out.println("");
-        //    }
-        
-        // How to use the insert method in DatabaseManager
-        //LocalDateTime ldt = LocalDateTime.now();
-        //DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
-        //        + " hh:mm:ss a");
-        //String locDateStr = dtf.format(ldt);
-        
-        //String columns [] = new String [2];
-        //columns[0] = "MemberFullName";
-        //columns[1] = "MemberDateOfBirth";
-        //String values [] = new String [2];
-        //values[0] = "\"John Doe\"";
-        //values[1] = "#" + locDateStr + "#";
-        //DatabaseManager.insert("tblMembers", columns, values, "");
-        
-        // Hot to use the update method in DatabaseManager
-        //String change [] = new String[1];
-        //change[0] = "MemberUsername=\"JDxUpdated\"";
-        //DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
-        
-        // How to use the delete method in DatabaseManager
-        //DatabaseManager.delete("tblMembers", "WHERE MemberID=1");
-        
-        // How to use the getAvg method in DatabaseManager
-        //System.out.println(DatabaseManager.getAvg("tblMembers",
-        //        "MemberDateOfBirth", ""));
-        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -20,6 +20,16 @@ public class DatabaseManager {
             + "db";
     
     // Runs a select command on the DB with all given parameters
+    // Example of how to use the select method:
+    //String temp[] = new String[0];
+    //String DB[][] = DatabaseManager.select("tblMembers", temp,
+    //        0, false, temp, "", temp, "");
+    //for (int i = 0; i < DB.length; i++) {
+    //        for (int j = 0; j < DB[i].length; j++) {
+    //            System.out.print(DB[i][j] + "\t");
+    //        }
+    //        System.out.println("");
+    //    }
     public static String [][] select(String tbl, String fields[], int top,
             boolean distinct, String group[], String having, String order[],
             String conditions) {
@@ -138,6 +148,19 @@ public class DatabaseManager {
         return returnStr;
     }
     
+    // Example of how to use the insert method:
+    //LocalDateTime ldt = LocalDateTime.now();
+    //DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
+    //        + " hh:mm:ss a");
+    //String locDateStr = dtf.format(ldt);
+      
+    //String columns [] = new String [2];
+    //columns[0] = "MemberFullName";
+    //columns[1] = "MemberDateOfBirth";
+    //String values [] = new String [2];
+    //values[0] = "\"John Doe\"";
+    //values[1] = "#" + locDateStr + "#";
+    //DatabaseManager.insert("tblMembers", columns, values, "");
     public static void insert(String tbl, String [] columns, String [] values,
             String conditions) {
         try {
@@ -156,8 +179,6 @@ public class DatabaseManager {
                 sql += columns[i] + ", ";
             }
             
-            // Removes the extra ',' & closes the () & if there isn't then that 
-            // means there wasn't any columns & so it adds a star instead
             if (sql.contains(",")) {
                 String temp = sql.substring(0,
                         sql.lastIndexOf(","));
@@ -184,18 +205,22 @@ public class DatabaseManager {
                 sql += temp + temp2 + ") ";
             }
             
-            // Adds the conditions part of the statement if there is
             sql += "\n" + conditions;
             
             // Execute the SQL command
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
             sqlStmt.executeUpdate();
+            
             conn.close();
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
     }
     
+    // Example of how to use the update method:
+    //String change [] = new String[1];
+    //change[0] = "MemberUsername=\"JDxUpdated\"";
+    //DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
     public static void update(String tbl, String change [], String conditions) {
         try {
             // Variables
@@ -211,8 +236,6 @@ public class DatabaseManager {
                 sql += change[i] + ", ";
             }
             
-            // Removes the extra ',' & closes the () & if there isn't then that 
-            // means there wasn't any columns & so it adds a star instead
             if (sql.contains(",")) {
                 String temp = sql.substring(0,
                         sql.lastIndexOf(","));
@@ -220,61 +243,57 @@ public class DatabaseManager {
                 sql = temp + temp2;
             }
             
-            // Adds the conditions part of the statement if there is
             sql += "\n" + conditions;
             
             // Execute the SQL command
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
             sqlStmt.executeUpdate();
+            
             conn.close();
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
     }
     
+    // Example of how to use the delete method:
+    //DatabaseManager.delete("tblMembers", "WHERE MemberID=1");
     public static void delete(String tbl, String conditions) {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH);
-            System.out.println("Database connection successful\n");
             String sql = "DELETE FROM ";
             
             sql += tbl;
             
-            // Adds the conditions part of the statement if there is
             sql += "\n" + conditions;
-            
-            System.out.println(sql + "\n");
             
             // Execute the SQL command
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
             int rows = 0;
-            rows += sqlStmt.executeUpdate();
+            sqlStmt.executeUpdate();
             
-            if (rows > 0) {
-                System.out.println(rows + " record was/were deleted.");
-            }
             conn.close();
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
     }
     
+    // Gets the average of all the fields in a given column that match the given
+    // conditions
+    // Example of how to use the getAvg method:
+    //System.out.println(DatabaseManager.getAvg("tblMembers",
+    //        "MemberDateOfBirth", ""));
     public static String getAvg(String tbl, String column, String conditions) {
         String returnStr = "";
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH);
-            System.out.println("Database connection successful\n");
             String sql = "SELECT AVG(";
             
             // Adds the column & table to get the average from
             sql += column + ")\nFROM " + tbl;
             
-            // Adds the conditions part of the statement if there is
             sql += "\n" + conditions;
-            
-            System.out.println(sql + "\n");
             
             // Execute the SQL command
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
