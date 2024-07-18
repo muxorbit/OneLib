@@ -9,7 +9,7 @@ import java.sql.ResultSetMetaData;
 
 /**
  *
- * @author Damian Kluza
+ * @author Djkcool
  * IT PAT - OneLib
  */
 
@@ -19,17 +19,18 @@ public class DatabaseManager {
     public static final String DATABASEPATH = "jdbc:ucanaccess://res/OneLib.acc"
             + "db";
     
-    // Runs a select command on the DB with all given parameters
-    // Example of how to use the select method:
-    //String temp[] = new String[0];
-    //String DB[][] = DatabaseManager.select("tblMembers", temp,
-    //        0, false, temp, "", temp, "");
-    //for (int i = 0; i < DB.length; i++) {
-    //        for (int j = 0; j < DB[i].length; j++) {
-    //            System.out.print(DB[i][j] + "\t");
-    //        }
-    //        System.out.println("");
-    //    }
+    /* Runs a select command on the DB with all given parameters
+    Example of how to use the select method:
+    String temp[] = new String[0];
+    String DB[][] = DatabaseManager.select("tblMembers", temp,
+            0, false, temp, "", temp, "");
+    for (int i = 0; i < DB.length; i++) {
+            for (int j = 0; j < DB[i].length; j++) {
+                System.out.print(DB[i][j] + "\t");
+            }
+            System.out.println("");
+        }
+    */
     public static String [][] select(String tbl, String fields[], int top,
             boolean distinct, String group[], String having, String order[],
             String conditions) {
@@ -148,19 +149,20 @@ public class DatabaseManager {
         return returnStr;
     }
     
-    // Example of how to use the insert method:
-    //LocalDateTime ldt = LocalDateTime.now();
-    //DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
-    //        + " hh:mm:ss a");
-    //String locDateStr = dtf.format(ldt);
+    /* Example of how to use the insert method:
+    LocalDateTime ldt = LocalDateTime.now();
+    DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
+            + " hh:mm:ss a");
+    String locDateStr = dtf.format(ldt);
       
-    //String columns [] = new String [2];
-    //columns[0] = "MemberFullName";
-    //columns[1] = "MemberDateOfBirth";
-    //String values [] = new String [2];
-    //values[0] = "\"John Doe\"";
-    //values[1] = "#" + locDateStr + "#";
-    //DatabaseManager.insert("tblMembers", columns, values, "");
+    String columns [] = new String [2];
+    columns[0] = "MemberFullName";
+    columns[1] = "MemberDateOfBirth";
+    String values [] = new String [2];
+    values[0] = "\"John Doe\"";
+    values[1] = "#" + locDateStr + "#";
+    DatabaseManager.insert("tblMembers", columns, values, "");
+    */
     public static void insert(String tbl, String [] columns, String [] values,
             String conditions) {
         try {
@@ -217,10 +219,11 @@ public class DatabaseManager {
         }
     }
     
-    // Example of how to use the update method:
-    //String change [] = new String[1];
-    //change[0] = "MemberUsername=\"JDxUpdated\"";
-    //DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
+    /* Example of how to use the update method:
+    String change [] = new String[1];
+    change[0] = "MemberUsername=\"JDxUpdated\"";
+    DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
+    */
     public static void update(String tbl, String change [], String conditions) {
         try {
             // Variables
@@ -278,11 +281,12 @@ public class DatabaseManager {
         }
     }
     
-    // Gets the average of all the fields in a given column that match the given
-    // conditions
-    // Example of how to use the getAvg method:
-    //System.out.println(DatabaseManager.getAvg("tblMembers",
-    //        "MemberDateOfBirth", ""));
+    /* Gets the average of all the fields in a given column that match the given
+    conditions
+    Example of how to use the getAvg method:
+    System.out.println(DatabaseManager.getAvg("tblMembers",
+            "MemberDateOfBirth", ""));
+    */
     public static String getAvg(String tbl, String column, String conditions) {
         String returnStr = "";
         try {
