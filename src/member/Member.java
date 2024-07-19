@@ -14,13 +14,12 @@ public class Member {
     private String fullName, username, password;
     private LocalDate dateOfBirth;
     private char gender;
-    private String[] statisticsArr;
-    private int[] historyArr;
+    private String[] statisticsArr, historyArr;
     
 
     // Constructor
     public Member(int ID, int IDN, String fN, String uname, String pword,
-            LocalDate dob, char g, int hBID[], String[] statsArr) {
+            LocalDate dob, char g, String hBID[], String[] statsArr) {
         this.memberID = ID;
         this.IDNumber = IDN;
         this.fullName = fN;
@@ -57,7 +56,7 @@ public class Member {
         return username;
     }
 
-    public int[] getHistoryArr() {
+    public String[] getHistoryArr() {
         return historyArr;
     }
 
@@ -97,5 +96,27 @@ public class Member {
                 + historyArr;
     }
     
+    public void addMemberHistoryEntry(String hE) {
+        // Creates a new array to store old data & new data (inc size)
+        String tempArr[] = new String[historyArr.length + 1];
+        for (int i = 0; i < historyArr.length; i++) {
+            tempArr[i] = historyArr[i];
+        }
+        tempArr[historyArr.length] = hE;
+        historyArr = tempArr;
+        
+        // Puts the array into a string that can be stored in the database
+        String [] changes = new String [1];
+        changes[1] = "MemberHistoryBookID=\"{";
+        for (int i = 0; i < tempArr.length; i++) {
+            changes[1] += tempArr[i] + ", ";
+        }
+        changes[1] = changes[1].substring(0, changes[1].length() - 3);
+        changes[1] += "}\"";
+        String conditions = "WHERE MemberID=" + memberID;
+        
+        // Updates the user's data in the database
+        main.DatabaseManager.update("tblMembers", changes, conditions);
+    }
     
 }
