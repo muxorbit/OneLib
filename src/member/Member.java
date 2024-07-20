@@ -119,4 +119,36 @@ public class Member {
         main.DatabaseManager.update("tblMembers", changes, conditions);
     }
     
+    public void removeMemberHistoryEntry(String ID) {
+        // Finds the position of the given ID in the array & stores it
+        int pos = -1;
+        for (int i = 0; i < historyArr.length; i++) {
+            if (historyArr[i].equalsIgnoreCase(ID)) {
+                pos = i;
+            }
+        }
+        
+        // Leaves the method before doing anything if the ID isn't found in the
+        // array
+        if (pos == -1) {
+            return;
+        }
+        
+        // Creates a temp array to store the smaller array
+        String tempArr[] = new String[historyArr.length - 1];
+        
+        // Shifts everything up one, deleting the id
+        for (int i = pos; i < historyArr.length - 1; i++) {
+            historyArr[i] = historyArr[i + 1];
+        }
+        
+        // Saves everything into the new array
+        for (int i = 0; i < tempArr.length; i++) {
+            tempArr[i] = historyArr[i];
+        }
+        
+        // Overrides the old array with the new smaller array
+        historyArr = tempArr;
+    }
+    
 }
