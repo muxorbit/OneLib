@@ -149,6 +149,20 @@ public class Member {
         
         // Overrides the old array with the new smaller array
         historyArr = tempArr;
+        
+        // Stores the change
+        String [] changes = new String [1];
+        changes[1] = "MemberHistoryBookID=\"{";
+        
+        for (int i = 0; i < tempArr.length; i++) {
+            changes[1] += tempArr[i] + ", ";
+        }
+        
+        changes[1] = changes[1].substring(0, changes[1].length() - 3);
+        changes[1] += "}\"";
+        String conditions = "WHERE MemberID=" + memberID;
+        
+        main.DatabaseManager.update("tblMembers", changes, conditions);
     }
     
     public void resetHistory() {
