@@ -151,4 +151,15 @@ public class Member {
         historyArr = tempArr;
     }
     
+    public void resetHistory() {
+        // Resets the variable
+        historyArr = new String[0];
+        
+        // And saves the change to the database
+        String changes[] = new String[1];
+        changes[0] = "MemberHistoryBookID=\"{}\"";
+        String conditions = "WHERE MemberID=" + memberID;
+        main.DatabaseManager.update("tblMembers", changes, conditions);
+    }
+    
 }
