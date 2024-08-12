@@ -1,9 +1,5 @@
 package member;
 
-import com.password4j.Argon2Function;
-import com.password4j.Hash;
-import com.password4j.Password;
-import com.password4j.types.Argon2;
 import java.time.LocalDate;
 
 /**
@@ -14,15 +10,15 @@ import java.time.LocalDate;
 
 public class Member {
     // Variables
-    private int memberID, IDNumber;
-    private String fullName, username, password;
+    private int memberID;
+    private String fullName, username, password, IDNumber;
     private LocalDate dateOfBirth;
     private char gender;
     private String[] statisticsArr, historyArr;
     
 
     // Constructor
-    public Member(int ID, int IDN, String fN, String uname, String pword,
+    public Member(int ID, String IDN, String fN, String uname, String pword,
             LocalDate dob, char g, String hBID[], String[] statsArr) {
         this.memberID = ID;
         this.IDNumber = IDN;
@@ -52,7 +48,7 @@ public class Member {
         return gender;
     }
 
-    public int getIDNumber() {
+    public String getIDNumber() {
         return IDNumber;
     }
 
@@ -185,5 +181,21 @@ public class Member {
        check in the class */
     public boolean checkPassword(String given) {
         return main.Hasher.verifyString(given, password);
+    }
+    
+    // Updates the user's password to the given password if the given old 
+    // password is correct
+    public void updatePassword(String old, String updated) {
+        // Makes sure the given password is the correct password
+        if (checkPassword(old) == true) {
+            // Generates a new hash for the updated password
+            password = main.Hasher.hashString(updated);
+            
+            String changes[] = new String[1];
+            changes[0] = "MemberPassword=\"" + password + "\"";
+            String conditions = "WHERE MemberID=" + memberID;
+            main.DatabaseManager.update("tblMembers", changes,
+                    conditions);
+        }
     }
 }
