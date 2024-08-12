@@ -180,4 +180,10 @@ public class Member {
         main.DatabaseManager.update("tblMembers", changes, conditions);
     }
     
+    /* Method to do this here as password is a private field and therefore can't
+       be checked from outside this class and will need a method to start the
+       check in the class */
+    public boolean checkPassword(String given) {
+        return main.Hasher.verifyString(given, password);
+    }
 }
