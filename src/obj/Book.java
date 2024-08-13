@@ -1,0 +1,102 @@
+package obj;
+
+/**
+ *
+ * @author Djkcool
+ * OneLib
+ */
+
+public class Book {
+    // Variables
+    private int bookID, ISBN, checkOutTimes;
+    private String title, author, genre;
+    private boolean status;
+
+    // Constructor
+    public Book(int ID, int ISBN, int cOT, String title, String author
+            , String genre, boolean status) {
+        this.bookID = ID;
+        this.ISBN = ISBN;
+        this.checkOutTimes = cOT;
+        this.title = title;
+        this.author = author;
+        this.genre = genre;
+        this.status = status;
+    }
+    
+    // Getters
+    public int getBookID() {
+        return bookID;
+    }
+
+    public int getISBN() {
+        return ISBN;
+    }
+
+    public int getCheckOutTimes() {
+        return checkOutTimes;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public boolean isStatus() {
+        return status;
+    }
+    
+    // Setters
+    public void setBookID(int bookID) {
+        this.bookID = bookID;
+    }
+
+    public void setISBN(int ISBN) {
+        this.ISBN = ISBN;
+    }
+
+    public void setCheckOutTimes(int checkOutTimes) {
+        this.checkOutTimes = checkOutTimes;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
+    }
+
+    public void setStatus(boolean status) {
+        this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return "Book:\nbookID= " + bookID + "\nISBN= " + ISBN 
+                + "\ncheckOutTimes= " + checkOutTimes + "\ntitle= " + title 
+                + "\nauthor= " + author + "\ngenre= " + genre + "\nstatus= " 
+                + status;
+    }
+    
+    public void checkOutBook() {
+        // Makes sure the book was already checked in before checking out
+        if (this.status = true) {
+            this.status = false;
+            this.checkOutTimes += 1;
+        }
+        
+    }
+    
+}
