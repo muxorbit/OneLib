@@ -57,6 +57,65 @@ public class HistoryManager {
             numberEntries++; // Updates no. entries to include newly added entry
         }
     }
+
+    // Getters
+    public HistoryEntry[] getHistoryArr() {
+        return historyArr;
+    }
+
+    public HistoryEntry getEntry(int pos) {
+        // Checks if the pos is a valid pos and if not returns null
+        if (pos < numberEntries) {
+            return historyArr[pos];
+        } else return null;
+    }
     
+    public int getNumberEntries() {
+        return numberEntries;
+    }
+
+    // Setters
+    public void setHistoryArr(HistoryEntry[] hArr) {
+        this.historyArr = hArr;
+        // Sets numberEntries to reflect number of entries in new array
+        this.numberEntries = hArr.length;
+    }
+
+    @Override
+    public String toString() {
+        return "HistoryManager:\nhistoryArr = " + historyArr 
+                + "\nnumberEntries = " + numberEntries;
+    }
     
+    // Adds a new entry that hasn't been checked back in
+    public void addEntry(int hID, int bID, boolean bStatus, LocalDateTime cOD
+            , int mID) {
+        historyArr[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD
+                , mID);
+        numberEntries++;
+    }
+    
+    // Adds a new entry that has been checked back in
+    public void addEntry(int hID, int bID, boolean bStatus, LocalDateTime cOD
+            , LocalDateTime cID, int mID) {
+        historyArr[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD, cID
+                , mID);
+        numberEntries++;
+    }
+    
+    public void removeEntry(int pos) {
+        // Checks if the position given is valid, if not returns from the method
+        if (pos >= numberEntries) {
+            return;
+        }
+        
+        numberEntries--;
+        HistoryEntry historyArrTemp[] = new HistoryEntry[numberEntries];
+        for (int i = 0; i < historyArr.length; i++) {
+            if (i < pos) historyArrTemp[i] = historyArr[i];
+            if (i > pos) historyArrTemp[i - 1] = historyArr[i];
+        }
+        
+        historyArr = historyArrTemp;
+    }
 }
