@@ -198,4 +198,9 @@ public class Member {
                     conditions);
         }
     }
+    
+    public void updateStatistics() {
+        // TO DO LATER (Lack of things to reference (HistoryEntry, 
+        // HistoryManager, Book, BookManager etc.)
+    }
 }
