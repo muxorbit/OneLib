@@ -65,6 +65,10 @@ public class Member {
     }
 
     // Setters
+    public void setMemberID(int memberID) {
+        this.memberID = memberID;
+    }
+
     public void setFullName(String fullName) {
         this.fullName = fullName;
     }
