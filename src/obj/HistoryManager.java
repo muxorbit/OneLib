@@ -18,9 +18,9 @@ public class HistoryManager {
     public HistoryManager() {
         // Loads history entries from database
         String empty[] = new String[0];
-        String DB[][] = main.DatabaseManager.select("tblHistory", empty,
-                0, false, empty, "", empty,
-                "");
+        String DB[][] = main.DatabaseManager.select("tblHistory"
+                , empty, 0, false, empty, ""
+                , empty, "");
         // Prepares variables to store data from database
         historyArr = new HistoryEntry [DB.length];
         numberEntries = 0;
@@ -147,6 +147,34 @@ public class HistoryManager {
         saveHistory();
     }
     
+    // Searchs all the HistoryEntries for the given query
+    public HistoryEntry[] searchHistory(String query) {
+        /* Creates an temp array with the max amount of entries that could
+           be found */
+        HistoryEntry[] temp = new HistoryEntry[numberEntries];
+        int tempNumEntries = 0; // Counts how many entries have been found
+        
+        // Searches all the entries for the data
+        for (int i = 0; i < numberEntries; i++) {
+            String data = historyArr[i].toString();
+            if (data.contains(query)) {
+                temp[tempNumEntries] = historyArr[i];
+                tempNumEntries++;
+            }
+        }
+        
+        // Checks if any entries with the query was found if not returns null
+        if (tempNumEntries <= 0) return null;
+        
+        // Creates smaller array with just the number of entries found
+        HistoryEntry[] returnArr = new HistoryEntry[tempNumEntries];
+        // Moves the found entries over
+        for (int i = 0; i < tempNumEntries; i++) {
+            returnArr[i] = temp[i];
+        }
+        return returnArr;
+    }
+    
     /* Saves the historyArr array into the history table in the database by
        Deleting all exisiting data in the array and then inserting the new 
        data */
@@ -182,7 +210,8 @@ public class HistoryManager {
             }
             values[5] = "" + historyArr[i].getMemberID();
       
-            main.DatabaseManager.insert("tblHistory", columns, values, "");
+            main.DatabaseManager.insert("tblHistory", columns, values
+                    , "");
         }
     }
 }
