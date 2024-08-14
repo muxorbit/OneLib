@@ -81,5 +81,53 @@ public class BookManager {
         
         bookArr = temp; // Saves temporary array into the normal array
     }
-    
+ 
+    // Removes the book at the given position
+    public void removeBook(int pos) {
+        // Checks if the position given is valid, if not returns from the method
+        if (pos >= numberBooks) {
+            return;
+        }
+        
+        numberBooks--; // Update to reflect removal
+        // Creates a temporary array to store a smaller version of the array
+        Book bookArrTemp[] = new Book[numberBooks];
+        
+        // Moves from old to new array (excluding one to be deleted)
+        for (int i = 0; i < bookArr.length; i++) {
+            if (i < pos) bookArrTemp[i] = bookArr[i];
+            if (i > pos) bookArrTemp[i - 1] = bookArr[i];
+        }
+        
+        // Saves the temporary array to the new array
+        bookArr = bookArrTemp;
+    }
+    // Searchs all the Books for the given query
+    public Book[] searchHistory(String query) {
+        // Creates temp array with max pos books returned
+        Book[] temp = new Book[numberBooks];
+        int tempNumBooks = 0; // Counts how many books have been found
+        
+        // Searches for the data
+        for (int i = 0; i < numberBooks; i++) {
+            String data = bookArr[i].toString();
+            // Checks if the query contains the forbidden char & return if so
+            if (query.contains("^")) return null;
+            if (data.contains(query)) {
+                temp[tempNumBooks] = bookArr[i];
+                tempNumBooks++;
+            }
+        }
+        
+        // Checks if the query was found if not returns null
+        if (tempNumBooks <= 0) return null;
+        
+        // Creates smaller array with just the number of books found
+        Book[] returnArr = new Book[tempNumBooks];
+        // Moves to the new array
+        for (int i = 0; i < tempNumBooks; i++) {
+            returnArr[i] = temp[i];
+        }
+        return returnArr;
+    }
 }
