@@ -84,10 +84,9 @@ public class Book {
 
     @Override
     public String toString() {
-        return "Book:\nbookID= " + bookID + "\nISBN= " + ISBN 
-                + "\ncheckOutTimes= " + checkOutTimes + "\ntitle= " + title 
-                + "\nauthor= " + author + "\ngenre= " + genre + "\nstatus= " 
-                + status;
+        return bookID + "^" + ISBN 
+                + "^" + checkOutTimes + "^" + title + "^" + author + "^" 
+                + genre + "^" + status;
     }
     
     public void checkOutBook() {
