@@ -1,5 +1,7 @@
 package obj;
 
+import java.util.Arrays;
+
 /**
  *
  * @author Djkcool
@@ -61,8 +63,8 @@ public class BookManager {
 
     @Override
     public String toString() {
-        return "BookManager:\nbookArr = " + bookArr + "\nnumberBooks = " 
-                + numberBooks;
+        return "BookManager:\nbookArr = " + Arrays.toString(bookArr) 
+                + "\nnumberBooks = " + numberBooks;
     }
     
     // Adds a new book
@@ -105,6 +107,7 @@ public class BookManager {
         bookArr = bookArrTemp;
         saveBooks();
     }
+    
     // Searchs all the Books for the given query
     public Book[] searchHistory(String query) {
         // Creates temp array with max pos books returned

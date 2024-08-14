@@ -2,6 +2,7 @@ package obj;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 
 /**
  *
@@ -84,7 +85,7 @@ public class HistoryManager {
 
     @Override
     public String toString() {
-        return "HistoryManager:\nhistoryArr = " + historyArr 
+        return "HistoryManager:\nhistoryArr = " + Arrays.toString(historyArr) 
                 + "\nnumberEntries = " + numberEntries;
     }
     

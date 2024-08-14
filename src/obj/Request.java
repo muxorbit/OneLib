@@ -55,9 +55,15 @@ public class Request {
 
     @Override
     public String toString() {
-        return "Request:\nrequestID= " + requestID + "\nISBN= " + ISBN 
-                + "\nrequestAmount= " + requestAmount + "\nrequestOwned= "
-                + requestOwned;
+        if (requestOwned) {
+            return requestID + "^" + ISBN + "^" + requestAmount + "^Owned";
+        } else {
+            return requestID + "^" + ISBN + "^" + requestAmount + "^Not";
+        }
     }
     
+    // Increments the number of times the request has been requested
+    public void requestAgain() {
+        requestAmount++;
+    }
 }
