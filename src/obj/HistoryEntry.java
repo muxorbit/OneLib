@@ -87,12 +87,20 @@ public class HistoryEntry {
         this.checkInDate = checkInDate;
     }
     
+    /* Returns in a var^var so that the toString can be searched whilst not 
+       including searching the variable names */
     @Override
     public String toString() {
-        return "HistoryEntry:\nhistoryID= " + historyID + "\nbookID= " + bookID
-                + "\nmemberID= " + memberID + "\nbookStatus= " + bookStatus 
-                + "\ncheckOutDate= " + checkOutDate + "\ncheckInDate= " 
-                + checkInDate;
+        /* Checks if the book is checked in or out to output "out"/"in" instead
+           of outputing true/false (so that user can't search for true/false) 
+           (false = checked out; true = checked in) */
+        if (bookStatus = false) { 
+            return historyID + "^" + bookID + "^" + memberID + "^Out^" 
+                    + checkOutDate + "^" + checkInDate;
+        } else {
+            return historyID + "^" + bookID + "^" + memberID + "^In^" 
+                    + checkOutDate + "^" + checkInDate;
+        }
     }
     
     public void checkInBook() {

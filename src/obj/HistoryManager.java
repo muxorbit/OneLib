@@ -157,6 +157,8 @@ public class HistoryManager {
         // Searches all the entries for the data
         for (int i = 0; i < numberEntries; i++) {
             String data = historyArr[i].toString();
+            // Checks if the query contains the forbidden char & return if so
+            if (query.contains("^")) return null;
             if (data.contains(query)) {
                 temp[tempNumEntries] = historyArr[i];
                 tempNumEntries++;
