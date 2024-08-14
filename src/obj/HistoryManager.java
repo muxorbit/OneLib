@@ -165,9 +165,6 @@ public class HistoryManager {
             }
         }
         
-        // Checks if any entries with the query was found if not returns null
-        if (tempNumEntries <= 0) return null;
-        
         // Creates smaller array with just the number of entries found
         HistoryEntry[] returnArr = new HistoryEntry[tempNumEntries];
         // Moves the found entries over

@@ -84,9 +84,15 @@ public class Book {
 
     @Override
     public String toString() {
-        return bookID + "^" + ISBN 
+        if (status) {
+            return bookID + "^" + ISBN 
                 + "^" + checkOutTimes + "^" + title + "^" + author + "^" 
-                + genre + "^" + status;
+                + genre + "^In";
+        } else {
+            return bookID + "^" + ISBN 
+                + "^" + checkOutTimes + "^" + title + "^" + author + "^" 
+                + genre + "^Out";
+        }
     }
     
     public void checkOutBook() {

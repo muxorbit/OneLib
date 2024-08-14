@@ -122,9 +122,6 @@ public class BookManager {
             }
         }
         
-        // Checks if the query was found if not returns null
-        if (tempNumBooks <= 0) return null;
-        
         // Creates smaller array with just the number of books found
         Book[] returnArr = new Book[tempNumBooks];
         // Moves to the new array
