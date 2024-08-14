@@ -1,6 +1,6 @@
 package member;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -12,14 +12,14 @@ public class Member {
     // Variables
     private int memberID;
     private String fullName, username, password, IDNumber;
-    private LocalDate dateOfBirth;
+    private LocalDateTime dateOfBirth;
     private char gender;
     private String[] statisticsArr, historyArr;
     
 
     // Constructor
     public Member(int ID, String IDN, String fN, String uname, String pword,
-            LocalDate dob, char g, String hBID[], String[] statsArr) {
+            LocalDateTime dob, char g, String hBID[], String[] statsArr) {
         this.memberID = ID;
         this.IDNumber = IDN;
         this.fullName = fN;
@@ -40,7 +40,7 @@ public class Member {
         return fullName;
     }
 
-    public LocalDate getDateOfBirth() {
+    public LocalDateTime getDateOfBirth() {
         return dateOfBirth;
     }
 
@@ -73,7 +73,7 @@ public class Member {
         this.fullName = fullName;
     }
 
-    public void setDateOfBirth(LocalDate dateOfBirth) {
+    public void setDateOfBirth(LocalDateTime dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
     }
 
