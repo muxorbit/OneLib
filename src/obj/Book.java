@@ -49,7 +49,7 @@ public class Book {
         return genre;
     }
 
-    public boolean isStatus() {
+    public boolean getStatus() {
         return status;
     }
     

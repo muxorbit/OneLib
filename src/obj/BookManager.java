@@ -56,6 +56,7 @@ public class BookManager {
     public void setBookArr(Book[] bArr) {
         this.bookArr = bArr;
         this.numberBooks = bArr.length; // Sets to new length
+        saveBooks();
     }
 
     @Override
@@ -80,6 +81,7 @@ public class BookManager {
         numberBooks++; // Update to include new book
         
         bookArr = temp; // Saves temporary array into the normal array
+        saveBooks();
     }
  
     // Removes the book at the given position
@@ -101,6 +103,7 @@ public class BookManager {
         
         // Saves the temporary array to the new array
         bookArr = bookArrTemp;
+        saveBooks();
     }
     // Searchs all the Books for the given query
     public Book[] searchHistory(String query) {
@@ -129,5 +132,32 @@ public class BookManager {
             returnArr[i] = temp[i];
         }
         return returnArr;
+    }
+    
+    // Saves bookArr into the database
+    private void saveBooks() {
+        // Deletes all current entries
+        main.DatabaseManager.delete("tblBooks", "");
+        
+        // Saves each entry in the array
+        for (int i = 0; i < bookArr.length; i++) {
+            
+            // Creates an empty array to show that all columns will be entered
+            String columns [] = new String [0];
+            
+            // Values to be inserted
+            String values [] = new String [7];
+            values[0] = "" + bookArr[i].getBookID();
+            values[1] = "" + bookArr[i].getISBN();
+            values[2] = "\"" + bookArr[i].getTitle() + "\"";
+            values[3] = "\"" + bookArr[i].getAuthor() + "\"";
+            values[4] = "" + bookArr[i].getStatus();
+            values[5] = "" + bookArr[i].getCheckOutTimes();
+            values[6] = "\"" + bookArr[i].getGenre() + "\"";
+            
+            // Inserts data into database
+            main.DatabaseManager.insert("tblBooks", columns, values
+                    , "");
+        }
     }
 }
