@@ -79,6 +79,7 @@ public class HistoryManager {
         this.historyArr = hArr;
         // Sets numberEntries to reflect number of entries in new array
         this.numberEntries = hArr.length;
+        saveHistory();
     }
 
     @Override
@@ -90,32 +91,98 @@ public class HistoryManager {
     // Adds a new entry that hasn't been checked back in
     public void addEntry(int hID, int bID, boolean bStatus, LocalDateTime cOD
             , int mID) {
-        historyArr[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD
+        // Creates temp bigger array (so can add another entry to the array)
+        HistoryEntry temp [] = new HistoryEntry[numberEntries + 1];
+        // Moves the exisitng entries to the new array
+        for (int i = 0; i < numberEntries; i++) {
+            temp[i] = historyArr[i];
+        }
+        
+        // Adds the new entry
+        temp[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD
                 , mID);
-        numberEntries++;
+        numberEntries++; // Updates numberEntries to include new entry
+        
+        historyArr = temp; // Saves temporary array into the normal array
+        saveHistory();
     }
     
     // Adds a new entry that has been checked back in
     public void addEntry(int hID, int bID, boolean bStatus, LocalDateTime cOD
             , LocalDateTime cID, int mID) {
-        historyArr[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD, cID
+        HistoryEntry temp [] = new HistoryEntry[numberEntries + 1];
+        for (int i = 0; i < numberEntries; i++) {
+            temp[i] = historyArr[i];
+        }
+        
+        temp[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD, cID
                 , mID);
         numberEntries++;
+        
+        historyArr = temp;
+        saveHistory();
     }
     
+    /* Removes the entry at the given position by shifting it out and then 
+       shrinks the array to match the new number of entries. */
     public void removeEntry(int pos) {
         // Checks if the position given is valid, if not returns from the method
         if (pos >= numberEntries) {
             return;
         }
         
-        numberEntries--;
+        numberEntries--; // Decreases the number of entries for the new array
+        // Creates a temporary array to store a smaller version of the array
         HistoryEntry historyArrTemp[] = new HistoryEntry[numberEntries];
+        /* Goes through the array entry by entry, and saves entries below
+           the deleted position to their current position and the entries above
+           it to the position below their current position */
         for (int i = 0; i < historyArr.length; i++) {
             if (i < pos) historyArrTemp[i] = historyArr[i];
             if (i > pos) historyArrTemp[i - 1] = historyArr[i];
         }
         
+        // Saves the temporary array to the new array
         historyArr = historyArrTemp;
+        saveHistory();
+    }
+    
+    /* Saves the historyArr array into the history table in the database by
+       Deleting all exisiting data in the array and then inserting the new 
+       data */
+    private void saveHistory() {
+        // Deletes all current entries
+        main.DatabaseManager.delete("tblHistory", "");
+        
+        // Saves each entry in the array, 1 by 1
+        for (int i = 0; i < historyArr.length; i++) {
+            // Formatter to format into access's insert format
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
+                    + " hh:mm:ss a");
+            
+            // Creates an empty array to show that all columns will be entered
+            String columns [] = new String [0];
+            
+            // Values to be inserted
+            String values [] = new String [6];
+            values[0] = "" + historyArr[i].getHistoryID();
+            values[1] = "" + historyArr[i].getBookID();
+            values[2] = "" + historyArr[i].getBookStatus();
+            values[3] = "#" + dtf.format(historyArr[i].getCheckOutDate())
+                    + "#";
+            LocalDateTime checkInDate = historyArr[i].getCheckInDate();
+            
+            /* Checks if the book has a check in date, if not it resets to the
+              default value */
+            if (checkInDate == null) {
+                values[4] = null;
+                System.out.println(values[4]);
+            } else {
+                values[4] = "#" + dtf.format(checkInDate) + "#";
+            }
+            values[5] = "" + historyArr[i].getMemberID();
+      
+            main.DatabaseManager.insert("tblHistory", columns, values, "");
+        }
     }
 }

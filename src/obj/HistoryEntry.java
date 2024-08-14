@@ -23,8 +23,7 @@ public class HistoryEntry {
         this.memberID = mID;
         this.bookStatus = bStatus;
         this.checkOutDate = cOD;
-        this.checkInDate = LocalDateTime.of(2000, 1, 1, 0
-                , 0);
+        this.checkInDate = null;
     }
 
     // Constructor for a history entry that has already been checked in
@@ -51,7 +50,7 @@ public class HistoryEntry {
         return memberID;
     }
 
-    public boolean isBookStatus() {
+    public boolean getBookStatus() {
         return bookStatus;
     }
 
