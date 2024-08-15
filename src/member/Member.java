@@ -85,6 +85,10 @@ public class Member {
         this.username = username;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
     public void setStatisticsArr(String[] statisticsArr) {
         this.statisticsArr = statisticsArr;
     }

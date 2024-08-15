@@ -353,6 +353,61 @@ public class UserManager {
         return -1;
     }
     
+    // Saves memberArr to the database
+    public void saveMembers() {
+        // Deletes all current entries
+        main.DatabaseManager.delete("tblMembers", "");
+        
+        // Saves each entry in the array
+        for (int i = 0; i < numberMembers; i++) {
+            // Formatter for access's insert format
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
+                    + " hh:mm:ss a");
+            
+            // Creates an empty array to show that all columns will be entered
+            String columns [] = new String [0];
+            
+            // Values to be inserted
+            String values [] = new String [9];
+            values[0] = "" + memberArr[i].getMemberID();
+            values[1] = "\"" + memberArr[i].getFullName() + "\"";
+            values[2] = "#" + dtf.format(memberArr[i].getDateOfBirth()) + "#"; 
+            values[3] = "\"" + memberArr[i].getGender() + "\"";
+            values[4] = "" + memberArr[i].getIDNumber();
+            values[5] = "\"" + memberArr[i].getUsername() + "\"";
+            values[6] = "\"" + memberArr[i].getPassword() + "\"";
+            values[7] = "\"" + Arrays.toString(memberArr[i].getHistoryArr()) + "\"";
+            values[8] = "\"" + Arrays.toString(memberArr[i].getStatisticsArr()) + "\"";
+            
+            // Inserts data into database
+            main.DatabaseManager.insert("tblMembers", columns, values
+                    , "");
+        }
+    }
+    
+    // Saves librarianArr
+    public void saveLibrarians() {
+        // Deletes all current entries
+        main.DatabaseManager.delete("tblLibrarians", "");
+        
+        // Saves array
+        for (int i = 0; i < numberLibrarians; i++) {
+            
+            // Inserting all columns
+            String columns [] = new String [0];
+            
+            // Values to be inserted
+            String values [] = new String [3];
+            values[0] = "" + librarianArr[i].getLibrarianID();
+            values[1] = "\"" + librarianArr[i].getUsername() + "\"";
+            values[2] = "\"" + librarianArr[i].getPassword() + "\"";
+            
+            // Inserts
+            main.DatabaseManager.insert("tblLibrarians", columns, values
+                    , "");
+        }
+    }
+    
     // Converts a given string to a string array
     private String[] stringToArray(String arrStr) {
         arrStr = arrStr.substring(1);

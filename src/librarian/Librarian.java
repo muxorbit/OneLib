@@ -27,6 +27,10 @@ public class Librarian {
         return username;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
     // Setters
     public void setLibrarianID(int ID) {
         this.librarianID = ID;
