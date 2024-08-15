@@ -42,12 +42,11 @@ public class UserManager {
             String IDN = DB[i][4];
             String memberUsername = DB[i][5];
             String memberPassword = DB[i][6];
-            String hBID[] = stringToArray(DB[i][7]);
-            String statsArr[] = stringToArray(DB[i][8]);            
+            String hBID[] = stringToArray(DB[i][7]);   
             
             
             memberArr[i] = new Member(memberID, IDN, fN, memberUsername
-                     , memberPassword, dob, g, hBID, statsArr);
+                     , memberPassword, dob, g, hBID);
             
             numberMembers++; 
         }
@@ -133,11 +132,9 @@ public class UserManager {
             temp[i] = memberArr[i];
         }
         
-        String empty [] = new String [0];
-        
         // Adds the new entry
         temp[numberMembers] = new Member(mID, IDN, fN, uname, pword, dob, g
-                , hBID, empty);
+                , hBID);
         numberMembers++; // Update to include new member
         
         memberArr = temp; // Saves temporary array into the normal array
@@ -368,7 +365,7 @@ public class UserManager {
             String columns [] = new String [0];
             
             // Values to be inserted
-            String values [] = new String [9];
+            String values [] = new String [8];
             values[0] = "" + memberArr[i].getMemberID();
             values[1] = "\"" + memberArr[i].getFullName() + "\"";
             values[2] = "#" + dtf.format(memberArr[i].getDateOfBirth()) + "#"; 
@@ -377,7 +374,6 @@ public class UserManager {
             values[5] = "\"" + memberArr[i].getUsername() + "\"";
             values[6] = "\"" + memberArr[i].getPassword() + "\"";
             values[7] = "\"" + Arrays.toString(memberArr[i].getHistoryArr()) + "\"";
-            values[8] = "\"" + Arrays.toString(memberArr[i].getStatisticsArr()) + "\"";
             
             // Inserts data into database
             main.DatabaseManager.insert("tblMembers", columns, values

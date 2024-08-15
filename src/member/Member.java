@@ -1,6 +1,8 @@
 package member;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import obj.*;
 
 /**
  *
@@ -19,7 +21,7 @@ public class Member {
 
     // Constructor
     public Member(int ID, String IDN, String fN, String uname, String pword,
-            LocalDateTime dob, char g, String hBID[], String[] statsArr) {
+            LocalDateTime dob, char g, String hBID[]) {
         this.memberID = ID;
         this.IDNumber = IDN;
         this.fullName = fN;
@@ -28,7 +30,7 @@ public class Member {
         this.dateOfBirth = dob;
         this.gender = g;
         this.historyArr = hBID;
-        this.statisticsArr = statsArr;
+        this.statisticsArr = calcStatistics(hBID);
     }
 
     // Getters
@@ -97,10 +99,8 @@ public class Member {
     // reasons
     @Override
     public String toString() {
-        return "Member:\nmemberID= " + memberID + "\nIDNumber= " + IDNumber 
-                + "\nfullName= " + fullName + "\nusername= " + username 
-                + "\ndateOfBirth= " + dateOfBirth + "\ngender= " + gender 
-                + "\nstatisticsArr= " + statisticsArr + "\nhistoryArr= " 
+        return memberID + "^" + IDNumber + "^" + fullName + "^" + username + "^"
+                + dateOfBirth + "^" + gender + "^" + statisticsArr + "^"
                 + historyArr;
     }
     
@@ -207,8 +207,114 @@ public class Member {
         }
     }
     
-    public void updateStatistics() {
-        // TO DO LATER (Lack of things to reference (HistoryEntry, 
-        // HistoryManager, Book, BookManager etc.)
+    private String [] calcStatistics(String[] hArr) {
+        // Common variables
+        String returnArr [] = new String [50];
+        HistoryManager histMan = new HistoryManager();
+        BookManager bookMan = new BookManager();
+        // Lists all possible genres (24)
+        String genre [] = {"Adventure stories", "Classics", "Crime"
+                , "Fairy tales, fables, and folk tales", "Fantasy"
+                , "Historical fiction", "Horror", "Humour and satire"
+                , "Literary fiction", "Mystery", "Poetry", "Plays", "Romance"
+                , "Science fiction", "Short stories", "Thrillers", "War"
+                , "Women’s fiction", "Young adult", "Autobiography and memoir"
+                , "Biography", "Essays", "Non-fiction novel", "Self-help"};
+        
+        // Number of books borrowed per genre
+        int noBorrowed [] = new int[25];
+        
+        /* Goes through each history entry pos, gets the entry, then which book
+           it is, adds a book to the "All" counter and then goes through each 
+           genre until it matches the genre of the book and then it adds one to 
+           that genres counter */
+        for (int i = 0; i < hArr.length; i++) {
+            int pos = Integer.parseInt(hArr[i]);
+            HistoryEntry histEnt = histMan.getEntry(pos); // Get entry
+            Book book = bookMan.getBook(histEnt.getBookID()); // Get book
+            noBorrowed[0]++; // Inc "All" counter
+            
+            // Goes through each genre
+            for (int j = 1; j < noBorrowed.length; j++) {
+                if (book.getGenre().equalsIgnoreCase(genre[j - 1])) {
+                    noBorrowed[j]++; // Inc genre counter
+                }
+            }
+        }
+        
+        // Transfers first half into array that will be returned
+        for (int i = 0; i < noBorrowed.length; i++) {
+            returnArr[i] = "" + noBorrowed[0];
+        }
+        
+        
+        // Calcs ave. length between loans per genre
+        // Vars to store times before saving into array
+        String lengthBorrowed [] = new String[25];
+        long totalTimeBorrowed [] = new long [25];
+        int numBooksCheckedIn [] = new int [25];
+        
+        // Assigns starting value of 0 to initialise vars
+        for (int i = 0; i < 25; i++) {
+            totalTimeBorrowed[i] = 0;
+            numBooksCheckedIn[i] = 0;
+        }
+        
+        /* Goes through each history entry pos, gets the entry & book it is,
+           checks whether the book has been checked in, if it has it calcs how 
+           many secs it was borrowed for, adds it to the global total, inc the
+           total num of books checked in, then finds the book's genre & adds the
+           time to the genre's counter of time & no. of checked in books */
+        for (int i = 0; i < hArr.length; i++) {
+            int pos = Integer.parseInt(hArr[i]);
+            HistoryEntry histEnt = histMan.getEntry(pos);
+            Book book = bookMan.getBook(histEnt.getBookID());
+            if (histEnt.getBookStatus()) {
+                long totalSeconds = ChronoUnit.SECONDS.between(
+                        histEnt.getCheckOutDate()
+                        , histEnt.getCheckInDate());
+            
+                totalTimeBorrowed[0] += totalSeconds;
+                numBooksCheckedIn[0]++;
+            
+                for (int j = 1; j < lengthBorrowed.length; j++) {
+                    if (book.getGenre().equalsIgnoreCase(genre[j - 1])) {
+                        if (histEnt.getBookStatus()) {
+                            lengthBorrowed[j] += totalSeconds;
+                            numBooksCheckedIn[j]++;
+                        }
+                    }
+                }
+            } 
+            
+        }
+        
+        /* Checks if there were any books checked in for each genre & if so,
+           gets the ave of the time it was borrowed for, & convs. it to days,
+           mins, secs, if none were checked in then sets it to 0d (inc tot.) */
+        for (int i = 0; i < totalTimeBorrowed.length; i++) {
+            if (numBooksCheckedIn[i] != 0) {
+                long aveTotalSeconds = totalTimeBorrowed[i] / numBooksCheckedIn[i];
+                long aveTotalMinutes = aveTotalSeconds / 60;
+                long aveTotalHours = aveTotalMinutes / 60;
+                long aveTotalDays = aveTotalHours / 24;
+            
+                long aveSeconds = aveTotalSeconds % 60;
+                long aveMinutes = aveTotalMinutes % 60;
+                long aveHours = aveTotalHours / 24;
+        
+                lengthBorrowed[i] = "" + aveTotalDays + "d " + aveHours + "h " 
+                        + aveMinutes + "m " + aveSeconds + "s";
+            } else {
+                lengthBorrowed[i] = "0d";
+            }
+        }
+        
+        // Moves second half into array to be returned
+        for (int i = 25; i < lengthBorrowed.length + 25; i++) {
+            returnArr[i] = lengthBorrowed[i - 25];
+        }
+        
+        return returnArr; // Returns all statistics
     }
 }

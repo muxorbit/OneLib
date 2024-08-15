@@ -44,8 +44,7 @@ public class Librarian {
     // reasons
     @Override
     public String toString() {
-        return "Librarian:\nlibrarianID= " + librarianID + "\nusername= " 
-                + username;
+        return librarianID + "^" + username;
     }
     
     /* Method to do this here as password is a private field and therefore can't
