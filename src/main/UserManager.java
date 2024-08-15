@@ -162,6 +162,95 @@ public class UserManager {
         librarianArr = temp; // Saves temporary array into the normal array
     }
     
+    // Removes the Member at the given pos
+    public void removeMember(int pos) {
+        // Checks if the position is valid, if not leaves the method
+        if (pos >= numberMembers) {
+            return;
+        }
+        
+        numberMembers--; // Update to reflect removal
+        // Creates a temporary array to store a smaller version of the array
+        Member memberArrTemp[] = new Member[numberMembers];
+        
+        // Moves from old to new array (excluding one to be deleted)
+        for (int i = 0; i < memberArr.length; i++) {
+            if (i < pos) memberArrTemp[i] = memberArr[i];
+            if (i > pos) memberArrTemp[i - 1] = memberArr[i];
+        }
+        
+        // Saves the temporary array to the new array
+        memberArr = memberArrTemp;
+    }
+    
+    // Removes the Librarian at the given pos
+    public void removeLibrarian(int pos) {
+        if (pos >= numberLibrarians) {
+            return;
+        }
+        
+        numberLibrarians--; 
+        Librarian librarianArrTemp[] = new Librarian[numberLibrarians];
+        
+        for (int i = 0; i < librarianArr.length; i++) {
+            if (i < pos) librarianArrTemp[i] = librarianArr[i];
+            if (i > pos) librarianArrTemp[i - 1] = librarianArr[i];
+        }
+        
+        librarianArr = librarianArrTemp;
+    }
+    
+    // Searches memberArr for the given query
+    public Member[] searchMembers(String query) {
+        // Creates temp array with max possible members could be found
+        Member[] temp = new Member[numberMembers];
+        int tempNumMembers = 0; // Counts no. members found
+        
+        // Searches for the data
+        for (int i = 0; i < numberMembers; i++) {
+            String data = memberArr[i].toString();
+            // Checks if the query contains the forbidden char & leaves if so
+            if (query.contains("^")) return null;
+            if (data.contains(query)) {
+                temp[tempNumMembers] = memberArr[i];
+                tempNumMembers++;
+            }
+        }
+        
+        // Creates smaller array with just the number of members found
+        Member[] returnArr = new Member[tempNumMembers];
+        // Moves to the new array
+        for (int i = 0; i < tempNumMembers; i++) {
+            returnArr[i] = temp[i];
+        }
+        return returnArr;
+    }
+    
+    // Searches librarianArr for the given query
+    public Librarian[] searchLibrarians(String query) {
+        Librarian[] temp = new Librarian[numberLibrarians];
+        int tempNumLibrarians = 0;
+        
+        // Searches
+        for (int i = 0; i < numberLibrarians; i++) {
+            String data = librarianArr[i].toString();
+            // Checksforbiden char
+            if (query.contains("^")) return null;
+            if (data.contains(query)) {
+                temp[tempNumLibrarians] = librarianArr[i];
+                tempNumLibrarians++;
+            }
+        }
+        
+        // Creates smaller array
+        Librarian[] returnArr = new Librarian[tempNumLibrarians];
+        // Moves to smaller array
+        for (int i = 0; i < tempNumLibrarians; i++) {
+            returnArr[i] = temp[i];
+        }
+        return returnArr;
+    }
+    
     // Finds the first available memberID
     public int findAvailableMemberID() {
         int availableID = 0; // Starts at lowest possible number
@@ -182,6 +271,22 @@ public class UserManager {
         return availableID;
     }
     
+    // Checks whether the given password is correct for the given username
+    public boolean checkPassword(String uname, String pword) {
+        if (!checkUsername(uname)) return false; // Checks if username exists
+        int pos = findMemberUnamePos(uname); // Gets position of mem with uname
+        
+        // Checks if Member with username was found
+        if (pos == -1) { // If not
+            pos = findLibrarianUnamePos(uname); // Gets pos of lib with uname
+            if (pos == -1) return false; // If not found, leaves as none with it
+            // Returns whether the password was correct
+            return librarianArr[pos].checkPassword(pword);
+        } else { // If Member was found
+            return memberArr[pos].checkPassword(pword);
+        }
+    }
+    
     // Checks whether the given username has been used
     private boolean checkUsername(String uname) {
         // Checks whether a member has used it
@@ -200,6 +305,30 @@ public class UserManager {
             }
         }
         return false; // If neither has then returns that it hasn't  been used
+    }
+    
+    // Finds the position of the given username in memberArr; -1 means not found
+    private int findMemberUnamePos(String uname) {
+        // Checks whether a member has used it
+        for (int i = 0; i < numberMembers; i++) {
+            String data = memberArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    // Find the position of the given username in librarianArr
+    private int findLibrarianUnamePos(String uname) {
+        // Checks whether a librarian has used it
+        for (int i = 0; i < numberLibrarians; i++) {
+            String data = librarianArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return i;
+            }
+        }
+        return -1;
     }
     
     // Finds the position of the given memberID; -1 means it wan't found
