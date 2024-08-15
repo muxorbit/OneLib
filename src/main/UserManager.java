@@ -2,6 +2,7 @@ package main;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Scanner;
 import member.*;
 import librarian.*;
@@ -71,6 +72,156 @@ public class UserManager {
             
             numberLibrarians++; 
         }
+    }
+
+    // Getters
+    public Member[] getMemberArr() {
+        return memberArr;
+    }
+    
+    public Member getMember(int pos) {
+        if (pos < numberMembers) {
+            return memberArr[pos];
+        } else return null;
+    }
+
+    public Librarian[] getLibrarianArr() {
+        return librarianArr;
+    }
+    
+    public Librarian getLibrarian(int pos) {
+        if (pos < numberLibrarians) {
+            return librarianArr[pos];
+        } else return null;
+    }
+
+    public int getNumberMembers() {
+        return numberMembers;
+    }
+
+    public int getNumberLibrarians() {
+        return numberLibrarians;
+    }
+
+    // Setters
+    public void setMemberArr(Member[] mArr) {
+        this.memberArr = mArr;
+    }
+
+    public void setLibrarianArr(Librarian[] lArr) {
+        this.librarianArr = lArr;
+    }
+
+    @Override
+    public String toString() {
+        return "UserManager:\nmemberArr = " + Arrays.toString(memberArr) 
+                + "\nlibrarianArr = " + Arrays.toString(librarianArr) 
+                + "\nnumberMembers = " + numberMembers + "\nnumberLibrarians = "
+                + numberLibrarians;
+    }
+    
+    // Adds a new member with the required information
+    public void addMember(int mID, String fN, LocalDateTime dob, char g, String IDN
+            , String uname, String pword, String hBID[]) {
+        if (checkUsername(uname)) return;
+        if (findMemberIDPos(mID) != -1) return;
+        
+        // Creates temp bigger array (so can add another entry to the array)
+        Member temp [] = new Member[numberMembers + 1];
+        // Moves the exisitng members to the new array
+        for (int i = 0; i < numberMembers; i++) {
+            temp[i] = memberArr[i];
+        }
+        
+        String empty [] = new String [0];
+        
+        // Adds the new entry
+        temp[numberMembers] = new Member(mID, IDN, fN, uname, pword, dob, g
+                , hBID, empty);
+        numberMembers++; // Update to include new member
+        
+        memberArr = temp; // Saves temporary array into the normal array
+    }
+    
+    // Adds a new librarian with the required information
+    public void addLibrarian(int lID, String uname, String pword) {
+        if (checkUsername(uname)) return;
+        if (findLibrarianIDPos(lID) != -1) return;
+        
+        // Creates temp bigger array (so can add another entry to the array)
+        Librarian temp [] = new Librarian[numberLibrarians + 1];
+        // Moves the exisitng librarians to the new array
+        for (int i = 0; i < numberLibrarians; i++) {
+            temp[i] = librarianArr[i];
+        }
+        
+        // Adds the new entry
+        temp[numberLibrarians] = new Librarian(lID, uname, pword);
+        numberLibrarians++; // Update to include new librarian
+        
+        librarianArr = temp; // Saves temporary array into the normal array
+    }
+    
+    // Finds the first available memberID
+    public int findAvailableMemberID() {
+        int availableID = 0; // Starts at lowest possible number
+        // Checks if the current ID is being used, if so checks the next ID
+        while (findMemberIDPos(availableID) != -1) {
+            availableID++;
+        }
+        // After finds one that isn't used it returns it
+        return availableID;
+    }
+    
+    // Find the first available librariianID
+    public int findAvailableLibrarianID() {
+        int availableID = 0; 
+        while (findLibrarianIDPos(availableID) != -1) {
+            availableID++;
+        }
+        return availableID;
+    }
+    
+    // Checks whether the given username has been used
+    private boolean checkUsername(String uname) {
+        // Checks whether a member has used it
+        for (int i = 0; i < numberMembers; i++) {
+            String data = memberArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return true;
+            }
+        }
+        
+        // Checks whether a librarian has used it
+        for (int i = 0; i < numberLibrarians; i++) {
+            String data = librarianArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return true;
+            }
+        }
+        return false; // If neither has then returns that it hasn't  been used
+    }
+    
+    // Finds the position of the given memberID; -1 means it wan't found
+    private int findMemberIDPos(int ID) {
+        for (int i = 0; i < numberMembers; i++) {
+            int data = memberArr[i].getMemberID();
+            if (data == ID) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    // Find the pos of the given librarianID
+    private int findLibrarianIDPos(int ID) {
+        for (int i = 0; i < numberLibrarians; i++) {
+            int data = librarianArr[i].getLibrarianID();
+            if (data == ID) {
+                return i;
+            }
+        }
+        return -1;
     }
     
     // Converts a given string to a string array
