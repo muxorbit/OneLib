@@ -66,7 +66,7 @@ public class HistoryManager {
 
     public HistoryEntry getEntry(int pos) {
         // Checks if the pos is a valid pos and if not returns null
-        if (pos < numberEntries) {
+        if (pos < numberEntries && pos >= 0) {
             return historyArr[pos];
         } else return null;
     }
@@ -128,7 +128,7 @@ public class HistoryManager {
        shrinks the array to match the new number of entries. */
     public void removeEntry(int pos) {
         // Checks if the position given is valid, if not returns from the method
-        if (pos >= numberEntries) {
+        if (pos >= numberEntries || pos < 0) {
             return;
         }
         
@@ -173,6 +173,30 @@ public class HistoryManager {
             returnArr[i] = temp[i];
         }
         return returnArr;
+    }
+    
+    // Find the first available historyID
+    public int findAvailablehistoryID() {
+        // No worry of not finding one as there are infinite IDs
+        int availableID = 0; // Starts at lowest possible num
+        // Checks if the current ID is used, if so checks the next
+        while (findhistoryIDPos(availableID) != -1) {
+            availableID++;
+        }
+        // After finds one that not used it returns it
+        return availableID;
+    }
+    
+    // Finds the position in the database of the given historyID
+    public int findhistoryIDPos(int ID) {
+        // Searches all in the array for the ID & returns pos if found
+        for (int i = 0; i < numberEntries; i++) {
+            int data = historyArr[i].getHistoryID();
+            if (data == ID) {
+                return i;
+            }
+        }
+        return -1;
     }
     
     /* Saves the historyArr array into the history table in the database by

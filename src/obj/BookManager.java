@@ -45,7 +45,7 @@ public class BookManager {
     }
 
     public Book getBook(int pos) {
-        if (pos < numberBooks) {
+        if (pos < numberBooks && pos >= 0) {
             return bookArr[pos];
         } else return null;
     }
@@ -89,7 +89,7 @@ public class BookManager {
     // Removes the book at the given position
     public void removeBook(int pos) {
         // Checks if the position given is valid, if not returns from the method
-        if (pos >= numberBooks) {
+        if (pos >= numberBooks || pos < 0) {
             return;
         }
         
@@ -132,6 +132,30 @@ public class BookManager {
             returnArr[i] = temp[i];
         }
         return returnArr;
+    }
+    
+    // Find the first available bookID
+    public int findAvailableBookID() {
+        // No worry of not finding one as there are infinite IDs
+        int availableID = 0; // Starts at lowest possible num
+        // Checks if the current ID is used, if so checks the next
+        while (findBookIDPos(availableID) != -1) {
+            availableID++;
+        }
+        // After finds one that not used it returns it
+        return availableID;
+    }
+    
+    // Finds the position in the database of the given bookID
+    public int findBookIDPos(int ID) {
+        // Searches each book in the array for the ID & returns pos if found
+        for (int i = 0; i < numberBooks; i++) {
+            int data = bookArr[i].getBookID();
+            if (data == ID) {
+                return i;
+            }
+        }
+        return -1;
     }
     
     // Saves bookArr into the database

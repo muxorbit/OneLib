@@ -44,7 +44,7 @@ public class RequestManager {
     }
 
     public Request getRequest(int pos) {
-        if (pos < numberRequests) {
+        if (pos < numberRequests && pos >= 0) {
             return requestArr[pos];
         } else return null;
     }
@@ -97,7 +97,7 @@ public class RequestManager {
     // Removes the Request at the give pos
     public void removeRequest(int pos) {
         // Checks if the position given is valid, if not returns from the method
-        if (pos >= numberRequests) {
+        if (pos >= numberRequests || pos < 0) {
             return;
         }
         
