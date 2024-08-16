@@ -315,4 +315,37 @@ public class DatabaseManager {
         }
         return returnStr;
     }
+    
+    /* Counts all the instances of the given column that match the given
+       conditions 
+       Example of how to use the count method 
+    
+    
+    */
+    public static int count(String tbl, String column, String conditions) {
+        int returnInt = -1;
+        try {
+            // Variables
+            conn = DriverManager.getConnection(DATABASEPATH);
+            String sql = "SELECT COUNT(";
+            
+            // Adds the column & table to get the average from
+            sql += column + ")\nFROM " + tbl;
+            
+            sql += "\n" + conditions;
+            
+            // Execute the SQL command
+            PreparedStatement sqlStmt = conn.prepareStatement(sql);
+            ResultSet rs = sqlStmt.executeQuery();
+            
+            while (rs.next()) {
+                returnInt = rs.getInt(1);
+            }
+            
+            conn.close();
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        }
+        return returnInt;
+    }
 }
