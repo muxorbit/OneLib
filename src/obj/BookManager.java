@@ -73,9 +73,8 @@ public class BookManager {
         // Creates temp bigger array (so can add another entry to the array)
         Book temp [] = new Book[numberBooks + 1];
         // Moves the exisitng books to the new array
-        for (int i = 0; i < numberBooks; i++) {
-            temp[i] = bookArr[i];
-        }
+        System.arraycopy(bookArr, 0, temp, 0
+                , numberBooks);
         
         // Adds the new entry
         temp[numberBooks] = new Book(bookID, ISBN, cOT, title, author, genre
@@ -128,9 +127,8 @@ public class BookManager {
         // Creates smaller array with just the number of books found
         Book[] returnArr = new Book[tempNumBooks];
         // Moves to the new array
-        for (int i = 0; i < tempNumBooks; i++) {
-            returnArr[i] = temp[i];
-        }
+        System.arraycopy(temp, 0, returnArr, 0
+                , tempNumBooks);
         return returnArr;
     }
     
@@ -164,21 +162,18 @@ public class BookManager {
         main.DatabaseManager.delete("tblBooks", "");
         
         // Saves each entry in the array
-        for (int i = 0; i < bookArr.length; i++) {
-            
+        for (Book bookArr1 : bookArr) {
             // Creates an empty array to show that all columns will be entered
             String columns [] = new String [0];
-            
             // Values to be inserted
             String values [] = new String [7];
-            values[0] = "" + bookArr[i].getBookID();
-            values[1] = "" + bookArr[i].getISBN();
-            values[2] = "\"" + bookArr[i].getTitle() + "\"";
-            values[3] = "\"" + bookArr[i].getAuthor() + "\"";
-            values[4] = "" + bookArr[i].getStatus();
-            values[5] = "" + bookArr[i].getCheckOutTimes();
-            values[6] = "\"" + bookArr[i].getGenre() + "\"";
-            
+            values[0] = "" + bookArr1.getBookID();
+            values[1] = "" + bookArr1.getISBN();
+            values[2] = "\"" + bookArr1.getTitle() + "\"";
+            values[3] = "\"" + bookArr1.getAuthor() + "\"";
+            values[4] = "" + bookArr1.getStatus();
+            values[5] = "" + bookArr1.getCheckOutTimes();
+            values[6] = "\"" + bookArr1.getGenre() + "\"";
             // Inserts data into database
             main.DatabaseManager.insert("tblBooks", columns, values
                     , "");

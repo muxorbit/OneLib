@@ -39,18 +39,17 @@ public class StatisticsCalculator {
         int numDayWeekCheckOuts [] = new int[7];
         
         // Goes through each of the CheckOutDates to get loans per hour/day
-        for (int i = 0; i < DBLoans.length; i++) {
+        for (String[] DBLoan : DBLoans) {
             // Loans per hour
             // Converts strings into proper dates
-            LocalDateTime checkOutDate = LocalDateTime.parse(DBLoans[i][0]
-                        , dtf);
+            LocalDateTime checkOutDate = LocalDateTime.parse(DBLoan[0]
+                    , dtf);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkOutDate.getHour() == j) {
                     numHourCheckOuts[j]++;
                 }
             }
-            
             // Checks which day is teh current date and adds to its counter
             for (int j = 1; j <= 7; j++) {
                 if (checkOutDate.getDayOfWeek() == DayOfWeek.of(j)) {
@@ -60,10 +59,10 @@ public class StatisticsCalculator {
         }
         
         // Goes through each of the CheckInDates to get returns per hour
-        for (int i = 0; i < DBReturns.length; i++) {
+        for (String[] DBReturn : DBReturns) {
             // Returns per hour
-            LocalDateTime checkInDate = LocalDateTime.parse(DBReturns[i][0]
-                        , dtf);
+            LocalDateTime checkInDate = LocalDateTime.parse(DBReturn[0]
+                    , dtf);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkInDate.getHour() == j) {

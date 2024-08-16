@@ -81,9 +81,8 @@ public class RequestManager {
         // Creates temp bigger array (so can add another entry to the array)
         Request temp [] = new Request[numberRequests + 1];
         // Moves the exisitng requests to the new array
-        for (int i = 0; i < numberRequests; i++) {
-            temp[i] = requestArr[i];
-        }
+        System.arraycopy(requestArr, 0, temp, 0
+                , numberRequests);
         
         // Adds the new entry
         temp[numberRequests] = new Request(ID, ISBN, 1
@@ -136,9 +135,8 @@ public class RequestManager {
         // Creates smaller array with just the number of requests found
         Request[] returnArr = new Request[tempNumRequests];
         // Moves to the new array
-        for (int i = 0; i < tempNumRequests; i++) {
-            returnArr[i] = temp[i];
-        }
+        System.arraycopy(temp, 0, returnArr, 0
+                , tempNumRequests);
         return returnArr;
     }
     

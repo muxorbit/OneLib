@@ -130,9 +130,8 @@ public class UserManager {
         // Creates temp bigger array (so can add another entry to the array)
         Member temp [] = new Member[numberMembers + 1];
         // Moves the exisitng members to the new array
-        for (int i = 0; i < numberMembers; i++) {
-            temp[i] = memberArr[i];
-        }
+        System.arraycopy(memberArr, 0, temp, 0
+                , numberMembers);
         
         g = Character.toUpperCase(g); // Stores gender in uppercase
         
@@ -153,9 +152,8 @@ public class UserManager {
         // Creates temp bigger array (so can add another entry to the array)
         Librarian temp [] = new Librarian[numberLibrarians + 1];
         // Moves the exisitng librarians to the new array
-        for (int i = 0; i < numberLibrarians; i++) {
-            temp[i] = librarianArr[i];
-        }
+        System.arraycopy(librarianArr, 0, temp, 0
+                , numberLibrarians);
         
         // Adds the new entry
         temp[numberLibrarians] = new Librarian(lID, uname, pword);
@@ -225,9 +223,8 @@ public class UserManager {
         // Creates smaller array with just the number of members found
         Member[] returnArr = new Member[tempNumMembers];
         // Moves to the new array
-        for (int i = 0; i < tempNumMembers; i++) {
-            returnArr[i] = temp[i];
-        }
+        System.arraycopy(temp, 0, returnArr, 0
+                , tempNumMembers);
         return returnArr;
     }
     
@@ -250,9 +247,8 @@ public class UserManager {
         // Creates smaller array
         Librarian[] returnArr = new Librarian[tempNumLibrarians];
         // Moves to smaller array
-        for (int i = 0; i < tempNumLibrarians; i++) {
-            returnArr[i] = temp[i];
-        }
+        System.arraycopy(temp, 0, returnArr, 0
+                , tempNumLibrarians);
         return returnArr;
     }
     
@@ -462,9 +458,8 @@ public class UserManager {
         }
         
         String returnArr[] = new String[numberElements];
-        for (int i = 0; i < numberElements; i++) {
-            returnArr[i] = tempArr[i];
-        }
+        System.arraycopy(tempArr, 0, returnArr, 0
+                , numberElements);
         
         return returnArr;
     }

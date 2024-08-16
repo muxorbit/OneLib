@@ -95,9 +95,8 @@ public class HistoryManager {
         // Creates temp bigger array (so can add another entry to the array)
         HistoryEntry temp [] = new HistoryEntry[numberEntries + 1];
         // Moves the exisitng entries to the new array
-        for (int i = 0; i < numberEntries; i++) {
-            temp[i] = historyArr[i];
-        }
+        System.arraycopy(historyArr, 0, temp, 0
+                , numberEntries);
         
         // Adds the new entry
         temp[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD
@@ -112,9 +111,8 @@ public class HistoryManager {
     public void addEntry(int hID, int bID, boolean bStatus, LocalDateTime cOD
             , LocalDateTime cID, int mID) {
         HistoryEntry temp [] = new HistoryEntry[numberEntries + 1];
-        for (int i = 0; i < numberEntries; i++) {
-            temp[i] = historyArr[i];
-        }
+        System.arraycopy(historyArr, 0, temp, 0
+                , numberEntries);
         
         temp[numberEntries] = new HistoryEntry(hID, bID, bStatus, cOD, cID
                 , mID);
@@ -169,9 +167,8 @@ public class HistoryManager {
         // Creates smaller array with just the number of entries found
         HistoryEntry[] returnArr = new HistoryEntry[tempNumEntries];
         // Moves the found entries over
-        for (int i = 0; i < tempNumEntries; i++) {
-            returnArr[i] = temp[i];
-        }
+        System.arraycopy(temp, 0, returnArr, 0
+                , tempNumEntries);
         return returnArr;
     }
     
@@ -207,33 +204,29 @@ public class HistoryManager {
         main.DatabaseManager.delete("tblHistory", "");
         
         // Saves each entry in the array, 1 by 1
-        for (int i = 0; i < historyArr.length; i++) {
+        for (HistoryEntry historyArr1 : historyArr) {
             // Formatter to format into access's insert format
             DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
                     + " hh:mm:ss a");
-            
             // Creates an empty array to show that all columns will be entered
             String columns [] = new String [0];
-            
             // Values to be inserted
             String values [] = new String [6];
-            values[0] = "" + historyArr[i].getHistoryID();
-            values[1] = "" + historyArr[i].getBookID();
-            values[2] = "" + historyArr[i].getBookStatus();
-            values[3] = "#" + dtf.format(historyArr[i].getCheckOutDate())
+            values[0] = "" + historyArr1.getHistoryID();
+            values[1] = "" + historyArr1.getBookID();
+            values[2] = "" + historyArr1.getBookStatus();
+            values[3] = "#" + dtf.format(historyArr1.getCheckOutDate()) 
                     + "#";
-            LocalDateTime checkInDate = historyArr[i].getCheckInDate();
-            
+            LocalDateTime checkInDate = historyArr1.getCheckInDate();
             /* Checks if the book has a check in date, if not it resets to the
-              default value */
+            default value */
             if (checkInDate == null) {
                 values[4] = null;
                 System.out.println(values[4]);
             } else {
                 values[4] = "#" + dtf.format(checkInDate) + "#";
             }
-            values[5] = "" + historyArr[i].getMemberID();
-      
+            values[5] = "" + historyArr1.getMemberID();
             main.DatabaseManager.insert("tblHistory", columns, values
                     , "");
         }
