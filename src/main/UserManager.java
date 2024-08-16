@@ -79,7 +79,7 @@ public class UserManager {
     }
     
     public Member getMember(int pos) {
-        if (pos < numberMembers) {
+        if (pos < numberMembers && pos >= 0) {
             return memberArr[pos];
         } else return null;
     }
@@ -89,7 +89,7 @@ public class UserManager {
     }
     
     public Librarian getLibrarian(int pos) {
-        if (pos < numberLibrarians) {
+        if (pos < numberLibrarians && pos >= 0) {
             return librarianArr[pos];
         } else return null;
     }
@@ -105,10 +105,12 @@ public class UserManager {
     // Setters
     public void setMemberArr(Member[] mArr) {
         this.memberArr = mArr;
+        saveMembers();
     }
 
     public void setLibrarianArr(Librarian[] lArr) {
         this.librarianArr = lArr;
+        saveLibrarians();
     }
 
     @Override
@@ -119,7 +121,7 @@ public class UserManager {
                 + numberLibrarians;
     }
     
-    // Adds a new member with the required information
+    // Adds a new member with the required information; Pword passed is hashed
     public void addMember(int mID, String fN, LocalDateTime dob, char g, String IDN
             , String uname, String pword, String hBID[]) {
         if (checkUsername(uname)) return;
@@ -132,15 +134,18 @@ public class UserManager {
             temp[i] = memberArr[i];
         }
         
+        g = Character.toUpperCase(g); // Stores gender in uppercase
+        
         // Adds the new entry
         temp[numberMembers] = new Member(mID, IDN, fN, uname, pword, dob, g
                 , hBID);
         numberMembers++; // Update to include new member
         
         memberArr = temp; // Saves temporary array into the normal array
+        saveMembers();
     }
     
-    // Adds a new librarian with the required information
+    // Adds a new librarian with the required info; Pword passed is hashed
     public void addLibrarian(int lID, String uname, String pword) {
         if (checkUsername(uname)) return;
         if (findLibrarianIDPos(lID) != -1) return;
@@ -157,12 +162,13 @@ public class UserManager {
         numberLibrarians++; // Update to include new librarian
         
         librarianArr = temp; // Saves temporary array into the normal array
+        saveLibrarians();
     }
     
     // Removes the Member at the given pos
     public void removeMember(int pos) {
         // Checks if the position is valid, if not leaves the method
-        if (pos >= numberMembers) {
+        if (pos >= numberMembers || pos < 0) {
             return;
         }
         
@@ -178,11 +184,12 @@ public class UserManager {
         
         // Saves the temporary array to the new array
         memberArr = memberArrTemp;
+        saveMembers();
     }
     
     // Removes the Librarian at the given pos
     public void removeLibrarian(int pos) {
-        if (pos >= numberLibrarians) {
+        if (pos >= numberLibrarians || pos < 0) {
             return;
         }
         
@@ -195,6 +202,7 @@ public class UserManager {
         }
         
         librarianArr = librarianArrTemp;
+        saveLibrarians();
     }
     
     // Searches memberArr for the given query
@@ -268,6 +276,89 @@ public class UserManager {
         return availableID;
     }
     
+        // Finds the position of the given username in memberArr; -1 means not found
+    public int findMemberUnamePos(String uname) {
+        // Checks whether a member has used it
+        for (int i = 0; i < numberMembers; i++) {
+            String data = memberArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    // Find the position of the given username in librarianArr
+    public int findLibrarianUnamePos(String uname) {
+        // Checks whether a librarian has used it
+        for (int i = 0; i < numberLibrarians; i++) {
+            String data = librarianArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    // Finds the position of the given memberID; -1 means it wan't found
+    public int findMemberIDPos(int ID) {
+        for (int i = 0; i < numberMembers; i++) {
+            int data = memberArr[i].getMemberID();
+            if (data == ID) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    // Find the pos of the given librarianID
+    public int findLibrarianIDPos(int ID) {
+        for (int i = 0; i < numberLibrarians; i++) {
+            int data = librarianArr[i].getLibrarianID();
+            if (data == ID) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    // Checks if valid and then changes the user's username
+    public void updateUsername(String old, String newUname) {
+        // Makes sure the old username exists, and the new username isn't used
+        if (!checkUsername(old) || checkUsername(newUname)) {
+            System.out.println(checkUsername(newUname));
+            return;
+        }
+        
+        // Checks if the user is a Member or a Librarian & updates accordingly
+        if (checkUserType(old).equalsIgnoreCase("Member")) {
+            memberArr[findMemberUnamePos(old)].setUsername(newUname);
+        } else if (checkUserType(old).equalsIgnoreCase("Librarian")) {
+            librarianArr[findLibrarianUnamePos(old)].setUsername(newUname);
+        }
+    }
+    
+    // Checks what type a user is based on their username
+    public String checkUserType(String uname) {
+        if (!checkUsername(uname)) return "";
+        // Checks whether a member has used it
+        for (int i = 0; i < numberMembers; i++) {
+            String data = memberArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return "Member";
+            }
+        }
+        
+        // Checks whether a librarian has used it
+        for (int i = 0; i < numberLibrarians; i++) {
+            String data = librarianArr[i].getUsername();
+            if (data.equalsIgnoreCase(uname)) {
+                return "Librarian";
+            }
+        }
+        return "";
+    }
+    
     // Checks whether the given password is correct for the given username
     public boolean checkPassword(String uname, String pword) {
         if (!checkUsername(uname)) return false; // Checks if username exists
@@ -284,7 +375,7 @@ public class UserManager {
         }
     }
     
-    // Checks whether the given username has been used
+    // Checks whether the given username has been used; case insensitive
     private boolean checkUsername(String uname) {
         // Checks whether a member has used it
         for (int i = 0; i < numberMembers; i++) {
@@ -304,54 +395,8 @@ public class UserManager {
         return false; // If neither has then returns that it hasn't  been used
     }
     
-    // Finds the position of the given username in memberArr; -1 means not found
-    private int findMemberUnamePos(String uname) {
-        // Checks whether a member has used it
-        for (int i = 0; i < numberMembers; i++) {
-            String data = memberArr[i].getUsername();
-            if (data.equalsIgnoreCase(uname)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-    
-    // Find the position of the given username in librarianArr
-    private int findLibrarianUnamePos(String uname) {
-        // Checks whether a librarian has used it
-        for (int i = 0; i < numberLibrarians; i++) {
-            String data = librarianArr[i].getUsername();
-            if (data.equalsIgnoreCase(uname)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-    
-    // Finds the position of the given memberID; -1 means it wan't found
-    private int findMemberIDPos(int ID) {
-        for (int i = 0; i < numberMembers; i++) {
-            int data = memberArr[i].getMemberID();
-            if (data == ID) {
-                return i;
-            }
-        }
-        return -1;
-    }
-    
-    // Find the pos of the given librarianID
-    private int findLibrarianIDPos(int ID) {
-        for (int i = 0; i < numberLibrarians; i++) {
-            int data = librarianArr[i].getLibrarianID();
-            if (data == ID) {
-                return i;
-            }
-        }
-        return -1;
-    }
-    
     // Saves memberArr to the database
-    public void saveMembers() {
+    private void saveMembers() {
         // Deletes all current entries
         main.DatabaseManager.delete("tblMembers", "");
         
@@ -382,7 +427,7 @@ public class UserManager {
     }
     
     // Saves librarianArr
-    public void saveLibrarians() {
+    private void saveLibrarians() {
         // Deletes all current entries
         main.DatabaseManager.delete("tblLibrarians", "");
         
@@ -406,10 +451,10 @@ public class UserManager {
     
     // Converts a given string to a string array
     private String[] stringToArray(String arrStr) {
-        arrStr = arrStr.substring(1);
+        arrStr = arrStr.substring(1, arrStr.length() - 1);
         int numberElements = 0;
         String tempArr [] = new String[10000000];
-        Scanner sc = new Scanner(arrStr).useDelimiter(",");
+        Scanner sc = new Scanner(arrStr).useDelimiter(", ");
         
         while (sc.hasNext()) {
             tempArr[numberElements] = sc.next();

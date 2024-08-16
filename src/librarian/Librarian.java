@@ -33,11 +33,22 @@ public class Librarian {
 
     // Setters
     public void setLibrarianID(int ID) {
-        this.librarianID = ID;
+        int oldLibrarianID = this.librarianID;
+        this.librarianID = ID;;
+        String changes[] = new String[1];
+        changes[0] = "LibrarianID=\"" + ID + "\"";
+        String conditions = "WHERE LibrarianID=" + oldLibrarianID;
+        main.DatabaseManager.update("tblLibrarians", changes,
+                conditions);
     }
 
     public void setUsername(String uname) {
         this.username = uname;
+        String changes[] = new String[1];
+        changes[0] = "LibrarianUsername=\"" + uname + "\"";
+        String conditions = "WHERE LibrarianID=" + librarianID;
+        main.DatabaseManager.update("tblLibrarians", changes,
+                conditions);
     }
 
     // Outputs all the variables excluding the password variable for security

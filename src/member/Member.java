@@ -1,7 +1,9 @@
 package member;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 import obj.*;
 
 /**
@@ -68,23 +70,54 @@ public class Member {
 
     // Setters
     public void setMemberID(int memberID) {
+        int oldMemberID = this.memberID;
         this.memberID = memberID;
+        String changes[] = new String[1];
+        changes[0] = "MemberID=" + memberID;
+        String conditions = "WHERE MemberID=" + oldMemberID;
+        main.DatabaseManager.update("tblMembers", changes,
+                conditions);
     }
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
+        String changes[] = new String[1];
+        changes[0] = "MemberFullName=\"" + fullName + "\"";
+        String conditions = "WHERE MemberID=" + memberID;
+        main.DatabaseManager.update("tblMembers", changes,
+                conditions);
     }
 
     public void setDateOfBirth(LocalDateTime dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+        // Formatter for access's insert format
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
+                + " hh:mm:ss a");
+        
+        String changes[] = new String[1];
+        changes[0] = "MemberDateOfBirth=#" + dtf.format(dateOfBirth) 
+                + "#";
+        String conditions = "WHERE MemberID=" + memberID;
+        main.DatabaseManager.update("tblMembers", changes,
+                conditions);
     }
 
     public void setGender(char gender) {
         this.gender = gender;
+        String changes[] = new String[1];
+        changes[0] = "MemberGender=\"" + gender + "\"";
+        String conditions = "WHERE MemberID=" + memberID;
+        main.DatabaseManager.update("tblMembers", changes,
+                conditions);
     }
 
     public void setUsername(String username) {
         this.username = username;
+        String changes[] = new String[1];
+        changes[0] = "MemberUsername=\"" + username + "\"";
+        String conditions = "WHERE MemberID=" + memberID;
+        main.DatabaseManager.update("tblMembers", changes,
+                conditions);
     }
 
     public String getPassword() {
@@ -100,11 +133,16 @@ public class Member {
     @Override
     public String toString() {
         return memberID + "^" + IDNumber + "^" + fullName + "^" + username + "^"
-                + dateOfBirth + "^" + gender + "^" + statisticsArr + "^"
-                + historyArr;
+                + dateOfBirth + "^" + gender + "^" + historyArr.length;
     }
     
+    // Adds a new history entry to the Member's history
     public void addMemberHistoryEntry(String hE) {
+        // Makes sure history entry isn't in the array already
+        for (int i = 0; i < historyArr.length; i++) {
+            if (hE.equalsIgnoreCase(historyArr[i])) return;
+        }
+        
         // Creates a new array to store old data & new data (inc size)
         String tempArr[] = new String[historyArr.length + 1];
         for (int i = 0; i < historyArr.length; i++) {
@@ -115,18 +153,20 @@ public class Member {
         
         // Puts the array into a string that can be stored in the database
         String [] changes = new String [1];
-        changes[1] = "MemberHistoryBookID=\"{";
+        changes[0] = "MemberHistoryBookID=\"[";
         for (int i = 0; i < tempArr.length; i++) {
-            changes[1] += tempArr[i] + ", ";
+            changes[0] += tempArr[i] + ", ";
         }
-        changes[1] = changes[1].substring(0, changes[1].length() - 3);
-        changes[1] += "}\"";
+        changes[0] = changes[0].substring(0, changes[0].length() - 2);
+        changes[0] += "]\"";
         String conditions = "WHERE MemberID=" + memberID;
         
         // Updates the user's data in the database
         main.DatabaseManager.update("tblMembers", changes, conditions);
+        updateStatistics();
     }
     
+    // Removes a specific history entry from a Member's history
     public void removeMemberHistoryEntry(String ID) {
         // Finds the position of the given ID in the array & stores it
         int pos = -1;
@@ -138,9 +178,7 @@ public class Member {
         
         // Leaves the method before doing anything if the ID isn't found in the
         // array
-        if (pos == -1) {
-            return;
-        }
+        if (pos == -1) return;
         
         // Creates a temp array to store the smaller array
         String tempArr[] = new String[historyArr.length - 1];
@@ -160,33 +198,34 @@ public class Member {
         
         // Stores the change
         String [] changes = new String [1];
-        changes[1] = "MemberHistoryBookID=\"{";
+        changes[0] = "MemberHistoryBookID=\"[";
         
         for (int i = 0; i < tempArr.length; i++) {
-            changes[1] += tempArr[i] + ", ";
+            changes[0] += tempArr[i] + ", ";
         }
         
-        changes[1] = changes[1].substring(0, changes[1].length() - 3);
-        changes[1] += "}\"";
+        changes[0] = changes[0].substring(0, changes[0].length() - 2);
+        changes[0] += "]\"";
         String conditions = "WHERE MemberID=" + memberID;
         
         main.DatabaseManager.update("tblMembers", changes, conditions);
+        updateStatistics();
     }
     
+    // Deletes all the users history entries (only user facing)
     public void resetHistory() {
         // Resets the variable
         historyArr = new String[0];
+        updateStatistics();
         
         // And saves the change to the database
         String changes[] = new String[1];
-        changes[0] = "MemberHistoryBookID=\"{}\"";
+        changes[0] = "MemberHistoryBookID=\"[]\"";
         String conditions = "WHERE MemberID=" + memberID;
         main.DatabaseManager.update("tblMembers", changes, conditions);
     }
     
-    /* Method to do this here as password is a private field and therefore can't
-       be checked from outside this class and will need a method to start the
-       check in the class */
+    // Method to check password of user, can do outside, here for convenience
     public boolean checkPassword(String given) {
         return main.Hasher.verifyString(given, password);
     }
@@ -207,6 +246,11 @@ public class Member {
         }
     }
     
+    // Public facing interface to update the Member's stats using calcStatistics
+    public void updateStatistics() {
+        statisticsArr = calcStatistics(historyArr);
+    }
+    
     private String [] calcStatistics(String[] hArr) {
         // Common variables
         String returnArr [] = new String [50];
@@ -221,8 +265,20 @@ public class Member {
                 , "Women’s fiction", "Young adult", "Autobiography and memoir"
                 , "Biography", "Essays", "Non-fiction novel", "Self-help"};
         
-        // Number of books borrowed per genre
+        // Variables
         int noBorrowed [] = new int[25];
+        String lengthBorrowed [] = new String[25]; // Ave. length
+        long totalTimeBorrowed [] = new long [25]; // Ave. length
+        int numBooksCheckedIn [] = new int [25]; // Ave. length
+        
+        // Assigns starting value of 0 to initialise vars
+        for (int i = 0; i < 25; i++) {
+            totalTimeBorrowed[i] = 0;
+            numBooksCheckedIn[i] = 0;
+            noBorrowed[i] = 0;
+        }
+        
+        // Number of books borrowed per genre
         
         /* Goes through each history entry pos, gets the entry, then which book
            it is, adds a book to the "All" counter and then goes through each 
@@ -244,27 +300,16 @@ public class Member {
         
         // Transfers first half into array that will be returned
         for (int i = 0; i < noBorrowed.length; i++) {
-            returnArr[i] = "" + noBorrowed[0];
+            returnArr[i] = "" + noBorrowed[i];
         }
         
         
         // Calcs ave. length between loans per genre
-        // Vars to store times before saving into array
-        String lengthBorrowed [] = new String[25];
-        long totalTimeBorrowed [] = new long [25];
-        int numBooksCheckedIn [] = new int [25];
         
-        // Assigns starting value of 0 to initialise vars
-        for (int i = 0; i < 25; i++) {
-            totalTimeBorrowed[i] = 0;
-            numBooksCheckedIn[i] = 0;
-        }
-        
-        /* Goes through each history entry pos, gets the entry & book it is,
-           checks whether the book has been checked in, if it has it calcs how 
-           many secs it was borrowed for, adds it to the global total, inc the
-           total num of books checked in, then finds the book's genre & adds the
-           time to the genre's counter of time & no. of checked in books */
+        /* Goes through hArr, gets the entry & book, checks if it has been
+           checked in & if so calcs how many secs it was borrowed for, adds it
+           to the global total, inc the tot. num books checked in, finds its 
+           genre & adds it to the genre's time counter & no. checked in books */
         for (int i = 0; i < hArr.length; i++) {
             int pos = Integer.parseInt(hArr[i]);
             HistoryEntry histEnt = histMan.getEntry(pos);
@@ -277,10 +322,10 @@ public class Member {
                 totalTimeBorrowed[0] += totalSeconds;
                 numBooksCheckedIn[0]++;
             
-                for (int j = 1; j < lengthBorrowed.length; j++) {
+                for (int j = 1; j < totalTimeBorrowed.length; j++) {
                     if (book.getGenre().equalsIgnoreCase(genre[j - 1])) {
                         if (histEnt.getBookStatus()) {
-                            lengthBorrowed[j] += totalSeconds;
+                            totalTimeBorrowed[j] += totalSeconds;
                             numBooksCheckedIn[j]++;
                         }
                     }
@@ -301,7 +346,7 @@ public class Member {
             
                 long aveSeconds = aveTotalSeconds % 60;
                 long aveMinutes = aveTotalMinutes % 60;
-                long aveHours = aveTotalHours / 24;
+                long aveHours = aveTotalHours % 24;
         
                 lengthBorrowed[i] = "" + aveTotalDays + "d " + aveHours + "h " 
                         + aveMinutes + "m " + aveSeconds + "s";
