@@ -4,6 +4,7 @@
  */
 package main;
 
+import com.toedter.calendar.JDateChooser;
 import member.*;
 import librarian.*;
 import java.io.File;
@@ -190,7 +191,40 @@ public class LoginUI extends javax.swing.JFrame {
     }//GEN-LAST:event_UsernameTextFldActionPerformed
 
     private void CreateAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccountBtnActionPerformed
-        // TODO add your handling code here:
+        String username = UsernameTextFld.getText();
+        char [] password = UserPasswordFld.getPassword();
+        
+        if (Login.isFirstUser()) {
+            String lib = Login.createLibrarian(username, password);
+            password = new char[0]; // Deletes password array for security
+            accountHandler(lib);
+        } else {
+            String fN = JOptionPane.showInputDialog(rootPane
+                    , "Insert your full name: "
+                    , "New account details"
+                    , JOptionPane.PLAIN_MESSAGE);
+            
+            JDateChooser jd = new JDateChooser();
+            String message ="Select your date of birth:\n";
+            Object[] compMessage = {message,jd};
+            JOptionPane.showMessageDialog(rootPane, compMessage
+                    , "New account details"
+                    , JOptionPane.PLAIN_MESSAGE);
+            
+            String g = JOptionPane.showInputDialog(rootPane
+                    , "Insert your gender (1 character): "
+                    , "New account details"
+                    , JOptionPane.PLAIN_MESSAGE);
+            
+            String IDN = JOptionPane.showInputDialog(rootPane
+                    , "Insert your ID number: "
+                    , "New account details"
+                    , JOptionPane.PLAIN_MESSAGE);
+            
+            String mem = Login.createMember(fN, IDN, username, password, jd, g);
+            password = new char[0]; // Deletes password array for security
+            accountHandler(mem);
+        }
     }//GEN-LAST:event_CreateAccountBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -211,16 +245,59 @@ public class LoginUI extends javax.swing.JFrame {
         //MemberUI.main(args);
         //LibrarianUI.main(args);
         
-        MemberUI memberUI = new MemberUI();
-        memberUI.setVisible(true);
+        String loginStatus = Login.loginUser(UsernameTextFld.getText()
+                , String.valueOf(UserPasswordFld.getPassword()));
+        accountHandler(loginStatus);
         
         //LibrarianUI librarianUI = new LibrarianUI();
         //librarianUI.setVisible(true);
         
-        this.setVisible(false); // Temp close
+        //this.setVisible(false); // Temp close
         //this.dispose(); // Perma close
     }//GEN-LAST:event_LogInBtnActionPerformed
 
+    private void accountHandler(String result) {
+        switch (result) {
+            case "Member" :
+                MemberUI memberUI = new MemberUI();
+                memberUI.setVisible(true);
+                this.dispose();
+                break;
+            case "Librarian" :
+                LibrarianUI librarianUI = new LibrarianUI();
+                librarianUI.setVisible(true);
+                this.dispose();
+                break;
+            case "Incorrect" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Incorrect username or password! Try "
+                                + "again"
+                        , "Error: Invalid Credentials"
+                        , JOptionPane.ERROR_MESSAGE);
+                break;
+            case "Length" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: 1+ credential(s) were too long/were empty! "
+                                + "Try again"
+                        , "Error: Invalid Credentials"
+                        , JOptionPane.ERROR_MESSAGE);
+                break;
+            case "Violation" :
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: 1+ credential(s) violated the rules for "
+                            + "credentials! Try again"
+                    , "Error: Invalid Credentials"
+                    , JOptionPane.ERROR_MESSAGE);
+                break;
+            case "Invalid Date" :
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Invalid date was entered!\nPlease use the date "
+                            + "picker and try again"
+                    , "Error: Invalid Date"
+                    , JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
