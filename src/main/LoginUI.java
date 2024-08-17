@@ -191,31 +191,42 @@ public class LoginUI extends javax.swing.JFrame {
     }//GEN-LAST:event_UsernameTextFldActionPerformed
 
     private void CreateAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccountBtnActionPerformed
+        // Stores the common data
         String username = UsernameTextFld.getText();
         char [] password = UserPasswordFld.getPassword();
         
+        /* Checks whether this is the first user for this instance and creates 
+           accordingly */
         if (Login.isFirstUser()) {
+            // If it is the first user it will create a librarian account
             String lib = Login.createLibrarian(username, password);
             password = new char[0]; // Deletes password array for security
             accountHandler(lib);
         } else {
+            // If it isn't the first user it will create a member account
+            // Gets the required data for a member account
+            // Gets the users full name
             String fN = JOptionPane.showInputDialog(rootPane
                     , "Insert your full name: "
                     , "New account details"
                     , JOptionPane.PLAIN_MESSAGE);
             
+            // Gets the users date of birth with a date picker
             JDateChooser jd = new JDateChooser();
             String message ="Select your date of birth:\n";
             Object[] compMessage = {message,jd};
-            JOptionPane.showMessageDialog(rootPane, compMessage
-                    , "New account details"
+            JOptionPane.showMessageDialog(rootPane
+                    , compMessage, "New account details"
                     , JOptionPane.PLAIN_MESSAGE);
             
+            // Gets the users gender
             String g = JOptionPane.showInputDialog(rootPane
                     , "Insert your gender (1 character): "
                     , "New account details"
                     , JOptionPane.PLAIN_MESSAGE);
             
+            /* Gets the users ID number (string so easier to run validation
+               checks */
             String IDN = JOptionPane.showInputDialog(rootPane
                     , "Insert your ID number: "
                     , "New account details"
@@ -245,6 +256,7 @@ public class LoginUI extends javax.swing.JFrame {
         //MemberUI.main(args);
         //LibrarianUI.main(args);
         
+        // Attempts to log the user in
         String loginStatus = Login.loginUser(UsernameTextFld.getText()
                 , String.valueOf(UserPasswordFld.getPassword()));
         accountHandler(loginStatus);
@@ -256,6 +268,14 @@ public class LoginUI extends javax.swing.JFrame {
         //this.dispose(); // Perma close
     }//GEN-LAST:event_LogInBtnActionPerformed
 
+    /* Handles the output from the creation/login methods and will login or 
+       emit an error message depending on the output 
+       Key: Member - Logs in as a Member; Librarian - Logs in as a Librarian;
+       Incorrect - Error - If incorrect details were entered; Length - Error - 
+       If a credential was too long/short; Violation - Error - If a credential 
+       violated one of the rules (ex. attempted SQL injection); Invalid Date -
+       Error - In the event that the date a user entered wasn't a date or not 
+       possible (ex. in the future) */
     private void accountHandler(String result) {
         switch (result) {
             case "Member" :

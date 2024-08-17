@@ -66,13 +66,15 @@ public class Login {
         
         // TO DO - CHECK ID IS A NUMBER
         
-        // Generates neccessary arrays for the creation of a new member
+        // Generates necessary arrays for the creation of a new member
         int mID = um.findAvailableMemberID();
         String hBID [] = {};
         
         // Converts the date chooser to a LocalDateTime that can be used
         LocalDateTime dob = jd.getDate().toInstant().atZone(
                 ZoneId.systemDefault()).toLocalDateTime();
+        // Makes sure the date of birth isn't in the future/is possible
+        if (dob.isAfter(LocalDateTime.now())) return "Invalid Date";
         
         // Converts the char array to a str then hashes it for security
         String pword = String.valueOf(password);

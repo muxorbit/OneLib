@@ -319,8 +319,9 @@ public class DatabaseManager {
     /* Counts all the instances of the given column that match the given
        conditions 
        Example of how to use the count method 
-    
-    
+        int numCheckedIn = main.DatabaseManager.count("tblHistory"
+                , "*", "WHERE BookStatus=true");
+        if (numCheckedIn <= 0) return "0d";
     */
     public static int count(String tbl, String column, String conditions) {
         int returnInt = -1;
