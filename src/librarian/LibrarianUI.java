@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package librarian;
 
 import java.io.File;
@@ -10,10 +6,10 @@ import javax.imageio.ImageIO;
 
 /**
  *
- * @author djkpr
+ * @author Djkcool
  */
 public class LibrarianUI extends javax.swing.JFrame {
-
+    private String username;
     /**
      * Creates new form LibrarianUI
      */
@@ -23,13 +19,30 @@ public class LibrarianUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File(
+                    "res/Cropped400x400Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
     }
-
+    
+    // Another constructor to be able to pass the username along to this UI
+    public LibrarianUI(String username) {
+        initComponents();
+        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        this.username = username;
+        
+        // Sets icon
+        try {
+            super.setIconImage(ImageIO.read(new File(
+                    "res/Cropped400x400Logo.png")));
+            }
+        catch (IOException exc) {
+            System.out.println("Error: Logo not found!");
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -75,6 +88,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         ManageBooksBtn.setText("Manage Books");
         ManageBooksBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageBooksBtn.setPreferredSize(new java.awt.Dimension(129, 30));
+        ManageBooksBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ManageBooksBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -90,6 +108,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         ManageUsersBtn.setText("Manage Users");
         ManageUsersBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageUsersBtn.setPreferredSize(new java.awt.Dimension(150, 30));
+        ManageUsersBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ManageUsersBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -105,6 +128,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewRequestsBtn.setText("View Requests");
         ViewRequestsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewRequestsBtn.setPreferredSize(new java.awt.Dimension(129, 30));
+        ViewRequestsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ViewRequestsBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -120,6 +148,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         SignOutBtn.setText("Sign Out");
         SignOutBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         SignOutBtn.setPreferredSize(new java.awt.Dimension(129, 30));
+        SignOutBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SignOutBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
@@ -135,6 +168,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewStatsBtn.setText("View Statistics");
         ViewStatsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewStatsBtn.setPreferredSize(new java.awt.Dimension(129, 30));
+        ViewStatsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ViewStatsBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -151,6 +189,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewHistoryBtn.setText("View History");
         ViewHistoryBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewHistoryBtn.setPreferredSize(new java.awt.Dimension(129, 30));
+        ViewHistoryBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ViewHistoryBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -167,6 +210,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         UpdateCredsBtn.setText("Update Credentials");
         UpdateCredsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         UpdateCredsBtn.setPreferredSize(new java.awt.Dimension(150, 30));
+        UpdateCredsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UpdateCredsBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 3;
@@ -183,6 +231,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         HelpBtn.setText("? - Help");
         HelpBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         HelpBtn.setPreferredSize(new java.awt.Dimension(129, 30));
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -243,6 +296,38 @@ public class LibrarianUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void ManageBooksBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageBooksBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ManageBooksBtnActionPerformed
+
+    private void ManageUsersBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageUsersBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ManageUsersBtnActionPerformed
+
+    private void ViewRequestsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewRequestsBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ViewRequestsBtnActionPerformed
+
+    private void SignOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignOutBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SignOutBtnActionPerformed
+
+    private void ViewStatsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewStatsBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ViewStatsBtnActionPerformed
+
+    private void ViewHistoryBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewHistoryBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_ViewHistoryBtnActionPerformed
+
+    private void UpdateCredsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateCredsBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UpdateCredsBtnActionPerformed
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_HelpBtnActionPerformed
 
     /**
      * @param args the command line arguments

@@ -201,7 +201,7 @@ public class LoginUI extends javax.swing.JFrame {
             // If it is the first user it will create a librarian account
             String lib = Login.createLibrarian(username, password);
             password = new char[0]; // Deletes password array for security
-            accountHandler(lib);
+            accountHandler(lib, username);
         } else {
             // If it isn't the first user it will create a member account
             // Gets the required data for a member account
@@ -234,7 +234,7 @@ public class LoginUI extends javax.swing.JFrame {
             
             String mem = Login.createMember(fN, IDN, username, password, jd, g);
             password = new char[0]; // Deletes password array for security
-            accountHandler(mem);
+            accountHandler(mem, username);
         }
     }//GEN-LAST:event_CreateAccountBtnActionPerformed
 
@@ -257,9 +257,10 @@ public class LoginUI extends javax.swing.JFrame {
         //LibrarianUI.main(args);
         
         // Attempts to log the user in
-        String loginStatus = Login.loginUser(UsernameTextFld.getText()
+        String username = UsernameTextFld.getText();
+        String loginStatus = Login.loginUser(username
                 , String.valueOf(UserPasswordFld.getPassword()));
-        accountHandler(loginStatus);
+        accountHandler(loginStatus, username);
         
         //LibrarianUI librarianUI = new LibrarianUI();
         //librarianUI.setVisible(true);
@@ -276,7 +277,7 @@ public class LoginUI extends javax.swing.JFrame {
        violated one of the rules (ex. attempted SQL injection); Invalid Date -
        Error - In the event that the date a user entered wasn't a date or not 
        possible (ex. in the future) */
-    private void accountHandler(String result) {
+    private void accountHandler(String result, String username) {
         switch (result) {
             case "Member" :
                 MemberUI memberUI = new MemberUI();
@@ -284,7 +285,7 @@ public class LoginUI extends javax.swing.JFrame {
                 this.dispose();
                 break;
             case "Librarian" :
-                LibrarianUI librarianUI = new LibrarianUI();
+                LibrarianUI librarianUI = new LibrarianUI(username);
                 librarianUI.setVisible(true);
                 this.dispose();
                 break;
