@@ -3,13 +3,16 @@ package librarian;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author Djkcool
  */
 public class LibrarianUI extends javax.swing.JFrame {
+    
     private String username;
+    
     /**
      * Creates new form LibrarianUI
      */
@@ -86,6 +89,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         ManageBooksBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageBooksBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageBooksBtn.setText("Manage Books");
+        ManageBooksBtn.setToolTipText("Opens a new page where you can manage all the books at the library.");
         ManageBooksBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageBooksBtn.setPreferredSize(new java.awt.Dimension(129, 30));
         ManageBooksBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -106,6 +110,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         ManageUsersBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageUsersBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageUsersBtn.setText("Manage Users");
+        ManageUsersBtn.setToolTipText("Opens a new page where you can manage (add, delete, edit, seach) all the users at the library.");
         ManageUsersBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageUsersBtn.setPreferredSize(new java.awt.Dimension(150, 30));
         ManageUsersBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -126,6 +131,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewRequestsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ViewRequestsBtn.setForeground(new java.awt.Color(50, 50, 50));
         ViewRequestsBtn.setText("View Requests");
+        ViewRequestsBtn.setToolTipText("Opens up a new page where you can view & manage all the requests that the members at the library have requested.");
         ViewRequestsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewRequestsBtn.setPreferredSize(new java.awt.Dimension(129, 30));
         ViewRequestsBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -146,6 +152,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         SignOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SignOutBtn.setForeground(new java.awt.Color(225, 225, 225));
         SignOutBtn.setText("Sign Out");
+        SignOutBtn.setToolTipText("Signs you out of your account and returns to the login screen.");
         SignOutBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         SignOutBtn.setPreferredSize(new java.awt.Dimension(129, 30));
         SignOutBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -166,6 +173,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewStatsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ViewStatsBtn.setForeground(new java.awt.Color(50, 50, 50));
         ViewStatsBtn.setText("View Statistics");
+        ViewStatsBtn.setToolTipText("Opens a new page where you can see all the statistics for the library.");
         ViewStatsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewStatsBtn.setPreferredSize(new java.awt.Dimension(129, 30));
         ViewStatsBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -187,6 +195,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         ViewHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ViewHistoryBtn.setForeground(new java.awt.Color(225, 225, 225));
         ViewHistoryBtn.setText("View History");
+        ViewHistoryBtn.setToolTipText("Opens a new page where you can view & manage a history of all the times any book has been loaned at the library");
         ViewHistoryBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ViewHistoryBtn.setPreferredSize(new java.awt.Dimension(129, 30));
         ViewHistoryBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -208,6 +217,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         UpdateCredsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         UpdateCredsBtn.setForeground(new java.awt.Color(225, 225, 225));
         UpdateCredsBtn.setText("Update Credentials");
+        UpdateCredsBtn.setToolTipText("Opens up dialog boxes whee you can edit your personal information.");
         UpdateCredsBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         UpdateCredsBtn.setPreferredSize(new java.awt.Dimension(150, 30));
         UpdateCredsBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -229,6 +239,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("? - Help");
+        HelpBtn.setToolTipText("Opens up a message box with more information about this page.");
         HelpBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         HelpBtn.setPreferredSize(new java.awt.Dimension(129, 30));
         HelpBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -263,7 +274,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         NotificationsList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         NotificationsList.setForeground(new java.awt.Color(225, 225, 225));
         NotificationsList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Notification 1 - Notification Description" };
+            String[] strings = { "No new notifications" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -297,16 +308,23 @@ public class LibrarianUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // Goes to the ManageBooks page when the corresponding button is pressed
     private void ManageBooksBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageBooksBtnActionPerformed
-        // TODO add your handling code here:
+        ManageBooksUI manageBooksUI = new ManageBooksUI(username);
+        manageBooksUI.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ManageBooksBtnActionPerformed
 
     private void ManageUsersBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageUsersBtnActionPerformed
-        // TODO add your handling code here:
+        ManageUsersUI manageUsersUI = new ManageUsersUI(username);
+        manageUsersUI.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ManageUsersBtnActionPerformed
 
     private void ViewRequestsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewRequestsBtnActionPerformed
-        // TODO add your handling code here:
+        RequestsUI requestsUI = new RequestsUI(username);
+        requestsUI.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ViewRequestsBtnActionPerformed
 
     private void SignOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignOutBtnActionPerformed
@@ -314,11 +332,15 @@ public class LibrarianUI extends javax.swing.JFrame {
     }//GEN-LAST:event_SignOutBtnActionPerformed
 
     private void ViewStatsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewStatsBtnActionPerformed
-        // TODO add your handling code here:
+        StatisticsUI statsUI = new StatisticsUI(username);
+        statsUI.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ViewStatsBtnActionPerformed
 
     private void ViewHistoryBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewHistoryBtnActionPerformed
-        // TODO add your handling code here:
+        HistoryUI historyUI = new HistoryUI(username);
+        historyUI.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ViewHistoryBtnActionPerformed
 
     private void UpdateCredsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateCredsBtnActionPerformed
@@ -326,7 +348,21 @@ public class LibrarianUI extends javax.swing.JFrame {
     }//GEN-LAST:event_UpdateCredsBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(rootPane, "- Click on the"
+                + " \"Manage Books\\Users\"\\\"View Requests\\History\" button "
+                + "to go to a page where you\ncan manage and view all the "
+                + "books\\users\\requests\\history entries at the library.\n- "
+                + "Click on the \"View Statistics\" button to go to a page "
+                + "where you can view or reset all the\nstatistics for the "
+                + "library.\n- Click on the \"Update Credentials\" button to "
+                + "open up dialog boxes where you can change your\ncredentials."
+                + "\n- Click on the \"Sign out\" button to sign out of your "
+                + "account and return to the login page.\n- Click on the "
+                + "\"Clear\" button to clear any notifications in the "
+                + "notificaiton panel.\n- The big grey panel is a notification "
+                + "panel and any messages for your account will appear there."
+                , "OneLib - Help - Librarian main page"
+                , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     /**

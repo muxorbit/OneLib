@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package librarian;
 
 import java.io.File;
@@ -10,10 +6,12 @@ import javax.imageio.ImageIO;
 
 /**
  *
- * @author djkpr
+ * @author Djkcool
  */
 public class HistoryUI extends javax.swing.JFrame {
 
+    private String username;
+    
     /**
      * Creates new form ViewHistoryUI
      */
@@ -21,6 +19,22 @@ public class HistoryUI extends javax.swing.JFrame {
         initComponents();
         // Sets background to black
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        
+        // Sets icon
+        try {
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            }
+        catch (IOException exc) {
+            System.out.println("Error: Logo not found!");
+        }
+    }
+    
+    // Another constructor to be able to pass the username along to this UI
+    public HistoryUI(String username) {
+        initComponents();
+        // Sets background to black
+        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        this.username = username;
         
         // Sets icon
         try {

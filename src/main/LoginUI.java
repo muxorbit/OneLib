@@ -246,8 +246,8 @@ public class LoginUI extends javax.swing.JFrame {
                 + "\"Log in\" button.\n- If you are trying to make an new "
                 + "account click on the create account button\nand a pop up "
                 + "will appear asking you to enter any other necessary info.",
-                "OneLib - Login - Help", 1); // messageType 1 is
-        // an information message
+                "OneLib - Login - Help"
+                , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void LogInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogInBtnActionPerformed
