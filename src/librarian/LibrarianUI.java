@@ -32,20 +32,15 @@ public class LibrarianUI extends javax.swing.JFrame {
         }
     }
     
-    // Another constructor to be able to pass the username along to this UI
+    /* Another constructor to be able to pass the username along to this UI
+       Calls the other constructor to prevent the repeat of code */
     public LibrarianUI(String username) {
-        initComponents();
-        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        this();
         this.username = username;
+    }
+    
+    public void completeConstruction() {
         
-        // Sets icon
-        try {
-            super.setIconImage(ImageIO.read(new File(
-                    "res/Cropped400x400Logo.png")));
-            }
-        catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
-        }
     }
     
     /**

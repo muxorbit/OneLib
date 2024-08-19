@@ -28,7 +28,8 @@ public class LoginUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File(
+                    "res/Cropped400x400Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
