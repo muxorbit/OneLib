@@ -55,13 +55,19 @@ public class Login {
     // Validates data & if valid it creates a new member with the given data
     public static String createMember(String fN, String IDN, String username
             , char [] password, JDateChooser jd, String g) {
+        // Converts the char array to a str then hashes it for security
+        String pword = String.valueOf(password);
+        password = new char[0]; // Overwrites char array for security
+        
         // Data validation (see above comment), also makes sure date is valid
         if (!lengthChecker(fN, 250, 1) || !lengthChecker(IDN, 13
                 , 13) || !lengthChecker(username, 250, 1)
-                || !lengthChecker(g, 1, 1)) return "Length";
+                || !lengthChecker(g, 1, 1) 
+                || !lengthChecker(pword, 250, 8)) return "Length";
         if (!violationChecker(fN) || !violationChecker(IDN) 
                 || !violationChecker(username) 
-                || !violationChecker(g)) return "Violation";
+                || !violationChecker(g) 
+                || !violationChecker(pword)) return "Violation";
         if (jd.getDate() == null) return "Invalid Date";
         
         // TO DO - CHECK ID IS A NUMBER
@@ -76,9 +82,6 @@ public class Login {
         // Makes sure the date of birth isn't in the future/is possible
         if (dob.isAfter(LocalDateTime.now())) return "Invalid Date";
         
-        // Converts the char array to a str then hashes it for security
-        String pword = String.valueOf(password);
-        password = new char[0]; // Overwrites char array for security
         pword = Hasher.hashString(pword);
         
         // Creates a new member using the data

@@ -4,6 +4,8 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 
 /**
  *
@@ -328,7 +330,9 @@ public class LibrarianUI extends javax.swing.JFrame {
     }//GEN-LAST:event_ViewRequestsBtnActionPerformed
 
     private void SignOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignOutBtnActionPerformed
-        // TODO add your handling code here:
+        main.LoginUI loginUI = new main.LoginUI();
+        loginUI.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_SignOutBtnActionPerformed
 
     private void ViewStatsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ViewStatsBtnActionPerformed
@@ -344,7 +348,31 @@ public class LibrarianUI extends javax.swing.JFrame {
     }//GEN-LAST:event_ViewHistoryBtnActionPerformed
 
     private void UpdateCredsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateCredsBtnActionPerformed
-        // TODO add your handling code here:
+        // Prepares fields for the message
+        JTextField usernameField = new JTextField();
+        JTextField oldPassword = new JPasswordField();
+        JTextField newPassword = new JPasswordField();
+        
+        // Prepares the structure of the message
+        Object[] message = {
+        "Leave black to not update that field", " ",
+        "Username:", usernameField,
+        "Old Password:", oldPassword,
+        "New Password: (Min 8 chars)", newPassword
+        };
+
+        // Displays the message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Update credentials"
+                , JOptionPane.PLAIN_MESSAGE);
+        
+        /* Runs the method to update the credentials and displays messages 
+           relating to what happened */
+        String update[] = LibrarianBE.updateCredentials(username
+                , usernameField, oldPassword, newPassword);
+        messageSender(update[0], usernameField);
+        messageSender(update[1], usernameField);
+        
     }//GEN-LAST:event_UpdateCredsBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -365,6 +393,59 @@ public class LibrarianUI extends javax.swing.JFrame {
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
+    /* Front end method to send a message to the user explaining what happened
+       after interacted with a dialog message; in the front end as interacts
+       with the user */
+    public void messageSender(String message, JTextField uname) {
+        // Converts the textfield to a useable string
+        String usernameStr = uname.getText();
+        
+        // Displays a specific message based on what was returned by the methods
+        switch(message) {
+            case "Length":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Username/password was too long! "
+                                + "Try again"
+                        , "Error: Invalid Credentials"
+                        , JOptionPane.ERROR_MESSAGE);
+                break;
+            case "Violation":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Username/password violated the rules for "
+                            + "credentials! Try again"
+                    , "Error: Invalid Credentials"
+                    , JOptionPane.ERROR_MESSAGE);
+                break;
+            case "Same":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: The password you entered was the same as "
+                            + "your old password! Try again"
+                    , "Error: Invalid Credentials"
+                    , JOptionPane.ERROR_MESSAGE);
+                break;
+            case "Incorrect":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Incorrect old password! Try "
+                                + "again"
+                        , "Error: Invalid Credentials"
+                        , JOptionPane.ERROR_MESSAGE);
+                break;
+            case "Password updated":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Your password was updated successfully!"
+                        , "Password updated"
+                        , JOptionPane.PLAIN_MESSAGE);
+                break;
+            case "Username updated":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Your username was updated successfully!"
+                        , "Username updated"
+                        , JOptionPane.PLAIN_MESSAGE);
+                username = usernameStr;
+                break;
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */

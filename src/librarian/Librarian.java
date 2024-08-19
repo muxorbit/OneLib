@@ -67,9 +67,10 @@ public class Librarian {
     
     // Updates the user's password to the given password if the given old 
     // password is correct
-    public void updatePassword(String old, String updated) {
+    public String updatePassword(String old, String updated) {
         // Makes sure the given password is the correct password
-        if (checkPassword(old) == true) {
+        if (checkPassword(old) != true) return "Incorrect"; 
+        else {
             // Generates a new hash for the updated password
             password = main.Hasher.hashString(updated);
             
@@ -78,6 +79,7 @@ public class Librarian {
             String conditions = "WHERE LibrarianID=" + librarianID;
             main.DatabaseManager.update("tblLibrarians", changes,
                     conditions);
+            return "Password updated";
         }
     }
 }

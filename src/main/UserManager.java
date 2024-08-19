@@ -318,20 +318,56 @@ public class UserManager {
         return -1;
     }
     
-    // Checks if valid and then changes the user's username
-    public void updateUsername(String old, String newUname) {
+    /* Checks if valid and then changes the user's username; returns a string to
+       communicate with the method that calls it (to tell what went wrong if
+       something goes wrong */
+    public String updateUsername(String old, String newUname) {
         // Makes sure the old username exists, and the new username isn't used
         if (!checkUsername(old) || checkUsername(newUname)) {
             System.out.println(checkUsername(newUname));
-            return;
+            return "Used";
         }
+        
+        /* Makes sure the new username doesn't violate any rules for usernames
+           including the specific rule that it can't have spaces */
+        if (!main.Login.violationChecker(newUname) || newUname
+                .contains(" ")) return "Violation";
         
         // Checks if the user is a Member or a Librarian & updates accordingly
         if (checkUserType(old).equalsIgnoreCase("Member")) {
-            memberArr[findMemberUnamePos(old)].setUsername(newUname);
-        } else if (checkUserType(old).equalsIgnoreCase("Librarian")) {
-            librarianArr[findLibrarianUnamePos(old)].setUsername(newUname);
+            memberArr[findMemberUnamePos(old)].setUsername(
+                    newUname);
+        } else if (checkUserType(old).equalsIgnoreCase(
+                "Librarian")) {
+            librarianArr[findLibrarianUnamePos(old)].setUsername(
+                    newUname);
         }
+        
+        return "Username updated"; // Returns that the operation was successful
+    }
+    
+    /* Checks if valid and then changes the user's password; returns a string to
+       communicate with the method that calls it (to tell what went wrong if
+       something goes wrong */
+    public String updatePassword(String oldPassword, String newPassword
+            , String username) {
+        /* Makes sure the new password isn't violating rules, with a specical 
+           rule for passwords where it can't have a space & isn't the same as
+           the old password */
+        if (!main.Login.violationChecker(newPassword) || newPassword
+                .contains(" ")) return "Violation";
+        if (oldPassword.equals(newPassword)) return "Same";
+        
+        // Checks if the user is a Member or a Librarian & updates accordingly
+        if (checkUserType(username).equals("Member")) {
+            return memberArr[findMemberUnamePos(username)].updatePassword(
+                    oldPassword, newPassword);
+        } else if (checkUserType(username).equals("Librarian")) {
+            return librarianArr[findLibrarianUnamePos(username)]
+                    .updatePassword(oldPassword, newPassword);
+        }
+        
+        return "Password updated"; // Returns that the operation was successful
     }
     
     // Checks what type a user is based on their username
