@@ -14,6 +14,7 @@ import javax.swing.JTextField;
 public class LibrarianUI extends javax.swing.JFrame {
     
     private String username;
+    private String [] notifications;
     
     /**
      * Creates new form LibrarianUI
@@ -37,10 +38,20 @@ public class LibrarianUI extends javax.swing.JFrame {
     public LibrarianUI(String username) {
         this();
         this.username = username;
-    }
-    
-    public void completeConstruction() {
         
+        // Gets and updates the notifications list
+        this.notifications = LibrarianBE.updateNotifications();
+        NotificationsList.setListData(notifications);
+        
+        /* Checks if there are any notificaitons & updates the "Clear" button's
+           properties accordingly*/
+        if (!notifications[0].equals("No notifications")) {
+            NotificationBtn.setEnabled(true); // Enables button
+            /* Sets the buttons colour so that you can see it when enabled 
+               (white on black instead of black on black) */
+            NotificationBtn.setForeground(new java.awt.Color(255, 255
+                    , 255)); 
+        }
     }
     
     /**
@@ -271,7 +282,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         NotificationsList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         NotificationsList.setForeground(new java.awt.Color(225, 225, 225));
         NotificationsList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "No new notifications" };
+            String[] strings = { "No notifications" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -298,6 +309,11 @@ public class LibrarianUI extends javax.swing.JFrame {
         NotificationBtn.setText("Clear");
         NotificationBtn.setToolTipText("When pressed clears the selected notification");
         NotificationBtn.setEnabled(false);
+        NotificationBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NotificationBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
         getContentPane().add(NotificationBtn, gridBagConstraints);
@@ -367,7 +383,6 @@ public class LibrarianUI extends javax.swing.JFrame {
                 , usernameField, oldPassword, newPassword);
         messageSender(update[0], usernameField);
         messageSender(update[1], usernameField);
-        
     }//GEN-LAST:event_UpdateCredsBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -387,6 +402,19 @@ public class LibrarianUI extends javax.swing.JFrame {
                 , "OneLib - Help - Librarian main page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void NotificationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotificationBtnActionPerformed
+        // Clears all the notifications
+        String temp []= {"No notifications"};
+        notifications = temp;
+        
+        // Displays the change to the user
+        NotificationsList.setListData(notifications);
+        NotificationBtn.setEnabled(false); // Disables the button
+        /* Updates the button's colour so that you can still see the text when
+           it's disabled (rather than white on white) */
+        NotificationBtn.setForeground(new java.awt.Color(187, 187, 187));
+    }//GEN-LAST:event_NotificationBtnActionPerformed
 
     /* Front end method to send a message to the user explaining what happened
        after interacted with a dialog message; in the front end as interacts

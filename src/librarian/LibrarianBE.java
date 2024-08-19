@@ -1,5 +1,6 @@
 package librarian;
 
+import java.util.Arrays;
 import javax.swing.JTextField;
 import main.Login;
 
@@ -41,5 +42,74 @@ public class LibrarianBE {
         } else if (uname.length() != 0) returnStr[0] = "Length";
         
         return returnStr; // Returns the result of these operations
+    }
+    
+    /* Determines/finds any notifications for the current user, and then returns
+       them in an array, if there are none then it will return 1 entry in the 
+       array that says that */
+    public static String [] updateNotifications() {
+        // Finds any notifications and preps them to be returned in an array
+        String popularRequests [] = findPopularRequests();
+        String overdueBooks [] = findOverdueBooks();
+        String returnArr[] = new String[popularRequests.length 
+                + overdueBooks.length];
+        
+        // Moves them to array to be returned
+        System.arraycopy(popularRequests, 0, returnArr, 0
+                , popularRequests.length);
+        System.arraycopy(overdueBooks, 0, returnArr
+                , popularRequests.length, overdueBooks.length);
+        
+        // Returns that there are no notifications if array is still empty
+        if (returnArr.length == 0) {
+            returnArr = new String [1];
+            returnArr[0] = "No notifications";
+        }
+        
+        return returnArr; // Returns the array with all the notifications
+    }
+    
+    /* Helper method that finds all the requests that have over 100 requests 
+       each (By ISBN) */
+    private static String [] findPopularRequests() {
+        /* Prepares then loads (finds) any requests in the database with more 
+           than 100 requests */
+        String empty[] = {};
+        String fields[] = {"RequestISBN", "RequestAmount"};
+        String DB[][] = main.DatabaseManager.select("tblRequests", fields,
+                0, false, empty, "", empty
+                , "WHERE RequestAmount >= 100");
+        
+        // Moves those requests into an array that can be returned
+        String returnArr [] = new String[DB.length];
+        for (int i = 0; i < DB.length; i++) {
+            returnArr[i] = DB[i][0] + " (ISBN) has over 100 requests";
+        }
+        
+        return returnArr; // Returns the array they were moved to
+    }
+    
+    /* Helper method that finds all the books (HistoryEntries) that are overdue
+       for more than 30 days (it takes 14 days before a book is overdue, so 30+
+       14 days = 44 days before a book will notify a librarian) */
+    private static String [] findOverdueBooks() {
+        /* Preps then loads (finds) any books (via history entries) that are 
+           30d+ overdue by using the database */
+        String empty[] = {};
+        String fields[] = {"BookID", "DAY(NOW() - CheckOutDate)"};
+        String DB[][] = main.DatabaseManager.select("tblHistory", fields,
+                0, false, empty, "", empty
+                , "WHERE BookStatus = false AND DAY(NOW() - CheckOutDate) >= "
+                        + "44");
+        
+        // Moves them into an array that can be returned
+        String returnArr[] = new String[DB.length];
+        for (int i = 0; i < DB.length; i++) {
+            int daysOverdue = Integer.parseInt(DB[i][1]) - 14;
+            returnArr[i] = DB[i][0] + " (ID) has been overdue for " 
+                    + daysOverdue + "d";
+        }
+        
+        return returnArr; // Returns said array
     }
 }
