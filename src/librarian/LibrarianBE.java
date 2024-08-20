@@ -1,7 +1,7 @@
 package librarian;
 
-import java.util.Arrays;
 import javax.swing.JTextField;
+import static main.Utilities.lengthChecker;
 import main.Login;
 
 /**
@@ -10,6 +10,7 @@ import main.Login;
  * OneLib
  * BE - Back End
  */
+
 
 public class LibrarianBE {
     
@@ -28,8 +29,8 @@ public class LibrarianBE {
            runs the method to update it if it is and returns the output of that
            method, if not correct size returns an error explaining to the user 
            that the length is wrong */
-        if (Login.lengthChecker(oldPword, 250, 8) 
-                && Login.lengthChecker(newPword, 250,8)) {
+        if (lengthChecker(oldPword, 250, 8) 
+                && lengthChecker(newPword, 250,8)) {
                 returnStr[1] = Login.um.updatePassword(oldPword
                     , newPword, oldUsername);
             } else if (oldPword.length() != 0 || newPword.length() != 0) {
@@ -37,8 +38,9 @@ public class LibrarianBE {
             }
         
         // Same as above but just for the username
-        if (Login.lengthChecker(uname, 250, 1)) { 
-            returnStr[0] = Login.um.updateUsername(oldUsername, uname);
+        if (lengthChecker(uname, 250, 1)) { 
+            returnStr[0] = Login.um.updateUsername(oldUsername
+                    , uname);
         } else if (uname.length() != 0) returnStr[0] = "Length";
         
         return returnStr; // Returns the result of these operations

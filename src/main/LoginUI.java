@@ -35,6 +35,11 @@ public class LoginUI extends javax.swing.JFrame {
             System.out.println("Error: Logo not found!");
         }
         
+        /* Makes it so that when the user presses the enter button it does the
+           same as pressing the log in button (for convenience) Button's colour
+           is also lowered in the UI to counteract the colour uplift that comes
+           from being the default button */
+        this.getRootPane().setDefaultButton(LogInBtn);
     }
     
     /**
@@ -131,7 +136,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(UserPasswordFld, gridBagConstraints);
 
-        LogInBtn.setBackground(new java.awt.Color(50, 50, 50));
+        LogInBtn.setBackground(new java.awt.Color(18, 18, 18));
         LogInBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         LogInBtn.setForeground(new java.awt.Color(225, 225, 225));
         LogInBtn.setText("Log In");

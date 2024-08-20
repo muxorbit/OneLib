@@ -1,0 +1,64 @@
+package main;
+
+/**
+ *
+ * @author Damian Kluza
+ * OneLib
+ * This class stores the methods that are most commonly used across a lot of 
+ * different classes
+ */
+
+public class Utilities {
+    // Checks whether a given string is an integer
+    public static boolean isInteger(String integer) {
+        /* Makes sure the string isn't empty and exists (has to be separate 
+           otherwise will error out in the event it is null */
+        if (integer == null) return false;
+        if (integer.length() == 0) return false;
+        
+        /* Tries to convert the string into an integer and if it fails to it
+           will return that it isn't an integer (false)*/
+        try {
+            int number = Integer.parseInt(integer);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        
+        return true; // If it successfully converted it returns it is an int
+    }
+    
+    /* Checks whether a given string is not empty and smaller or equal to the 
+       max value it can be */
+    public static boolean lengthChecker(String str, int max, int min) {
+        /* Returns whether the string is smaller than the given max length & not
+           smaller than the minimum value */
+        return str.length() <= max && str.length() >= min;
+    }
+    
+    /* Checks whether the given string violates any set rules (data validation),
+       to prevent things like SQL injection */
+    public static boolean violationChecker(String str) {
+        // Prepares variables for the validation checking
+        str = str.toLowerCase();
+        boolean valid = true;
+        String violations [] = {"(", ")", "{", "}", "[", "]", "\"", "'", "?"
+                , "_", ";", ":", "<", ">", "\\", "|", "+", "-", "=", "`", "~"
+                , "select", "insert", "delete", "update", "drop", " tbl", "*"
+                , "^", "where", "order by", "group by", " count", " top "
+                , " distinct ", " from ", "having ", " into", "values ", "set "
+                , " avg"};
+        
+        /* Loops through every possible violation & checks if any match, if so
+           it sets the boolean to show that the string is invalid & stops 
+           checking any further to save resources */
+        for (String violation : violations) {
+            if (str.contains(violation)) {
+                valid = false;
+                break;
+            }
+        }
+        
+        // Returns whether the string is valid or not (true = valid)
+        return valid;
+    }
+}

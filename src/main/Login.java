@@ -3,6 +3,7 @@ package main;
 import com.toedter.calendar.JDateChooser;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import static main.Utilities.*;
 
 /**
  *
@@ -12,7 +13,7 @@ import java.time.ZoneId;
 
 public class Login {
     public static UserManager um = new UserManager();
-    
+
     public Login() {
         // Empty constuctor as will only be static methods
     }
@@ -88,40 +89,5 @@ public class Login {
         um.addMember(mID, fN, dob, g.charAt(0), IDN, username, pword
                 , hBID);
         return "Member"; // Returns that a new member was successfully created
-    }
-    
-    /* Checks whether a given string is not empty and smaller or equal to the 
-       max value it can be */
-    public static boolean lengthChecker(String str, int max, int min) {
-        /* Returns whether the string is smaller than the given max length & not
-           smaller than the minimum value */
-        return str.length() <= max && str.length() >= min;
-    }
-    
-    /* Checks whether the given string violates any set rules (data validation),
-       to prevent things like SQL injection */
-    public static boolean violationChecker(String str) {
-        // Prepares variables for the validation checking
-        str = str.toLowerCase();
-        boolean valid = true;
-        String violations [] = {"(", ")", "{", "}", "[", "]", "\"", "'", "?"
-                , "_", ";", ":", "<", ">", "\\", "|", "+", "-", "=", "`", "~"
-                , "select", "insert", "delete", "update", "drop", " tbl", "*"
-                , "^", "where", "order by", "group by", " count", " top "
-                , " distinct ", " from ", "having ", " into", "values ", "set "
-                , " avg"};
-        
-        /* Loops through every possible violation & checks if any match, if so
-           it sets the boolean to show that the string is invalid & stops 
-           checking any further to save resources */
-        for (String violation : violations) {
-            if (str.contains(violation)) {
-                valid = false;
-                break;
-            }
-        }
-        
-        // Returns whether the string is valid or not (true = valid)
-        return valid;
     }
 }

@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Scanner;
 import member.*;
 import librarian.*;
+import static main.Utilities.violationChecker;
 
 /**
  *
@@ -330,7 +331,7 @@ public class UserManager {
         
         /* Makes sure the new username doesn't violate any rules for usernames
            including the specific rule that it can't have spaces */
-        if (!main.Login.violationChecker(newUname) || newUname
+        if (!violationChecker(newUname) || newUname
                 .contains(" ")) return "Violation";
         
         // Checks if the user is a Member or a Librarian & updates accordingly
@@ -354,7 +355,7 @@ public class UserManager {
         /* Makes sure the new password isn't violating rules, with a specical 
            rule for passwords where it can't have a space & isn't the same as
            the old password */
-        if (!main.Login.violationChecker(newPassword) || newPassword
+        if (!violationChecker(newPassword) || newPassword
                 .contains(" ")) return "Violation";
         if (oldPassword.equals(newPassword)) return "Same";
         
