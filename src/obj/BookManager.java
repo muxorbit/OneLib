@@ -1,6 +1,7 @@
 package obj;
 
 import java.util.Arrays;
+import static main.Utilities.genreArr;
 import static main.Utilities.isLong;
 import static main.Utilities.violationChecker;
 
@@ -165,21 +166,14 @@ public class BookManager {
         // Makes sure isn't violating the rules
         if (!violationChecker(genre)) return false;
         
-        // Prepares variables
+        // Prepares variable
         boolean genreFound = false;
-        String genres [] = {"Adventure stories", "Classics", "Crime"
-                , "Fairy tales, fables, and folk tales", "Fantasy"
-                , "Historical fiction", "Horror", "Humour and satire"
-                , "Literary fiction", "Mystery", "Poetry", "Plays", "Romance"
-                , "Science fiction", "Short stories", "Thrillers", "War"
-                , "Women’s fiction", "Young adult", "Autobiography and memoir"
-                , "Biography", "Essays", "Non-fiction novel", "Self-help"};
         
         /* Checks if the genre matches any of the genre's in the list of 
            accepted genres and if it does it will update the genreFound var to 
            show that it does match one (true) and breaks from the search*/
-        for (int i = 0; i < genres.length; i++) {
-            if (genre.equals(genres[i])) {
+        for (int i = 0; i < genreArr.length; i++) {
+            if (genre.equals(genreArr[i])) {
                 genreFound = true;
                 break;
             }
@@ -211,7 +205,6 @@ public class BookManager {
     // Returns whether the given ISBN is a valid 10 digit ISBN
     private static boolean check10DigitISBN(String ISBN) {
         // Makes sure it is a 10 digit ISBN
-        System.out.println("10");
         if (ISBN.length() != 10) return false;
         
         int sum = 0;
@@ -236,7 +229,6 @@ public class BookManager {
     
     // Returns whether the given ISBN is a valid 13 digit ISBN
     private static boolean check13DigitISBN(String ISBN) {
-        System.out.println("13");
         // Makes sure it is a 13 digit ISBN
         if (ISBN.length() != 13) return false;
         
@@ -257,7 +249,6 @@ public class BookManager {
         /* Because the 13 digit ISBN's sum has to be divisible by to 10 to be 
            valid it returns whether it is divisible by 10 (will give 0 
            remainder) */
-        System.out.println(sum);
         return sum % 10 == 0;
     }
     
@@ -280,7 +271,6 @@ public class BookManager {
             values[5] = "" + bookArr1.getCheckOutTimes();
             values[6] = "\"" + bookArr1.getGenre() + "\"";
             
-            System.out.println(Arrays.toString(values));
             // Inserts data into database
             main.DatabaseManager.insert("tblBooks", columns, values
                     , "");

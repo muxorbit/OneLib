@@ -2,7 +2,6 @@ package librarian;
 
 import javax.swing.JTextField;
 import static main.Utilities.*;
-import obj.BookManager;
 
 /**
  *
@@ -11,7 +10,6 @@ import obj.BookManager;
  */
 
 public class ManageBooks {
-    private static BookManager bm = new BookManager();
     
     /* Adds a book with the given information to the database of books after 
        running some conversions and checks on the given data */
@@ -33,19 +31,19 @@ public class ManageBooks {
         }
         
         /* Checks the ISBN and genre with their own specific checkers for 
-           violations and whether they are in the correct format (ISBN) or areL
+           violations and whether they are in the correct format (ISBN) or are
            approved (genre) */
         if (!obj.BookManager.ISBNChecker(ISBN)) return "ISBN";
         if (!obj.BookManager.genreChecker(genre)) return "Genre";
         
         /* Finds the first available book id and stores it to create the new 
            book with it */
-        int id = bm.findAvailableBookID();
+        int id = bookManager.findAvailableBookID();
         // Removes any - in the ISBN before saving (for easier operations)
         ISBN = ISBN.replace("-", ""); 
         
         // Adds the book to the database
-        bm.addBook(id, ISBN, title, author, true, 0, genre);
+        bookManager.addBook(id, ISBN, title, author, true, 0, genre);
         return "Successful"; // Returns that the operation was successful
     }
     

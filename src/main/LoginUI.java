@@ -11,6 +11,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 
 /**
  *
@@ -209,36 +210,36 @@ public class LoginUI extends javax.swing.JFrame {
             password = new char[0]; // Deletes password array for security
             accountHandler(lib, username);
         } else {
-            // If it isn't the first user it will create a member account
-            // Gets the required data for a member account
-            // Gets the users full name
-            String fN = JOptionPane.showInputDialog(rootPane
-                    , "Insert your full name: "
-                    , "New account details"
+            /* If it isn't the first user it will create a member account
+            
+               Prepares fields for the details message; The details message will
+               get the user's full name, gender & ID number */
+            JTextField fullName = new JTextField();
+            JTextField gender = new JTextField();
+            JTextField IDNumber = new JTextField();
+            
+            // Prepares the stucture of the details message
+            Object [] detailsMessage = {
+                "Full Name:", fullName,
+                "Gender (1 character):", gender,
+                "ID Number:", IDNumber
+            };
+            
+            // Shows the details message
+            JOptionPane.showMessageDialog(rootPane
+                    , detailsMessage, "New account details"
                     , JOptionPane.PLAIN_MESSAGE);
             
             // Gets the users date of birth with a date picker
             JDateChooser jd = new JDateChooser();
             String message ="Select your date of birth:\n";
-            Object[] compMessage = {message,jd};
+            Object[] dateMessage = {message,jd};
             JOptionPane.showMessageDialog(rootPane
-                    , compMessage, "New account details"
+                    , dateMessage, "New account details"
                     , JOptionPane.PLAIN_MESSAGE);
             
-            // Gets the users gender
-            String g = JOptionPane.showInputDialog(rootPane
-                    , "Insert your gender (1 character): "
-                    , "New account details"
-                    , JOptionPane.PLAIN_MESSAGE);
-            
-            /* Gets the users ID number (string so easier to run validation
-               checks */
-            String IDN = JOptionPane.showInputDialog(rootPane
-                    , "Insert your ID number: "
-                    , "New account details"
-                    , JOptionPane.PLAIN_MESSAGE);
-            
-            String mem = Login.createMember(fN, IDN, username, password, jd, g);
+            String mem = Login.createMember(fullName, IDNumber, username
+                    , password, jd, gender);
             password = new char[0]; // Deletes password array for security
             accountHandler(mem, username);
         }
@@ -316,11 +317,10 @@ public class LoginUI extends javax.swing.JFrame {
                     , "Error: Invalid Credentials"
                     , JOptionPane.ERROR_MESSAGE);
                 break;
-            case "Invalid Date" :
+            case "Invalid" :
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: Invalid date was entered!\nPlease use the date "
-                            + "picker and try again"
-                    , "Error: Invalid Date"
+                    , "Error: 1+ credential(s) were invalid! Try Again"
+                    , "Error: Invalid Credentials"
                     , JOptionPane.ERROR_MESSAGE);
         }
     }

@@ -453,18 +453,11 @@ public class LibrarianUI extends javax.swing.JFrame {
                         , "Error: Invalid Credentials"
                         , JOptionPane.ERROR_MESSAGE);
                 break;
-            case "Password updated":
+            case "Password updated", "Username updated":
                 JOptionPane.showMessageDialog(rootPane
-                        , "Your password was updated successfully!"
-                        , "Password updated"
+                        , "The update was successful!"
+                        , "Credential update"
                         , JOptionPane.PLAIN_MESSAGE);
-                break;
-            case "Username updated":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Your username was updated successfully!"
-                        , "Username updated"
-                        , JOptionPane.PLAIN_MESSAGE);
-                username = usernameStr;
                 break;
         }
     }

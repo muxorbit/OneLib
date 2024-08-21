@@ -1,5 +1,7 @@
 package main;
 
+import obj.*;
+
 /**
  *
  * @author Damian Kluza
@@ -9,11 +11,27 @@ package main;
  */
 
 public class Utilities {
+    // Variables
+    // Stores all accepted genres (24)
+    public static final String genreArr [] = {"Adventure stories", "Classics"
+            , "Crime", "Fairy tales, fables, and folk tales", "Fantasy"
+            , "Historical fiction", "Horror", "Humour and satire"
+            , "Literary fiction", "Mystery", "Poetry", "Plays", "Romance"
+            , "Science fiction", "Short stories", "Thrillers", "War"
+            , "Women’s fiction", "Young adult", "Autobiography and memoir"
+            , "Biography", "Essays", "Non-fiction novel", "Self-help"};
+    
+    /* Loads all databases into a common place so that no other class creates
+       another instance of a manager (avoids duplication) */
+    public static BookManager bookManager = new BookManager();
+    public static HistoryManager historyManager = new HistoryManager();
+    public static RequestManager requestManager = new RequestManager();
+    public static UserManager userManager = new UserManager();
+    
     // Checks whether a given string is an long
     public static boolean isLong(String longStr) {
         /* Makes sure the string isn't empty and exists (has to be separate 
            otherwise will error out in the event it is null */
-        System.out.println(longStr);
         if (longStr == null) return false;
         if (longStr.length() == 0) return false;
         
@@ -22,11 +40,9 @@ public class Utilities {
         try {
             long number = Long.parseLong(longStr);
         } catch (NumberFormatException e) {
-            System.out.println("false");
             return false;
         }
         
-        System.out.println(true);
         return true; // If it successfully converted it returns it is an long
     }
     

@@ -3,6 +3,7 @@ package main;
 import com.toedter.calendar.JDateChooser;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import javax.swing.JTextField;
 import static main.Utilities.*;
 
 /**
@@ -12,27 +13,22 @@ import static main.Utilities.*;
  */
 
 public class Login {
-    public static UserManager um = new UserManager();
-
-    public Login() {
-        // Empty constuctor as will only be static methods
-    }
     
     /* Checks the given credentials & returns if the user can log in (& which 
        user type the user is */
     public static String loginUser(String username, String password) {
-        if (!um.checkPassword(username, password)) {
+        if (!userManager.checkPassword(username, password)) {
             return "Incorrect";
         }
         
         // Returns what type of user the user is so that they can be logged in
-        return um.checkUserType(username);
+        return userManager.checkUserType(username);
     }
     
     /* Checks whether the user is the first person to use the current instance
        of the application */
     public static boolean isFirstUser() {
-        return um.findAvailableLibrarianID() == 0;
+        return userManager.findAvailableLibrarianID() == 0;
     }
     
     // Validates data & if valid it creates a new member with the given data
@@ -49,18 +45,24 @@ public class Login {
         pword = Hasher.hashString(pword);
         
         // Creates a new librarian using the data
-        um.addLibrarian(0, username, pword);
+        userManager.addLibrarian(0, username, pword);
         return "Librarian"; // Retuns that a librarian was successfully created
     }
     
     // Validates data & if valid it creates a new member with the given data
-    public static String createMember(String fN, String IDN, String username
-            , char [] password, JDateChooser jd, String g) {
+    public static String createMember(JTextField fullName, JTextField IDNumber, String username
+            , char [] password, JDateChooser jd, JTextField gender) {
+        // Converts textfields into strings of the data inputed into them
+        String fN = fullName.getText();
+        String IDN = IDNumber.getText();
+        String g = gender.getText();
+        
         // Converts the char array to a str then hashes it for security
         String pword = String.valueOf(password);
         password = new char[0]; // Overwrites char array for security
         
-        // Data validation (see above comment), also makes sure date is valid
+        /* Data validation (see above comment), also makes sure date is valid &
+           makes sure the ID is a number */
         if (!lengthChecker(fN, 250, 1) || !lengthChecker(IDN, 13
                 , 13) || !lengthChecker(username, 250, 1)
                 || !lengthChecker(g, 1, 1) 
@@ -69,12 +71,11 @@ public class Login {
                 || !violationChecker(username) 
                 || !violationChecker(g) 
                 || !violationChecker(pword)) return "Violation";
-        if (jd.getDate() == null) return "Invalid Date";
-        
-        // TO DO - CHECK ID IS A NUMBER
+        if (jd.getDate() == null) return "Invalid";
+        if (!isLong(IDN)) return "Invalid";
         
         // Generates necessary arrays for the creation of a new member
-        int mID = um.findAvailableMemberID();
+        int mID = userManager.findAvailableMemberID();
         String hBID [] = {};
         
         // Converts the date chooser to a LocalDateTime that can be used
@@ -86,7 +87,7 @@ public class Login {
         pword = Hasher.hashString(pword);
         
         // Creates a new member using the data
-        um.addMember(mID, fN, dob, g.charAt(0), IDN, username, pword
+        userManager.addMember(mID, fN, dob, g.charAt(0), IDN, username, pword
                 , hBID);
         return "Member"; // Returns that a new member was successfully created
     }

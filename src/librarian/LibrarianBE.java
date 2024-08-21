@@ -2,7 +2,7 @@ package librarian;
 
 import javax.swing.JTextField;
 import static main.Utilities.lengthChecker;
-import main.Login;
+import static main.Utilities.userManager;
 
 /**
  *
@@ -31,7 +31,7 @@ public class LibrarianBE {
            that the length is wrong */
         if (lengthChecker(oldPword, 250, 8) 
                 && lengthChecker(newPword, 250,8)) {
-                returnStr[1] = Login.um.updatePassword(oldPword
+                returnStr[1] = userManager.updatePassword(oldPword
                     , newPword, oldUsername);
             } else if (oldPword.length() != 0 || newPword.length() != 0) {
                 returnStr[1] = " Length";
@@ -39,7 +39,7 @@ public class LibrarianBE {
         
         // Same as above but just for the username
         if (lengthChecker(uname, 250, 1)) { 
-            returnStr[0] = Login.um.updateUsername(oldUsername
+            returnStr[0] = userManager.updateUsername(oldUsername
                     , uname);
         } else if (uname.length() != 0) returnStr[0] = "Length";
         
