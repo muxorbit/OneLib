@@ -3,6 +3,8 @@ package librarian;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 
 /**
  *
@@ -76,6 +78,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
         HelpBtn.setToolTipText("Opens a help idialog");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -90,6 +97,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         AddBookBtn.setText("Add Book");
         AddBookBtn.setToolTipText("Opens up a dialog to add a new book");
         AddBookBtn.setPreferredSize(new java.awt.Dimension(90, 23));
+        AddBookBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AddBookBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -104,6 +116,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         EditBookBtn.setToolTipText("Opens up a dialog to edit the selected books details");
         EditBookBtn.setEnabled(false);
         EditBookBtn.setPreferredSize(new java.awt.Dimension(90, 23));
+        EditBookBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EditBookBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -118,6 +135,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         RemoveBookBtn.setText("Remove Book");
         RemoveBookBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected book");
         RemoveBookBtn.setEnabled(false);
+        RemoveBookBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RemoveBookBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 4;
         gridBagConstraints.gridy = 2;
@@ -131,6 +153,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
         SearchBtn.setToolTipText("Searches the list of books for the text in the search box");
+        SearchBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SearchBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -183,6 +210,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.setToolTipText("Goes back to the previous page");
+        backBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 4;
         gridBagConstraints.gridy = 0;
@@ -194,6 +227,116 @@ public class ManageBooksUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        LibrarianUI librarianUI = new LibrarianUI(username);
+        librarianUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBtnActionPerformed
+
+    private void AddBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddBookBtnActionPerformed
+        // Prepares fields for the message
+        JTextField title = new JTextField();
+        JTextField author = new JTextField();
+        JTextField ISBN = new JTextField();
+        
+        // Prepares the structure of the message
+        Object[] message = {
+        "Title:", title,
+        "Author:", author,
+        "ISBN:", ISBN
+        };
+        
+        // Setups then options for a genre message
+        Object[] options = {"Adventure stories", "Classics", "Crime"
+                , "Fairy tales, fables, and folk tales", "Fantasy"
+                , "Historical fiction", "Horror", "Humour and satire"
+                , "Literary fiction", "Mystery", "Poetry", "Plays", "Romance"
+                , "Science fiction", "Short stories", "Thrillers", "War"
+                , "Women’s fiction", "Young adult", "Autobiography and memoir"
+                , "Biography", "Essays", "Non-fiction novel", "Self-help"};
+        
+        // Displays the add book message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Add a book", JOptionPane.PLAIN_MESSAGE);
+        
+        // Displays the genre selection message
+        Object genre = JOptionPane.showInputDialog(rootPane
+                , "Choose a genre", "Add a book - Genres"
+                , JOptionPane.PLAIN_MESSAGE, null
+                , options, options[0]);
+        
+        // Creates a new book using the information from the user's input
+        messageSender(ManageBooks.addBook(title, author
+                , ISBN, genre));
+    }//GEN-LAST:event_AddBookBtnActionPerformed
+
+    private void EditBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditBookBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_EditBookBtnActionPerformed
+
+    private void RemoveBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveBookBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RemoveBookBtnActionPerformed
+
+    private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_SearchBtnActionPerformed
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        JOptionPane.showMessageDialog(rootPane, "- Click on the "
+                + "\"Back\" button to go back to the previous page.\n- Click on"
+                + " the \"Add Book\" button to open a dialog box where\nyou can"
+                + " enter the required info, and then insert a new book\ninto "
+                + "the library's database of books.\n- Click on the \"Edit/"
+                + "Remove Book\" button to edit\\remove via dialog message "
+                + "boxes the\nselected book in the list of books.\n- Type text"
+                + " into the search bar(bar next to the \"Search\" button)\nand"
+                + " then click the \"Search\" button to search the list of "
+                + "books\nfor that text.\n- Click any line in the list of books"
+                + " to select that book, so that\nit can be edited or removed "
+                + "using those buttons."
+                , "OneLib - Help - Librarian's Manage Books page"
+                , JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_HelpBtnActionPerformed
+
+    public void messageSender(String message) {
+        int errorMessageType = JOptionPane.ERROR_MESSAGE;
+        
+        switch (message) {
+            case "Length":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Title/Author was too long/empty! "
+                                + "Try again"
+                        , "Error: Invalid Details"
+                        , errorMessageType);
+                break;
+            case "Violation":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Title/Author violated the rules! Try again"
+                    , "Error: Invalid Details"
+                    , errorMessageType);
+                break;
+            case "ISBN":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: ISBN was invalid! Try again"
+                        , "Error: Invalid ISBN"
+                        , errorMessageType);
+                break;
+            case "Genre":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Genre was invalid! Try again"
+                        , "Error: Invalid Genre"
+                        , errorMessageType);
+                break;
+            case "Successful":
+                JOptionPane.showMessageDialog(rootPane
+                        , "The operation was done successfully!"
+                        , "Operation successful"
+                        , JOptionPane.PLAIN_MESSAGE);
+                break;
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */

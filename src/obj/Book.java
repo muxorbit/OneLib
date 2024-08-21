@@ -8,12 +8,12 @@ package obj;
 
 public class Book {
     // Variables
-    private int bookID, ISBN, checkOutTimes;
-    private String title, author, genre;
+    private int bookID, checkOutTimes;
+    private String title, author, genre, ISBN;
     private boolean status;
 
     // Constructor
-    public Book(int ID, int ISBN, int cOT, String title, String author
+    public Book(int ID, String ISBN, int cOT, String title, String author
             , String genre, boolean status) {
         this.bookID = ID;
         this.ISBN = ISBN;
@@ -29,7 +29,7 @@ public class Book {
         return bookID;
     }
 
-    public int getISBN() {
+    public String getISBN() {
         return ISBN;
     }
 
@@ -58,7 +58,7 @@ public class Book {
         this.bookID = bookID;
     }
 
-    public void setISBN(int ISBN) {
+    public void setISBN(String ISBN) {
         this.ISBN = ISBN;
     }
 

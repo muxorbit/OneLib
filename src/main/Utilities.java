@@ -9,22 +9,25 @@ package main;
  */
 
 public class Utilities {
-    // Checks whether a given string is an integer
-    public static boolean isInteger(String integer) {
+    // Checks whether a given string is an long
+    public static boolean isLong(String longStr) {
         /* Makes sure the string isn't empty and exists (has to be separate 
            otherwise will error out in the event it is null */
-        if (integer == null) return false;
-        if (integer.length() == 0) return false;
+        System.out.println(longStr);
+        if (longStr == null) return false;
+        if (longStr.length() == 0) return false;
         
-        /* Tries to convert the string into an integer and if it fails to it
-           will return that it isn't an integer (false)*/
+        /* Tries to convert the string into an long and if it fails to it
+           will return that it isn't an long (false)*/
         try {
-            int number = Integer.parseInt(integer);
+            long number = Long.parseLong(longStr);
         } catch (NumberFormatException e) {
+            System.out.println("false");
             return false;
         }
         
-        return true; // If it successfully converted it returns it is an int
+        System.out.println(true);
+        return true; // If it successfully converted it returns it is an long
     }
     
     /* Checks whether a given string is not empty and smaller or equal to the 
@@ -41,8 +44,8 @@ public class Utilities {
         // Prepares variables for the validation checking
         str = str.toLowerCase();
         boolean valid = true;
-        String violations [] = {"(", ")", "{", "}", "[", "]", "\"", "'", "?"
-                , "_", ";", ":", "<", ">", "\\", "|", "+", "-", "=", "`", "~"
+        String violations [] = {"(", ")", "{", "}", "[", "]", "\"", "'"
+                , "_", ";", "<", ">", "\\", "|", "+", "-", "=", "`", "~"
                 , "select", "insert", "delete", "update", "drop", " tbl", "*"
                 , "^", "where", "order by", "group by", " count", " top "
                 , " distinct ", " from ", "having ", " into", "values ", "set "
