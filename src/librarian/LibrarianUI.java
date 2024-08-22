@@ -423,6 +423,9 @@ public class LibrarianUI extends javax.swing.JFrame {
         // Converts the textfield to a useable string
         String usernameStr = uname.getText();
         
+        // Stores the message type that most of the messages use
+        int errorMessageType = JOptionPane.ERROR_MESSAGE;
+        
         // Displays a specific message based on what was returned by the methods
         switch(message) {
             case "Length":
@@ -430,28 +433,28 @@ public class LibrarianUI extends javax.swing.JFrame {
                         , "Error: Username/password was too long! "
                                 + "Try again"
                         , "Error: Invalid Credentials"
-                        , JOptionPane.ERROR_MESSAGE);
+                        , errorMessageType);
                 break;
             case "Violation":
                 JOptionPane.showMessageDialog(rootPane
                     , "Error: Username/password violated the rules for "
                             + "credentials! Try again"
                     , "Error: Invalid Credentials"
-                    , JOptionPane.ERROR_MESSAGE);
+                    , errorMessageType);
                 break;
             case "Same":
                 JOptionPane.showMessageDialog(rootPane
                     , "Error: The password you entered was the same as "
                             + "your old password! Try again"
                     , "Error: Invalid Credentials"
-                    , JOptionPane.ERROR_MESSAGE);
+                    , errorMessageType);
                 break;
             case "Incorrect":
                 JOptionPane.showMessageDialog(rootPane
                         , "Error: Incorrect old password! Try "
                                 + "again"
                         , "Error: Invalid Credentials"
-                        , JOptionPane.ERROR_MESSAGE);
+                        , errorMessageType);
                 break;
             case "Password updated", "Username updated":
                 JOptionPane.showMessageDialog(rootPane

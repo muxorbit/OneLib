@@ -1,10 +1,12 @@
 package librarian;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+import static librarian.ManageBooks.*;
 
 /**
  *
@@ -13,6 +15,8 @@ import javax.swing.JTextField;
 public class ManageBooksUI extends javax.swing.JFrame {
 
     private String username;
+    private String [] bookList;
+    private int IDSelected = -1;
     
     /**
      * Creates new form ManageBooksUI
@@ -23,7 +27,8 @@ public class ManageBooksUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
@@ -35,6 +40,10 @@ public class ManageBooksUI extends javax.swing.JFrame {
     public ManageBooksUI(String username) {
         this();
         this.username = username;
+        
+        // Gets & updates the list of books
+        this.bookList = ManageBooks.updateBookList();
+        BooksList.setListData(bookList);
     }
 
     /**
@@ -60,6 +69,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
+        setMinimumSize(new java.awt.Dimension(500, 119));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -192,7 +202,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         BooksList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        BooksList.setToolTipText("List of books at the library - select one to either edit or remove them");
+        BooksList.setToolTipText("List of books at the library - select one to either edit or remove it");
+        BooksList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
+                BooksListValueChanged(evt);
+            }
+        });
         BooksScrPn.setViewportView(BooksList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -260,7 +275,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
                 , options, options[0]);
         
         // Creates a new book using the information from the user's input
-        messageSender(ManageBooks.addBook(title, author
+        messageSender(addBook(title, author
                 , ISBN, genre));
     }//GEN-LAST:event_AddBookBtnActionPerformed
 
@@ -279,23 +294,48 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
         JOptionPane.showMessageDialog(rootPane, "- Click on the "
                 + "\"Back\" button to go back to the previous page.\n- Click on"
-                + " the \"Add Book\" button to open a dialog box where\nyou can"
-                + " enter the required info, and then insert a new book\ninto "
-                + "the library's database of books.\n- Click on the \"Edit/"
-                + "Remove Book\" button to edit\\remove via dialog message "
-                + "boxes the\nselected book in the list of books.\n- Type text"
-                + " into the search bar(bar next to the \"Search\" button)\nand"
-                + " then click the \"Search\" button to search the list of "
-                + "books\nfor that text.\n- Click any line in the list of books"
-                + " to select that book, so that\nit can be edited or removed "
-                + "using those buttons."
+                + " the \"Add Book\" button to open a dialog box where you can"
+                + " enter\nthe required info, and then insert a new book into "
+                + "the library's database\nof books.\n- Click on the \"Edit/"
+                + "Remove Book\" button to edit\\remove via dialog\nmessage"
+                + "boxes the selected book in the list of books.\n- Type text"
+                + " into the search bar(bar next to the \"Search\" button) and"
+                + " then\nclick the \"Search\" button to search the list of "
+                + "books for that text.\n- Click any line in the list of books"
+                + " to select that book, so that it can be\nedited or removed "
+                + "using those buttons.\n- The list of books is listed in the "
+                + "format: Book Title - Author - Book ID -\nISBN - Genre - "
+                + "Status"
                 , "OneLib - Help - Librarian's Manage Books page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
+    private void BooksListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_BooksListValueChanged
+        // Gets which book was selected (it's ID)
+        String selected = BooksList.getSelectedValue();
+        IDSelected = getSelectedID(selected);
+        
+        // Checks that a book was indeed selected and if so enables the req btns
+        if (IDSelected >= 0) {
+            // Enables the edit button and sets its text colour to white
+            EditBookBtn.setEnabled(true);
+            EditBookBtn.setForeground(new Color(225,225,225));
+            
+            // Enables the remove button and sets its text colour to white
+            RemoveBookBtn.setEnabled(true);
+            RemoveBookBtn.setForeground(new Color(225,225,225));
+        }
+    }//GEN-LAST:event_BooksListValueChanged
+
+    /* Front end method to send a message to the user explaining what happened 
+       after interacting with a dialog message; in the front end as interacts 
+       with the user*/
     public void messageSender(String message) {
+        // Stores the message type that most of the messages use
         int errorMessageType = JOptionPane.ERROR_MESSAGE;
         
+        /* Displays a specific message based on the given string (what one of 
+           the back end methods returned) */
         switch (message) {
             case "Length":
                 JOptionPane.showMessageDialog(rootPane
@@ -327,6 +367,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
                         , "The operation was done successfully!"
                         , "Operation successful"
                         , JOptionPane.PLAIN_MESSAGE);
+                updateBookList();
                 break;
         }
     }
