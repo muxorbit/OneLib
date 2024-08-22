@@ -177,17 +177,20 @@ public class BookManager {
     }
     
     // Searchs all the Books for the given query
-    public Book[] searchHistory(String query) {
+    public Book[] searchBook(String query) {
         // Creates temp array with max pos books returned
         Book[] temp = new Book[numberBooks];
         int tempNumBooks = 0; // Counts how many books have been found
         
         // Searches for the data
         for (int i = 0; i < numberBooks; i++) {
-            String data = bookArr[i].toString();
+            /* Converts data to a lower case string so that it can be compared
+               regardles of case */
+            String data = bookArr[i].toString().toLowerCase();
+            
             // Checks if the query contains the forbidden char & return if so
             if (query.contains("^")) return null;
-            if (data.contains(query)) {
+            if (data.contains(query.toLowerCase())) {
                 temp[tempNumBooks] = bookArr[i];
                 tempNumBooks++;
             }

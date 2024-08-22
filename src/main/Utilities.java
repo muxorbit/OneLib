@@ -50,6 +50,9 @@ public class Utilities {
     /* Checks whether a given string is not empty and smaller or equal to the 
        max value it can be */
     public static boolean lengthChecker(String str, int max, int min) {
+        // Makes sure the string isn't null (empty)
+        if (str == null) return false;
+        
         /* Returns whether the string is smaller than the given max length & not
            smaller than the minimum value */
         return str.length() <= max && str.length() >= min;
@@ -61,7 +64,7 @@ public class Utilities {
         // Prepares variables for the validation checking
         str = str.toLowerCase();
         boolean valid = true;
-        String violations [] = {"(", ")", "{", "}", "[", "]", "\"", "'"
+        String violations [] = {"(", ")", "{", "}", "[", "]", "\""
                 , "_", ";", "<", ">", "\\", "|", "+", "-", "=", "`", "~"
                 , "select", "insert", "delete", "update", "drop", " tbl", "*"
                 , "^", "where", "order by", "group by", " count", " top "

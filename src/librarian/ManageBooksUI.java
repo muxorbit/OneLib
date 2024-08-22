@@ -39,6 +39,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
+        
+        /* Makes it so that when the user presses the enter button it will press
+           the search button (for convenience); The button's colour is also 
+           darkened in the UI to counteract the brightening from being the 
+           default button*/
+        this.getRootPane().setDefaultButton(SearchBtn);
     }
     
     /* Another constructor to be able to pass the username along to this UI
@@ -162,7 +168,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(RemoveBookBtn, gridBagConstraints);
 
-        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setBackground(new java.awt.Color(18, 18, 18));
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
@@ -349,7 +355,19 @@ public class ManageBooksUI extends javax.swing.JFrame {
     }//GEN-LAST:event_RemoveBookBtnActionPerformed
 
     private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
-        // TODO add your handling code here:
+        // Prepares variables
+        String query = SearchBarTxtf.getText();
+        String checkedQueryMsg = checkQuery(query);
+        
+        /* Checks whether it was a valid query, if so searches for it & updates
+           the ui, if not sends a message saying why */
+        if (checkedQueryMsg.equals("Valid")) {
+            this.bookList = searchBooks(query); // Searches
+            BooksList.setListData(bookList); // Updates the UI to show it
+            updateBtns(false); // Disables buttons
+        } else {
+            messageSender(checkedQueryMsg);
+        }
     }//GEN-LAST:event_SearchBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -378,15 +396,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         IDSelected = getSelectedID(selected);
         
         // Checks that a book was indeed selected and if so enables the req btns
-        if (IDSelected >= 0) {
-            // Enables the edit button and sets its text colour to white
-            EditBookBtn.setEnabled(true);
-            EditBookBtn.setForeground(new Color(225,225,225));
-            
-            // Enables the remove button and sets its text colour to white
-            RemoveBookBtn.setEnabled(true);
-            RemoveBookBtn.setForeground(new Color(225,225,225));
-        }
+        if (IDSelected >= 0) updateBtns(true);
     }//GEN-LAST:event_BooksListValueChanged
 
     /* Front end method to send a message to the user explaining what happened 
@@ -405,25 +415,17 @@ public class ManageBooksUI extends javax.swing.JFrame {
                         , "Operation successful"
                         , JOptionPane.PLAIN_MESSAGE);
                 updateBookListUI();
-                
-                // Disables the edit button and sets its text colour to default
-                EditBookBtn.setEnabled(false);
-                EditBookBtn.setForeground(new Color(187,187,187));
-                
-                // Disables the remove button & sets its text colour to default
-                RemoveBookBtn.setEnabled(false);
-                RemoveBookBtn.setForeground(new Color(187,187,187));
                 break;
             case "Length":
                 JOptionPane.showMessageDialog(rootPane
-                        , "Error: Title/Author was too long/empty! "
+                        , "Error: A detail was too long/empty! "
                                 + "Try again"
                         , "Error: Invalid Details"
                         , errorMessageType);
                 break;
             case "Violation":
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: Title/Author violated the rules! Try again"
+                    , "Error: A detail violated the rules! Try again"
                     , "Error: Invalid Details"
                     , errorMessageType);
                 break;
@@ -467,6 +469,27 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private void updateBookListUI() {
         this.bookList = ManageBooks.updateBookList(); // Gets the new list
         BooksList.setListData(bookList); // Updates the UI to show it
+        
+        // Disables buttons (cause list updated will have been deselected)
+        updateBtns(false); 
+    }
+    
+    /* Updates the edit and remove buttons (enables & disables them and sets 
+       their colours) */
+    private void updateBtns(boolean enabled) {
+        // Prepares the colour variables (for the text)
+        // Default colour if disabled
+        Color textColor = new Color(187,187,187); 
+        // White if enabled
+        if (enabled) textColor = new Color(225,225,225);
+        
+        // Updates the edit button
+        EditBookBtn.setEnabled(enabled);
+        EditBookBtn.setForeground(textColor);
+        
+        // Updates the remove button
+        RemoveBookBtn.setEnabled(enabled);
+        RemoveBookBtn.setForeground(textColor);
     }
     
     /**
