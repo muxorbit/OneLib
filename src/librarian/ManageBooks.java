@@ -1,6 +1,8 @@
 package librarian;
 
 import java.util.Scanner;
+import javax.swing.JCheckBox;
+import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import static main.Utilities.*;
 import obj.Book;
@@ -24,30 +26,15 @@ public class ManageBooks {
         if (genreObj == null) return "Genre";
         String genre = genreObj.toString();
         
-        // Makes sure that the title and author aren't too long to be stored
-        if (!lengthChecker(title, 250, 1) 
-                || !lengthChecker(author, 250, 1)) return "Length";
-        
-        // Makes sure the title and author don't violate any rules
-        if (!violationChecker(title) || !violationChecker(author)) {
-            return "Violation";
-        }
-        
-        /* Checks the ISBN and genre with their own specific checkers for 
-           violations and whether they are in the correct format (ISBN) or are
-           approved (genre) */
-        if (!obj.BookManager.ISBNChecker(ISBN)) return "ISBN";
-        if (!obj.BookManager.genreChecker(genre)) return "Genre";
-        
         /* Finds the first available book id and stores it to create the new 
            book with it */
         int id = bookManager.findAvailableBookID();
         // Removes any - in the ISBN before saving (for easier operations)
         ISBN = ISBN.replace("-", ""); 
         
-        // Adds the book to the database
-        bookManager.addBook(id, ISBN, title, author, true, 0, genre);
-        return "Successful"; // Returns that the operation was successful
+        // Adds the book to the database and returns the messages it returns
+        return bookManager.addBook(id, ISBN, title, author, true
+                , 0, genre);
     }
     
     /* Gets all the books and their data and puts it in a string array so that
@@ -64,9 +51,10 @@ public class ManageBooks {
             String bookID = "" + currBook.getBookID();
             String ISBN = currBook.getISBN();
             String genre = currBook.getGenre();
+            String checkOutTimes = "" + currBook.getCheckOutTimes();
             
             bookList[i] = title + " - " + author + " - " + bookID + " - " + ISBN
-                    + " - " + genre + " - ";
+                    + " - " + genre + " - " + checkOutTimes + " - ";
             
             // Converts the books status from true/false to In/Out
             if (currBook.getStatus()) bookList[i] += "In";
@@ -86,6 +74,10 @@ public class ManageBooks {
     /* Finds the ID in the given string and returns it so that it can be used to
        do operations on the book */
     public static int getSelectedID(String selected) {
+        // Makes sure the string isn't empty
+        if (selected == null) return -1;
+        if (selected.isBlank()) return -1;
+        
         // Scans the selected given string
         Scanner sc = new Scanner(selected).useDelimiter(" - ");
         
@@ -108,6 +100,41 @@ public class ManageBooks {
         
         sc.close(); // Closes the scanner as it is no longer needed
         return ID; // Returns said ID
+    }
+    
+    // Updates the given book with the given information
+    public static String updateBook(JTextField titleField
+            , JTextField authorField, JTextField ISBNField
+            , JSpinner checkOutTimesField, JCheckBox statusBox, Object genreObj
+            , int ID, Book book) {
+        // Converts fields into strings
+        String title = titleField.getText();
+        String author = authorField.getText();
+        String ISBN = ISBNField.getText();
+        if (genreObj == null) return "Genre";
+        String genre = genreObj.toString();
+        
+        /* Makes sure checkOutTimes is an int and if so converts it to one, if 
+           not cancels the update */
+        Object checkOutTimesObj = checkOutTimesField.getValue();
+        if (checkOutTimesObj == null) return "CheckOutTimes";
+        String cOTStr = checkOutTimesObj.toString();
+        
+        /* Makes sure that checkOutTimes is an int, if so converts, if not 
+           it will returns (cancels the update) */
+        if (!isWholeNumber(cOTStr)) return "CheckOutTimes";
+        int checkOutTimes = Integer.parseInt(cOTStr);
+        
+        // Makes sure the status isn't null
+        if (statusBox == null) return "Status";
+        boolean status = statusBox.isSelected();
+        
+        // Removes any - in the ISBN before saving (for easier operations)
+        ISBN = ISBN.replace("-", ""); 
+        
+        // Updates the book in the database and returns the messages it returns
+        return bookManager.updateBook(ID, ISBN, title, author
+                , status, checkOutTimes, genre);
     }
     
 }

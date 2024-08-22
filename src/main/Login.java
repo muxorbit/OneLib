@@ -72,7 +72,7 @@ public class Login {
                 || !violationChecker(g) 
                 || !violationChecker(pword)) return "Violation";
         if (jd.getDate() == null) return "Invalid";
-        if (!isLong(IDN)) return "Invalid";
+        if (!isWholeNumber(IDN)) return "Invalid";
         
         // Generates necessary arrays for the creation of a new member
         int mID = userManager.findAvailableMemberID();

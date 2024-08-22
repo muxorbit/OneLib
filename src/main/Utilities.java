@@ -28,18 +28,19 @@ public class Utilities {
     public static RequestManager requestManager = new RequestManager();
     public static UserManager userManager = new UserManager();
     
-    // Checks whether a given string is an long
-    public static boolean isLong(String longStr) {
+    /* Checks whether a given string is an whole number (uses long so both int &
+       long are acceptedd */
+    public static boolean isWholeNumber(String wholeNumberStr) {
         /* Makes sure the string isn't empty and exists (has to be separate 
            otherwise will error out in the event it is null */
-        if (longStr == null) return false;
-        if (longStr.length() == 0) return false;
+        if (wholeNumberStr == null) return false;
+        if (wholeNumberStr.length() == 0) return false;
         
         /* Tries to convert the string into an long and if it fails to it
-           will return that it isn't an long (false)*/
+           will return that it isn't a whole number (false)*/
         try {
-            long number = Long.parseLong(longStr);
-        } catch (NumberFormatException e) {
+            long number = Long.parseLong(wholeNumberStr);
+        } catch (NumberFormatException | NullPointerException e) {
             return false;
         }
         

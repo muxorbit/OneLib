@@ -4,9 +4,15 @@ import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JCheckBox;
 import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
 import javax.swing.JTextField;
+import javax.swing.SpinnerModel;
+import javax.swing.SpinnerNumberModel;
 import static librarian.ManageBooks.*;
+import static main.Utilities.bookManager;
+import obj.Book;
 
 /**
  *
@@ -41,9 +47,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         this();
         this.username = username;
         
-        // Gets & updates the list of books
-        this.bookList = ManageBooks.updateBookList();
-        BooksList.setListData(bookList);
+        updateBookListUI(); // Updates the list of books
     }
 
     /**
@@ -280,7 +284,49 @@ public class ManageBooksUI extends javax.swing.JFrame {
     }//GEN-LAST:event_AddBookBtnActionPerformed
 
     private void EditBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditBookBtnActionPerformed
-        // TODO add your handling code here:
+        // Gets the position in the database array of the selected book
+        int pos = bookManager.findBookIDPos(IDSelected);
+        // Gets the book at that position to get it's information
+        Book selectedBook = bookManager.getBook(pos);
+        
+        // Prepares fields for the message
+        JTextField title = new JTextField(selectedBook.getTitle());
+        JTextField author = new JTextField(selectedBook.getAuthor());
+        JTextField ISBN = new JTextField(selectedBook.getISBN());
+        SpinnerModel checkOutTimesModel = new SpinnerNumberModel(selectedBook
+                .getCheckOutTimes(), 0, 2147483647, 1);
+        JSpinner checkOutTimes = new JSpinner(checkOutTimesModel);
+        JCheckBox status = new JCheckBox("Book Checked In: "
+                , selectedBook.getStatus());
+        
+        // Prepares the structure of the message
+        Object[] message = {
+        "Title:", title,
+        "Author:", author,
+        "ISBN:", ISBN,
+        "Times checked out:", checkOutTimes,
+        status
+        };
+        
+        // Setups then options for a genre message
+        Object[] options = main.Utilities.genreArr;
+        
+        // Displays the update book message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Update the selected book"
+                , JOptionPane.PLAIN_MESSAGE);
+        
+        // Displays the genre selection message
+        Object genre = JOptionPane.showInputDialog(rootPane
+                , "Choose a genre"
+                , "Update the selected book - Genres"
+                , JOptionPane.PLAIN_MESSAGE, null
+                , options, selectedBook.getGenre());
+        
+        // Updates a book using the info from the user's input & selection
+        messageSender(updateBook(title, author
+                , ISBN, checkOutTimes, status
+                , genre, IDSelected, selectedBook));
     }//GEN-LAST:event_EditBookBtnActionPerformed
 
     private void RemoveBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveBookBtnActionPerformed
@@ -292,6 +338,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     }//GEN-LAST:event_SearchBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        // Shows a help message
         JOptionPane.showMessageDialog(rootPane, "- Click on the "
                 + "\"Back\" button to go back to the previous page.\n- Click on"
                 + " the \"Add Book\" button to open a dialog box where you can"
@@ -305,7 +352,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
                 + " to select that book, so that it can be\nedited or removed "
                 + "using those buttons.\n- The list of books is listed in the "
                 + "format: Book Title - Author - Book ID -\nISBN - Genre - "
-                + "Status"
+                + "Number of times checked out - Status"
                 , "OneLib - Help - Librarian's Manage Books page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
@@ -337,6 +384,21 @@ public class ManageBooksUI extends javax.swing.JFrame {
         /* Displays a specific message based on the given string (what one of 
            the back end methods returned) */
         switch (message) {
+            case "Successful":
+                JOptionPane.showMessageDialog(rootPane
+                        , "The operation was done successfully!"
+                        , "Operation successful"
+                        , JOptionPane.PLAIN_MESSAGE);
+                updateBookListUI();
+                
+                // Disables the edit button and sets its text colour to default
+                EditBookBtn.setEnabled(false);
+                EditBookBtn.setForeground(new Color(187,187,187));
+                
+                // Disables the remove button & sets its text colour to default
+                RemoveBookBtn.setEnabled(false);
+                RemoveBookBtn.setForeground(new Color(187,187,187));
+                break;
             case "Length":
                 JOptionPane.showMessageDialog(rootPane
                         , "Error: Title/Author was too long/empty! "
@@ -362,14 +424,27 @@ public class ManageBooksUI extends javax.swing.JFrame {
                         , "Error: Invalid Genre"
                         , errorMessageType);
                 break;
-            case "Successful":
+            case "CheckOutTimes":
                 JOptionPane.showMessageDialog(rootPane
-                        , "The operation was done successfully!"
-                        , "Operation successful"
-                        , JOptionPane.PLAIN_MESSAGE);
-                updateBookList();
+                        , "Error: The number of times checked out was invalid! "
+                                + "Try again"
+                        , "Error: Invalid number of check out times"
+                        , errorMessageType);
+                break;
+            case "Status":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Checked in status was invalid! Try "
+                                + "again"
+                        , "Error: Invalid Status"
+                        , errorMessageType);
                 break;
         }
+    }
+    
+    // Gets & updates the list of books
+    private void updateBookListUI() {
+        this.bookList = ManageBooks.updateBookList(); // Gets the new list
+        BooksList.setListData(bookList); // Updates the UI to show it
     }
     
     /**

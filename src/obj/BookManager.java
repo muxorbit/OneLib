@@ -2,7 +2,8 @@ package obj;
 
 import java.util.Arrays;
 import static main.Utilities.genreArr;
-import static main.Utilities.isLong;
+import static main.Utilities.isWholeNumber;
+import static main.Utilities.lengthChecker;
 import static main.Utilities.violationChecker;
 
 /**
@@ -70,8 +71,8 @@ public class BookManager {
                 + "\nnumberBooks = " + numberBooks;
     }
     
-    // Adds a new book
-    public void addBook(int bookID, String ISBN, String title, String author
+    // Adds a new book (checks given data first)
+    public String addBook(int bookID, String ISBN, String title, String author
             , boolean status, int cOT, String genre) {
         // Creates temp bigger array (so can add another entry to the array)
         Book temp [] = new Book[numberBooks + 1];
@@ -79,14 +80,78 @@ public class BookManager {
         System.arraycopy(bookArr, 0, temp, 0
                 , numberBooks);
         
+        // Makes sure that the title and author aren't too long to be stored
+        if (!lengthChecker(title, 250, 1) 
+                || !lengthChecker(author, 250, 1)) return "Length";
+        
+        // Makes sure the title and author don't violate any rules
+        if (!violationChecker(title) || !violationChecker(author)) {
+            return "Violation";
+        }
+        
+        /* Checks the ISBN and genre with their own specific checkers for 
+           violations and whether they are in the correct format (ISBN) or are
+           approved (genre) */
+        if (!obj.BookManager.ISBNChecker(ISBN)) return "ISBN";
+        if (!obj.BookManager.genreChecker(genre)) return "Genre";
+        
         // Adds the new entry
         temp[numberBooks] = new Book(bookID, ISBN, cOT, title, author, genre
                 , status);
         numberBooks++; // Update to include new book
         
-        bookArr = temp; // Saves temporary array into the normal array\
-        System.out.println(Arrays.toString(bookArr));
+        bookArr = temp; // Saves temporary array into the normal array
         saveBooks();
+        return "Successful";
+    }
+    
+    // Updates the book with the given ID with the given data (checks first)
+    public String updateBook(int ID, String ISBN, String title, String author
+            , boolean status, int checkOutTimes, String genre) {
+        int pos = findBookIDPos(ID);
+        Book currBook = bookArr[pos];
+        // Makes sure that the title and author aren't too long to be stored
+        if (!lengthChecker(title, 250, 1) 
+                || !lengthChecker(author, 250, 1)) return "Length";
+        
+        // Makes sure the title and author don't violate any rules
+        if (!violationChecker(title) || !violationChecker(author)) {
+            return "Violation";
+        }
+        
+        /* Checks the ISBN and genre with their own specific checkers for 
+           violations and whether they are in the correct format (ISBN) or are
+           approved (genre) */
+        if (!ISBNChecker(ISBN)) return "ISBN";
+        if (!genreChecker(genre)) return "Genre";
+        
+        // Checks whether checkOutTimes is in the correct range
+        if (checkOutTimes < 0) return "CheckOutTimes";
+        
+        // Checks if the title was updated and if so updates it in the book
+        if (!currBook.getTitle().equals(title)) currBook.setTitle(title);
+        
+        // Checks if the author was updated and if so updates it in the book
+        if (!currBook.getAuthor().equals(author)) {
+            currBook.setAuthor(author);
+        }
+        
+        /* Checks if the check in status was updated and if so updates it in the
+           book */
+        if (currBook.getStatus() != status) currBook.setStatus(status);
+        
+        /* Checks if the number of check out times was updated and if so 
+           updates it in the book */
+        if (currBook.getCheckOutTimes() != checkOutTimes) {
+            currBook.setCheckOutTimes(checkOutTimes);
+        }
+        
+        // Checks if the genre was updated and if so updates it in the book
+        if (!currBook.getGenre().equals(genre)) currBook.setGenre(genre);
+        
+        bookArr[pos] = currBook; // Saves the updated book back into the array
+        saveBooks(); // Saves the array to the database
+        return "Successful"; // Returns that the operation was successful
     }
  
     // Removes the book at the given position
@@ -192,7 +257,7 @@ public class BookManager {
         // Makes sure that it is a valid number
         ISBN = ISBN.toUpperCase();
         String ISBNLong = ISBN.replace("X", "10");
-        if (!isLong(ISBNLong)) return false;
+        if (!isWholeNumber(ISBNLong)) return false;
         
         // Returns whether it is a valid 10/13 digit ISBN
         return switch (ISBN.length()) {
