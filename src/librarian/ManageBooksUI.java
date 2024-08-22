@@ -330,7 +330,22 @@ public class ManageBooksUI extends javax.swing.JFrame {
     }//GEN-LAST:event_EditBookBtnActionPerformed
 
     private void RemoveBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveBookBtnActionPerformed
-        // TODO add your handling code here:
+        // Prepares the message text for the confirmation dialog
+        String message = "Are you sure you want to delete Book ID:" 
+                + IDSelected + "?";
+        
+        /* Shows the user the confirmation dialog message and stores what the 
+           user pressed */
+        int confirmResult = JOptionPane.showConfirmDialog(
+                rootPane, message, "Removal confirmation"
+                , JOptionPane.YES_NO_OPTION
+                , JOptionPane.WARNING_MESSAGE);
+        
+        /* If yes was selected will run the method to delete the book and send 
+           any message it returns */
+        if (confirmResult == JOptionPane.YES_OPTION) {
+            messageSender(deleteBook(IDSelected));
+        }
     }//GEN-LAST:event_RemoveBookBtnActionPerformed
 
     private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
@@ -436,6 +451,13 @@ public class ManageBooksUI extends javax.swing.JFrame {
                         , "Error: Checked in status was invalid! Try "
                                 + "again"
                         , "Error: Invalid Status"
+                        , errorMessageType);
+                break;
+            case "Invalid Selection":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: The selection of book was invalid! Try "
+                                + "again"
+                        , "Error: Invalid Book Selection"
                         , errorMessageType);
                 break;
         }

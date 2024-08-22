@@ -137,4 +137,15 @@ public class ManageBooks {
                 , status, checkOutTimes, genre);
     }
     
+    // Runs some checks and if passed deletes the book with the given ID
+    public static String deleteBook(int IDSelected) {
+        // Makes sure it is a valid ID, if not returns
+        if (IDSelected < 0) return "Invalid Selection";
+        
+        // Deletes the book after finding its position in the database
+        bookManager.removeBook(bookManager.findBookIDPos(IDSelected));
+        
+        return "Successful"; // Returns that the book was deleted successfully
+    }
+    
 }
