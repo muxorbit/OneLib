@@ -139,23 +139,24 @@ public class Member {
     // Adds a new history entry to the Member's history
     public void addMemberHistoryEntry(String hE) {
         // Makes sure history entry isn't in the array already
-        for (int i = 0; i < historyArr.length; i++) {
-            if (hE.equalsIgnoreCase(historyArr[i])) return;
+        for (String historyArr1 : historyArr) {
+            if (hE.equalsIgnoreCase(historyArr1)) {
+                return;
+            }
         }
         
         // Creates a new array to store old data & new data (inc size)
         String tempArr[] = new String[historyArr.length + 1];
-        for (int i = 0; i < historyArr.length; i++) {
-            tempArr[i] = historyArr[i];
-        }
+        System.arraycopy(historyArr, 0, tempArr, 0
+                , historyArr.length);
         tempArr[historyArr.length] = hE;
         historyArr = tempArr;
         
         // Puts the array into a string that can be stored in the database
         String [] changes = new String [1];
         changes[0] = "MemberHistoryBookID=\"[";
-        for (int i = 0; i < tempArr.length; i++) {
-            changes[0] += tempArr[i] + ", ";
+        for (String tempArr1 : tempArr) {
+            changes[0] += tempArr1 + ", ";
         }
         changes[0] = changes[0].substring(0, changes[0].length() - 2);
         changes[0] += "]\"";
@@ -189,9 +190,8 @@ public class Member {
         }
         
         // Saves everything into the new array
-        for (int i = 0; i < tempArr.length; i++) {
-            tempArr[i] = historyArr[i];
-        }
+        System.arraycopy(historyArr, 0, tempArr, 0
+                , tempArr.length);
         
         // Overrides the old array with the new smaller array
         historyArr = tempArr;
@@ -200,8 +200,8 @@ public class Member {
         String [] changes = new String [1];
         changes[0] = "MemberHistoryBookID=\"[";
         
-        for (int i = 0; i < tempArr.length; i++) {
-            changes[0] += tempArr[i] + ", ";
+        for (String tempArr1 : tempArr) {
+            changes[0] += tempArr1 + ", ";
         }
         
         changes[0] = changes[0].substring(0, changes[0].length() - 2);

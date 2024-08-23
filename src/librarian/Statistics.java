@@ -1,7 +1,6 @@
 package librarian;
 
-import static main.Utilities.bookManager;
-import static main.Utilities.stringToArray;
+import static main.Utilities.*;
 import obj.Book;
 import static obj.BookManager.buildBookListEntry;
 
@@ -34,5 +33,13 @@ public class Statistics {
         
         // Returns the array so that it can be shown to the user
         return returnStr;
+    }
+    
+    /* Resets the data that is used to calculate the statistics to reset the s
+       statistics */
+    public static void resetStatisticsData() {
+        historyManager.resetHistory(); // Resets the library's history
+        userManager.resetHistoryAll(); // Resets every member's history
+        bookManager.resetCount(); // Resets each books num of times checked out
     }
 }

@@ -203,6 +203,17 @@ public class UserManager {
         saveLibrarians();
     }
     
+    /* Resets the history for all the members in the array and then saves it to
+       the database */
+    public void resetHistoryAll() {
+        // Iterates through each member in the array
+        for (Member memberArr1 : memberArr) {
+            memberArr1.resetHistory(); // Resets the history for the curr mem
+        }
+        
+        saveMembers(); // Saves the changes to the database
+    }
+    
     // Searches memberArr for the given query
     public Member[] searchMembers(String query) {
         // Creates temp array with max possible members could be found

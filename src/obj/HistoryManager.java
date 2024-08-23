@@ -146,6 +146,31 @@ public class HistoryManager {
         saveHistory();
     }
     
+    /* Resets all of the history entries in the array excluding any history 
+       entries that are still checked out and saves the changes to the 
+       database */
+    public void resetHistory() {
+        // Preps a temp array to store the history entries that are checked out
+        HistoryEntry[] tempArr = new HistoryEntry [historyArr.length];
+        int numEntries = 0;
+        
+        /* Iterates through each of the entries in the array and if they are 
+           checked out saves them to the temporary array using the numEntries 
+           var as position, then incs the count of entries to remain accurate */
+        for (HistoryEntry historyArr1 : historyArr) {
+            if (!historyArr1.getBookStatus()) { // Checks if out
+                tempArr[numEntries] = historyArr1; // Save to temp array
+                numEntries++; // Inc num entries in temp
+            }
+        }
+        
+        /* Moves the temp array to the main array deleting any history entries
+           that are checked in */
+        System.arraycopy(tempArr, 0, historyArr, 0
+                , historyArr.length);
+        saveHistory(); // Saves the changes to the database
+    }
+    
     // Searchs all the HistoryEntries for the given query
     public HistoryEntry[] searchHistory(String query) {
         /* Creates an temp array with the max amount of entries that could

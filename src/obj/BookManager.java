@@ -176,6 +176,20 @@ public class BookManager {
         saveBooks();
     }
     
+    /* Resets the number of times every book was taken out, resets to 1 if taken
+       out to be able to see who took the book out */
+    public void resetCount() {
+        for (Book bookArr1 : bookArr) { // Iterates through each book in the arr
+            if (bookArr1.getStatus()) { // Checks if the book is in
+                bookArr1.setCheckOutTimes(0); // Resets to 0 if in
+            } else {
+                bookArr1.setCheckOutTimes(1); // Resets to 1 if out
+            }
+        }
+        
+        saveBooks(); // Saves the changes to the database
+    }
+    
     // Searchs all the Books for the given query
     public Book[] searchBook(String query) {
         // Creates temp array with max pos books returned
@@ -232,7 +246,7 @@ public class BookManager {
        that can be returned to the user later on */
     public static String buildBookListEntry(Book currBook) {
         // Prepares string that data will be returned in
-        String bookListEntry = "";
+        String bookListEntry;
         
         // Gets the data from the book and stores it
         String title = currBook.getTitle();
@@ -263,11 +277,11 @@ public class BookManager {
         // Prepares variable
         boolean genreFound = false;
         
-        /* Checks if the genre matches any of the genre's in the list of 
-           accepted genres and if it does it will update the genreFound var to 
-           show that it does match one (true) and breaks from the search*/
-        for (int i = 0; i < genreArr.length; i++) {
-            if (genre.equals(genreArr[i])) {
+        /* Checks if the genre matches any of the genre's in the list of
+        accepted genres and if it does it will update the genreFound var to
+        show that it does match one (true) and breaks from the search*/
+        for (String genreArr1 : genreArr) {
+            if (genre.equals(genreArr1)) {
                 genreFound = true;
                 break;
             }

@@ -184,6 +184,11 @@ public class StatisticsUI extends javax.swing.JFrame {
         ResetBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetBtn.setText("Reset");
         ResetBtn.setToolTipText("Opens up a confirmation dialog before deleting all the statistics");
+        ResetBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ResetBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -318,6 +323,9 @@ public class StatisticsUI extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(rootPane
                 , "- Click on the reset button to reset all of the library's "
                         + "statistics and consequencly all of its history.\n"
+                        + "Any books that are out will have the history entry "
+                        + "that checked them out not reset, and will be in\nthe"
+                        + " calculations for the stats after the reset\n"
                         + "- The bar next to \" Average loan length:\" shows "
                         + "the average length a loan is checked out for.\n- "
                         + "The block underneath \"Ave. book loans per day:\" "
@@ -335,6 +343,32 @@ public class StatisticsUI extends javax.swing.JFrame {
                 , "OneLib - Help - View Statistics page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void ResetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetBtnActionPerformed
+       // Prepares the message text for the confirmation dialog
+        String message = "Are you sure you want to reset the statistics (It " 
+                + "will also reset the libraries history)?";
+        
+        /* Shows the user the confirmation dialog message and stores what the 
+           user pressed */
+        int confirmResult = JOptionPane.showConfirmDialog(
+                rootPane, message, "Removal confirmation"
+                , JOptionPane.YES_NO_OPTION
+                , JOptionPane.WARNING_MESSAGE);
+        
+        /* If yes was selected will run the method to reset the stats and sends 
+           a message a to tell the user that the operation was successful */
+        if (confirmResult == JOptionPane.YES_OPTION) {
+            resetStatisticsData(); // Resets the stats
+            updateStatisticsUI(); // Updates the lists of stats
+            
+            // Displays a msg to the user to show that it was done succesfully
+            JOptionPane.showMessageDialog(rootPane
+                    , "The operation was done successfully!"
+                    , "Operation successful"
+                    , JOptionPane.PLAIN_MESSAGE);
+        }
+    }//GEN-LAST:event_ResetBtnActionPerformed
 
     // Updates all of the lists of statistics
     private void updateStatisticsUI() {

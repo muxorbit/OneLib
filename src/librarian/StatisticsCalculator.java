@@ -92,9 +92,12 @@ public class StatisticsCalculator {
                 , "CheckOutDate", "WHERE BookStatus=true");
         String checkInDateAveStr = main.DatabaseManager.getAvg("tblHistory"
                 , "CheckInDate", "WHERE BookStatus=true");
+        
+        // Makes sure there were books that were checked out
         int numCheckedIn = main.DatabaseManager.count("tblHistory"
                 , "*", "WHERE BookStatus=true");
         if (numCheckedIn <= 0) return "0d";
+        
         // Converts strings into proper dates
         LocalDateTime checkOutDateAve = LocalDateTime.parse(
                 checkOutDateAveStr, dtf);
@@ -105,17 +108,17 @@ public class StatisticsCalculator {
         long secondsDiff = ChronoUnit.SECONDS.between(
                 checkOutDateAve, checkInDateAve);
         
-        /* Checks there were entries, if makes ave a str & saves it to the array
-           if not it saves "0d" as the ave */
-        long aveTotalSeconds = secondsDiff / numCheckedIn;
-        long aveTotalMinutes = aveTotalSeconds / 60;
+        // Converts seconds to days, hours, mins, secs 
+        long aveTotalMinutes = secondsDiff / 60;
         long aveTotalHours = aveTotalMinutes / 60;
         long aveTotalDays = aveTotalHours / 24;
            
-        long aveSeconds = aveTotalSeconds % 60;
+        long aveSeconds = secondsDiff % 60;
         long aveMinutes = aveTotalMinutes % 60;
         long aveHours = aveTotalHours % 24;
         
+        /* Builds and returns a string with the d,h,m,s that were previously 
+           calculated */
         return "" + aveTotalDays + "d " + aveHours + "h " 
                 + aveMinutes + "m " + aveSeconds + "s";
     }
@@ -171,12 +174,13 @@ public class StatisticsCalculator {
     // Gets the 3 most popular genres
     private static String calcTop3Genres() {
         // Add if to check if there are books
-        String fields[] = {"BookGenre", "Count(*)"};
+        String fields[] = {"BookGenre", "SUM(BookCheckOutTimes)"};
         String group[] = {"BookGenre"};
-        String order[] = {"Count(*) DESC"};
+        String order[] = {"SUM(BookCheckOutTimes) DESC"};
         String DB[][] = main.DatabaseManager.select("tblBooks"
                 , fields, 3, false, group, ""
                 , order, "");
+        
         if (DB.length == 0) return "";
         return "[" + DB[0][0] + " - " + DB[0][1] + ", " + DB[1][0] + " - " 
                 + DB[1][1] + ", " + DB[2][0] + " - " + DB[2][1] + "]";
