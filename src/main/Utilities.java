@@ -1,5 +1,6 @@
 package main;
 
+import java.util.Scanner;
 import obj.*;
 
 /**
@@ -83,5 +84,37 @@ public class Utilities {
         
         // Returns whether the string is valid or not (true = valid)
         return valid;
+    }
+    
+    // Converts a given string to a string array
+    public static String[] stringToArray(String arrStr) {        
+        // Prepares the variables to be used
+        arrStr = arrStr.substring(1, arrStr.length() - 1);
+        int numberElements = 0;
+        String tempArr [] = new String[10000000];
+        Scanner sc = new Scanner(arrStr).useDelimiter(", ");
+        
+        // Moves the string into a temp array
+        while (sc.hasNext()) {
+            tempArr[numberElements] = sc.next();
+            
+            /* Checks whether the current element is the 4th genre (this is 
+               because that genre has a comma in it so if it were to run 
+               normally it would split the genre up into 3 entries rather than 1
+               entry like it should be */
+            if (tempArr[numberElements].equals("Fairy tales")) {
+                tempArr[numberElements] += ", " + sc.next() + ", " + sc.next();
+            }
+            
+            numberElements++;
+        }
+        
+        // Moves the temp array to an array of the proper size
+        String returnArr[] = new String[numberElements];
+        System.arraycopy(tempArr, 0, returnArr, 0
+                , numberElements);
+        
+        sc.close(); // Closes the scanner as done with it
+        return returnArr; // Returns the proper array
     }
 }

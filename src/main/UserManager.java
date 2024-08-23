@@ -3,10 +3,9 @@ package main;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
-import java.util.Scanner;
 import member.*;
 import librarian.*;
-import static main.Utilities.violationChecker;
+import static main.Utilities.*;
 
 /**
  *
@@ -480,28 +479,5 @@ public class UserManager {
             main.DatabaseManager.insert("tblLibrarians", columns, values
                     , "");
         }
-    }
-    
-    // Converts a given string to a string array
-    private String[] stringToArray(String arrStr) {
-        // Prepares the variables to be used
-        arrStr = arrStr.substring(1, arrStr.length() - 1);
-        int numberElements = 0;
-        String tempArr [] = new String[10000000];
-        Scanner sc = new Scanner(arrStr).useDelimiter(", ");
-        
-        // Moves the string into a temp array
-        while (sc.hasNext()) {
-            tempArr[numberElements] = sc.next();
-            numberElements++;
-        }
-        
-        // Moves the temp array to an array of the proper size
-        String returnArr[] = new String[numberElements];
-        System.arraycopy(tempArr, 0, returnArr, 0
-                , numberElements);
-        
-        sc.close(); // Closes the scanner as done with it
-        return returnArr; // Returns the proper array
     }
 }

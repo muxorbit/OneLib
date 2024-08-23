@@ -6,6 +6,7 @@ import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import static main.Utilities.*;
 import obj.Book;
+import static obj.BookManager.buildBookListEntry;
 
 /**
  *
@@ -174,32 +175,4 @@ public class ManageBooks {
         
         return bookList; // Returns the list of books found
     }
-    
-    /* Gets the data from the given book and formats it into a readable string
-       that can be returned to the user later on */
-    private static String buildBookListEntry(Book currBook) {
-        // Prepares string that data will be returned in
-        String bookListEntry = "";
-        
-        // Gets the data from the book and stores it
-        String title = currBook.getTitle();
-        String author = currBook.getAuthor();
-        String bookID = "" + currBook.getBookID();
-        String ISBN = currBook.getISBN();
-        String genre = currBook.getGenre();
-        String checkOutTimes = "" + currBook.getCheckOutTimes();
-        
-        // Formats that data into a readable string
-        bookListEntry = title + " - " + author + " - " + bookID + " - " + ISBN
-                + " - " + genre + " - " + checkOutTimes + " - ";
-            
-        /* Converts the books status from true/false to In/Out & adds it to the
-           string that will be returned */
-        if (currBook.getStatus()) bookListEntry += "In";
-        else bookListEntry += "Out";
-        
-        return bookListEntry; // Returns said string
-    }
-    
-    
 }

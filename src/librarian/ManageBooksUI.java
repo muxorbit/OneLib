@@ -253,6 +253,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        // Goes back to LibrarianUI
         LibrarianUI librarianUI = new LibrarianUI(username);
         librarianUI.setVisible(true);
         this.dispose();

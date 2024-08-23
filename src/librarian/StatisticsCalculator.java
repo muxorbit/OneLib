@@ -96,10 +96,10 @@ public class StatisticsCalculator {
                 , "*", "WHERE BookStatus=true");
         if (numCheckedIn <= 0) return "0d";
         // Converts strings into proper dates
-        LocalDateTime checkOutDateAve = LocalDateTime.parse(checkOutDateAveStr
-                    , dtf);
-        LocalDateTime checkInDateAve = LocalDateTime.parse(checkInDateAveStr
-                    , dtf);
+        LocalDateTime checkOutDateAve = LocalDateTime.parse(
+                checkOutDateAveStr, dtf);
+        LocalDateTime checkInDateAve = LocalDateTime.parse(
+                checkInDateAveStr, dtf);
         
         // Gets the difference between the dates
         long secondsDiff = ChronoUnit.SECONDS.between(
@@ -158,8 +158,8 @@ public class StatisticsCalculator {
     // Gets the average number of loans per day of the week
     private static String aveBookLoans(int [] numDayWeekCheckOuts) {
         // Adds each day and its number of loans to the array
-        String DayOfTheWeek [] = {"Monday - ", "Tuesday - ", "Wednesday - ", "Thursday - "
-                , "Friday - ", "Saturday - ", "Sunday - "};
+        String DayOfTheWeek [] = {"Monday - ", "Tuesday - ", "Wednesday - "
+                , "Thursday - ", "Friday - ", "Saturday - ", "Sunday - "};
         String aveBookLoans = "[" + DayOfTheWeek[0] + numDayWeekCheckOuts[0];
         for (int i = 1; i < numDayWeekCheckOuts.length; i++) {
             aveBookLoans += ", " + DayOfTheWeek[i] + numDayWeekCheckOuts[i];
@@ -178,8 +178,8 @@ public class StatisticsCalculator {
                 , fields, 3, false, group, ""
                 , order, "");
         if (DB.length == 0) return "";
-        return "[" + DB[0][0] + ", " + DB[1][0] + ", " + DB[2][0] 
-                + "]";
+        return "[" + DB[0][0] + " - " + DB[0][1] + ", " + DB[1][0] + " - " 
+                + DB[1][1] + ", " + DB[2][0] + " - " + DB[2][1] + "]";
     }
     
     // Gets the bookIDs of the 3 most popular books
