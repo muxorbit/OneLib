@@ -2,7 +2,6 @@ package librarian;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static librarian.Statistics.*;
@@ -28,7 +27,8 @@ public class StatisticsUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
@@ -325,13 +325,14 @@ public class StatisticsUI extends javax.swing.JFrame {
                         + "statistics and consequencly all of its history.\n"
                         + "Any books that are out will have the history entry "
                         + "that checked them out not reset, and will be in\nthe"
-                        + " calculations for the stats after the reset\n"
-                        + "- The bar next to \" Average loan length:\" shows "
-                        + "the average length a loan is checked out for.\n- "
-                        + "The block underneath \"Ave. book loans per day:\" "
-                        + "shows how many book loans are taken out\nper day of "
-                        + "the week (on average).\n- The block underneath \"Top"
-                        + " 3 genres:\" shows the top 3 genres and how many "
+                        + " calculations for the stats after the reset\n- Click"
+                        + " on the \"Back\" button to go back to the previous "
+                        + "page.\n- The bar next to \" Average loan length:\" "
+                        + "shows the average length a loan is checked out for."
+                        + "\n- The block underneath \"Ave. book loans per day:"
+                        + "\" shows how many book loans are taken out\nper day "
+                        + "of the week (on average).\n- The block underneath \""
+                        + "Top 3 genres:\" shows the top 3 genres and how many "
                         + "times those\ngenres were checked out.\n- The block "
                         + "underneath \"Top 3 loan & return hours:\" contains "
                         + "the 3 hours with the most\ncheck in/outs (on average)"

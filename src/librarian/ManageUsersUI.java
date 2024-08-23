@@ -3,6 +3,7 @@ package librarian;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import static librarian.ManageUsers.updateUserList;
 
 /**
  *
@@ -11,6 +12,8 @@ import javax.imageio.ImageIO;
 public class ManageUsersUI extends javax.swing.JFrame {
 
     private String username;
+    private String [] userList;
+    private String usernameSelected;
     
     /**
      * Creates new form ManageMembersUI
@@ -21,7 +24,8 @@ public class ManageUsersUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
@@ -33,6 +37,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
     public ManageUsersUI(String username) {
         this();
         this.username = username;
+        updateUserListUI(); // Updates the list of users
     }
 
     /**
@@ -53,8 +58,8 @@ public class ManageUsersUI extends javax.swing.JFrame {
         RemoveUserBtn = new javax.swing.JButton();
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
-        MembersScrPn = new javax.swing.JScrollPane();
-        MembersList = new javax.swing.JList<>();
+        UsersScrPn = new javax.swing.JScrollPane();
+        UsersList = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Users");
@@ -162,20 +167,20 @@ public class ManageUsersUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(SearchBarTxtf, gridBagConstraints);
 
-        MembersScrPn.setBackground(new java.awt.Color(50, 50, 50));
-        MembersScrPn.setForeground(new java.awt.Color(225, 225, 225));
+        UsersScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        UsersScrPn.setForeground(new java.awt.Color(225, 225, 225));
 
-        MembersList.setBackground(new java.awt.Color(50, 50, 50));
-        MembersList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        MembersList.setForeground(new java.awt.Color(225, 225, 225));
-        MembersList.setModel(new javax.swing.AbstractListModel<String>() {
+        UsersList.setBackground(new java.awt.Color(50, 50, 50));
+        UsersList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsersList.setForeground(new java.awt.Color(225, 225, 225));
+        UsersList.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "User Full Name - Date of Birth - Gender - Username - No. Loans" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
-        MembersList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        MembersList.setToolTipText("List of members at the library - select one to either edit or remove them");
-        MembersScrPn.setViewportView(MembersList);
+        UsersList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        UsersList.setToolTipText("List of members at the library - select one to either edit or remove them");
+        UsersScrPn.setViewportView(UsersList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -186,11 +191,17 @@ public class ManageUsersUI extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
-        getContentPane().add(MembersScrPn, gridBagConstraints);
+        getContentPane().add(UsersScrPn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    // Gets & updates teh list of users
+    private void updateUserListUI() {
+        this.userList = updateUserList(); // Gets the new list
+        UsersList.setListData(userList); // Updates the UI to show it
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -233,12 +244,12 @@ public class ManageUsersUI extends javax.swing.JFrame {
     private javax.swing.JButton AddUserBtn;
     private javax.swing.JButton EditUserBtn;
     private javax.swing.JButton HelpBtn;
-    private javax.swing.JList<String> MembersList;
-    private javax.swing.JScrollPane MembersScrPn;
     private javax.swing.JButton RemoveUserBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
+    private javax.swing.JList<String> UsersList;
+    private javax.swing.JScrollPane UsersScrPn;
     private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }

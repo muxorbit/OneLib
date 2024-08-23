@@ -39,7 +39,7 @@ public class ManageBooks {
     }
     
     /* Gets all the books and their data and puts it in a string array so that
-       it can be used to display a list of all the books to the user*/
+       it can be used to display a list of all the books to the user */
     public static String [] updateBookList() {
         String bookList [] = new String[bookManager.getNumberBooks()];
         

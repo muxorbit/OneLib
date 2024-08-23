@@ -377,10 +377,10 @@ public class ManageBooksUI extends javax.swing.JFrame {
                 + "\"Back\" button to go back to the previous page.\n- Click on"
                 + " the \"Add Book\" button to open a dialog box where you can"
                 + " enter\nthe required info, and then insert a new book into "
-                + "the library's database\nof books.\n- Click on the \"Edit/"
-                + "Remove Book\" button to edit\\remove via dialog\nmessage"
-                + "boxes the selected book in the list of books.\n- Type text"
-                + " into the search bar(bar next to the \"Search\" button) and"
+                + "the library's database\nof books.\n- Click on the \"Edit\\"
+                + "Remove Book\" button to edit\\remove the selected\nbook in "
+                + "the list of books via dialog message boxes.\n- Type text"
+                + " into the search bar (bar next to the \"Search\" button) and"
                 + " then\nclick the \"Search\" button to search the list of "
                 + "books for that text.\n- Click any line in the list of books"
                 + " to select that book, so that it can be\nedited or removed "
@@ -468,7 +468,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     
     // Gets & updates the list of books
     private void updateBookListUI() {
-        this.bookList = ManageBooks.updateBookList(); // Gets the new list
+        this.bookList = updateBookList(); // Gets the new list
         BooksList.setListData(bookList); // Updates the UI to show it
         
         // Disables buttons (cause list updated will have been deselected)
