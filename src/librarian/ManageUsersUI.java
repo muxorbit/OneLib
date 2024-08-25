@@ -1,9 +1,14 @@
 package librarian;
 
+import com.toedter.calendar.JDateChooser;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 import static librarian.ManageUsers.updateUserList;
+import main.Login;
 
 /**
  *
@@ -80,6 +85,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -106,6 +116,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         AddUserBtn.setForeground(new java.awt.Color(225, 225, 225));
         AddUserBtn.setText("Add User");
         AddUserBtn.setToolTipText("Opens up a dialog to add a new user");
+        AddUserBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AddUserBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -196,7 +211,139 @@ public class ManageUsersUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    // Gets & updates teh list of users
+    private void AddUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddUserBtnActionPerformed
+        /* Prepares fields for first message where the user will choose what 
+           type of account they want to create and it will have enough info to
+           create a Librarian if selected, but will show 2 more messages to 
+           input the required info for a new Member */
+        JTextField usernameField = new JTextField();
+        JPasswordField passwordField = new JPasswordField();
+        
+        // Prepares the message for the first message
+        Object[] message = {
+        "Username", usernameField,
+        "Password (min 8 characters):", passwordField,
+        "User Type:"
+        };
+        
+        // Prepares the list of options for user types that the user can create
+        Object[] options = {"Librarian", "Member"};
+        
+        // Displays the first message and stores what type the user selected
+        Object userType = JOptionPane.showInputDialog(rootPane
+                , message, "Add an user"
+                , JOptionPane.PLAIN_MESSAGE, null
+                , options, options[0]);
+        
+        // Stores what username and password the user entered
+        String enteredUsername = usernameField.getText();
+        char [] password = passwordField.getPassword();
+        
+        /* Checks whether the user selected Librarian (option[0]) or Member 
+           (option[1]) and displays messages and creates a user accordingly, 
+           won't split into multiple methods due to the variables being used 
+           later on commanly */
+        if (userType.equals(options[0])) { // If Librarian
+            /* Creates a new librarian and sends a message based on what the 
+               method returns (if successful or the error if there is one */
+            messageSender(Login.createLibrarian(enteredUsername
+                    , password));
+        } else if (userType.equals(options[1])) { // If Member
+            // Displays the second message
+            // Prepares the fields for the second message
+            JTextField fullName = new JTextField();
+            JTextField gender = new JTextField();
+            JTextField IDNumber = new JTextField();
+            
+            // Prepares the message for the second message
+            Object[] memberMessage = {
+                "Full Name:", fullName,
+                "Gender (only 1 character):", gender,
+                "ID Number:", IDNumber
+            };
+            
+            // Displays the second message
+            JOptionPane.showMessageDialog(rootPane
+                    , memberMessage, "Add a member"
+                    , JOptionPane.PLAIN_MESSAGE);
+            
+            // Displays the third message (a date picker)
+            // Prepares the date picker and message for the third message
+            JDateChooser jd = new JDateChooser();
+            Object[] dateMessage = {
+                "Select date of birth:", jd
+            };
+            
+            // Displays the third message
+            JOptionPane.showMessageDialog(rootPane
+                    , dateMessage, "Add a member"
+                    , JOptionPane.PLAIN_MESSAGE);
+            
+            
+            /* Creates a user with the inputed info & displays a message based
+               on what the method returned */
+            messageSender(Login.createMember(fullName, IDNumber
+                    , enteredUsername, password, jd, gender));
+        }
+        
+        password = new char[0]; // Overwrites the password for security
+    }//GEN-LAST:event_AddUserBtnActionPerformed
+
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        // Goes back to LibrarianUI
+        LibrarianUI librarianUI = new LibrarianUI(username);
+        librarianUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBtnActionPerformed
+
+    /* Front end method to send a message to the user explaining what happened 
+       after interacting with a dialog message; in the front end as interacts 
+       with the user */
+    private void messageSender(String result) {
+        // Stores the message type that most of the messages use
+        int errorMessageType = JOptionPane.ERROR_MESSAGE;
+        
+        /* Displays a specific message based on the given string (what one of 
+           the back end methods returned) */
+        switch (result) {
+            case "Member" :
+            case "Librarian" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "The operation was done successfully!"
+                        , "Operation successful"
+                        , JOptionPane.PLAIN_MESSAGE);
+                updateUserListUI();
+                break;
+            case "Incorrect" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Incorrect username or password! Try "
+                                + "again"
+                        , "Error: Invalid Credentials"
+                        , errorMessageType);
+                break;
+            case "Length" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: 1+ credential(s) were too long/were empty! "
+                                + "Try again"
+                        , "Error: Invalid Credentials"
+                        , errorMessageType);
+                break;
+            case "Violation" :
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: 1+ credential(s) violated the rules for "
+                            + "credentials! Try again"
+                    , "Error: Invalid Credentials"
+                    , errorMessageType);
+                break;
+            case "Invalid" :
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: 1+ credential(s) were invalid! Try Again"
+                    , "Error: Invalid Credentials"
+                    , errorMessageType);
+        }
+    }
+    
+    // Gets & updates the list of users
     private void updateUserListUI() {
         this.userList = updateUserList(); // Gets the new list
         UsersList.setListData(userList); // Updates the UI to show it

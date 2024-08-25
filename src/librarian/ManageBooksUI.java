@@ -402,8 +402,8 @@ public class ManageBooksUI extends javax.swing.JFrame {
 
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 
-       with the user*/
-    public void messageSender(String message) {
+       with the user */
+    private void messageSender(String message) {
         // Stores the message type that most of the messages use
         int errorMessageType = JOptionPane.ERROR_MESSAGE;
         

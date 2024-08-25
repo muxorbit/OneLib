@@ -285,6 +285,9 @@ public class LoginUI extends javax.swing.JFrame {
        Error - In the event that the date a user entered wasn't a date or not 
        possible (ex. in the future) */
     private void accountHandler(String result, String username) {
+        // Stores the message type that most of the messages use
+        int errorMessageType = JOptionPane.ERROR_MESSAGE;
+        
         switch (result) {
             case "Member" :
                 MemberUI memberUI = new MemberUI();
@@ -301,27 +304,27 @@ public class LoginUI extends javax.swing.JFrame {
                         , "Error: Incorrect username or password! Try "
                                 + "again"
                         , "Error: Invalid Credentials"
-                        , JOptionPane.ERROR_MESSAGE);
+                        , errorMessageType);
                 break;
             case "Length" :
                 JOptionPane.showMessageDialog(rootPane
                         , "Error: 1+ credential(s) were too long/were empty! "
                                 + "Try again"
                         , "Error: Invalid Credentials"
-                        , JOptionPane.ERROR_MESSAGE);
+                        , errorMessageType);
                 break;
             case "Violation" :
                 JOptionPane.showMessageDialog(rootPane
                     , "Error: 1+ credential(s) violated the rules for "
                             + "credentials! Try again"
                     , "Error: Invalid Credentials"
-                    , JOptionPane.ERROR_MESSAGE);
+                    , errorMessageType);
                 break;
             case "Invalid" :
                 JOptionPane.showMessageDialog(rootPane
                     , "Error: 1+ credential(s) were invalid! Try Again"
                     , "Error: Invalid Credentials"
-                    , JOptionPane.ERROR_MESSAGE);
+                    , errorMessageType);
         }
     }
     

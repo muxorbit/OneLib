@@ -44,14 +44,20 @@ public class Login {
         password = new char[0]; // Overwrites char array for security
         pword = Hasher.hashString(pword);
         
+        /* Gets the first available ID for librarians and uses it, if it really
+           is the first user it will be 0 if it isn't it will prevent any errors
+           resulting from duplication of IDs */
+        int ID = userManager.findAvailableLibrarianID();
+        
         // Creates a new librarian using the data
-        userManager.addLibrarian(0, username, pword);
+        userManager.addLibrarian(ID, username, pword);
         return "Librarian"; // Retuns that a librarian was successfully created
     }
     
     // Validates data & if valid it creates a new member with the given data
-    public static String createMember(JTextField fullName, JTextField IDNumber, String username
-            , char [] password, JDateChooser jd, JTextField gender) {
+    public static String createMember(JTextField fullName, JTextField IDNumber
+            , String username, char [] password, JDateChooser jd
+            , JTextField gender) {
         // Converts textfields into strings of the data inputed into them
         String fN = fullName.getText();
         String IDN = IDNumber.getText();
@@ -87,8 +93,8 @@ public class Login {
         pword = Hasher.hashString(pword);
         
         // Creates a new member using the data
-        userManager.addMember(mID, fN, dob, g.charAt(0), IDN, username, pword
-                , hBID);
+        userManager.addMember(mID, fN, dob, g.charAt(0), IDN
+                , username, pword, hBID);
         return "Member"; // Returns that a new member was successfully created
     }
 }
