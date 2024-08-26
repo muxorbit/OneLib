@@ -93,8 +93,8 @@ public class Login {
         pword = Hasher.hashString(pword);
         
         // Creates a new member using the data
-        userManager.addMember(mID, fN, dob, g.charAt(0), IDN
-                , username, pword, hBID);
+        userManager.addMember(mID, fN, dob, g.toUpperCase().charAt(0)
+                , IDN, username, pword, hBID);
         return "Member"; // Returns that a new member was successfully created
     }
 }

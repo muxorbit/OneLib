@@ -52,7 +52,6 @@ public class ManageBooksUI extends javax.swing.JFrame {
     public ManageBooksUI(String username) {
         this();
         this.username = username;
-        
         updateBookListUI(); // Updates the list of books
     }
 

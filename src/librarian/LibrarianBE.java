@@ -1,8 +1,10 @@
 package librarian;
 
+import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import static main.Utilities.lengthChecker;
 import static main.Utilities.userManager;
+import static main.Utilities.violationChecker;
 
 /**
  *
@@ -17,12 +19,22 @@ public class LibrarianBE {
     /* The librarian script passes information and this method will check and if
        applicable it will update the credentials of the current librarian */
     public static String [] updateCredentials(String oldUsername
-            , JTextField username, JTextField oldPassword
-            , JTextField newPassword) {
-        // Variables to store the strings the user entered
+            , JTextField username, JPasswordField oldPassword
+            , JPasswordField newPassword) {
+        // Variables to store the username the user entered
         String uname = username.getText();
-        String oldPword = oldPassword.getText();
-        String newPword = newPassword.getText();
+        
+        // Converts the password the user entered from field to char to string
+        char oldPwordChars [] = oldPassword.getPassword();
+        char newPwordChars [] = newPassword.getPassword();
+        String oldPword = String.valueOf(oldPwordChars);
+        String newPword = String.valueOf(newPwordChars);
+        
+        // Overwrites char arrays for security
+        oldPwordChars = new char [0];
+        newPwordChars = new char [0];
+        
+        // Sets the default values of the string that will be returned
         String [] returnStr = {"No update", "No update"};
         
         /* Checks whether the password has stuff in it & is the correct size and 
@@ -34,14 +46,19 @@ public class LibrarianBE {
                 returnStr[1] = userManager.updatePassword(oldPword
                     , newPword, oldUsername);
             } else if (oldPword.length() != 0 || newPword.length() != 0) {
-                returnStr[1] = " Length";
+                returnStr[1] = "Length";
             }
         
         // Same as above but just for the username
-        if (lengthChecker(uname, 250, 1)) { 
+        if (lengthChecker(uname, 250, 1) 
+                && violationChecker(uname)) { 
             returnStr[0] = userManager.updateUsername(oldUsername
                     , uname);
-        } else if (uname.length() != 0) returnStr[0] = "Length";
+        } else if (uname.length() != 0) {
+            returnStr[0] = "Length";
+        } else if (!violationChecker(uname)) {
+            returnStr[0] = "Violation";
+        }
         
         return returnStr; // Returns the result of these operations
     }

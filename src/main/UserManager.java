@@ -107,6 +107,12 @@ public class UserManager {
         this.memberArr = mArr;
         saveMembers();
     }
+    
+    public void setMember(Member member, String username) {
+        int pos = findMemberUnamePos(username);
+        this.memberArr[pos] = member;
+        saveMembers();
+    }
 
     public void setLibrarianArr(Librarian[] lArr) {
         this.librarianArr = lArr;
@@ -285,6 +291,10 @@ public class UserManager {
     
         // Finds the position of the given username in memberArr; -1 means not found
     public int findMemberUnamePos(String uname) {
+        // Runs some checks to make sure that it is a valid username
+        if (uname == null) return -1;
+        if (uname.isBlank()) return -1;
+        
         // Checks whether a member has used it
         for (int i = 0; i < numberMembers; i++) {
             String data = memberArr[i].getUsername();
@@ -297,6 +307,10 @@ public class UserManager {
     
     // Find the position of the given username in librarianArr
     public int findLibrarianUnamePos(String uname) {
+        // Runs some checks to make sure that it is a valid username
+        if (uname == null) return -1;
+        if (uname.isBlank()) return -1;
+        
         // Checks whether a librarian has used it
         for (int i = 0; i < numberLibrarians; i++) {
             String data = librarianArr[i].getUsername();
@@ -335,7 +349,6 @@ public class UserManager {
     public String updateUsername(String old, String newUname) {
         // Makes sure the old username exists, and the new username isn't used
         if (!checkUsername(old) || checkUsername(newUname)) {
-            System.out.println(checkUsername(newUname));
             return "Used";
         }
         

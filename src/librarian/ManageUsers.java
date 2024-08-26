@@ -1,9 +1,16 @@
 package librarian;
 
+import com.toedter.calendar.JDateChooser;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Scanner;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 import static main.Utilities.userManager;
 import member.Member;
+import static main.Utilities.lengthChecker;
+import static main.Utilities.violationChecker;
 
 /**
  *
@@ -13,6 +20,157 @@ import member.Member;
  */
 
 public class ManageUsers {
+    /* Updates the given Member with the given information if that information 
+       passes checks and is different compared to the original information, will
+       return immediately if there is an error (before anything is updated) and 
+       then will return only if any updates were done or not at the end of the
+       method */
+    public static String updateMember(Member member
+            , JTextField usernameField, JPasswordField oldPasswordField
+            , JPasswordField newPasswordField, JTextField fullNameField
+            , JTextField genderField, JDateChooser dobPicker) {
+        /* Return string that defaults to returning that nothing was updated, if
+           something was updated then this will be set to "Member" and will show
+           that something was updated, is returned at the end of the method */
+        String returnStr = "No updates";
+        
+        // Converts some of the text fields into strings
+        String username = usernameField.getText();
+        String fullName = fullNameField.getText();
+        String gender = genderField.getText();
+        
+        // Converts the new password field to a string
+        char [] passwordChars = newPasswordField.getPassword();
+        String newPassword = String.valueOf(passwordChars);
+        
+        /* Converts the old password field to a string (overwrites new password 
+           for security) */
+        passwordChars = oldPasswordField.getPassword();
+        String oldPassword = String.valueOf(passwordChars);
+        
+        passwordChars = new char [0] ;// Overwrites char array for security
+        
+        // Gets the Member's current username
+        String oldUsername = member.getUsername();
+
+        // Runs checks on the given data
+        if (!lengthChecker(username, 250, 1) 
+                || !lengthChecker(fullName, 250, 1) 
+                || !lengthChecker(gender, 1, 1)) return "Length";
+        if (!violationChecker(fullName) || !violationChecker(username) 
+                || !violationChecker(gender) 
+                || !violationChecker(newPassword) 
+                || !violationChecker(oldPassword)) return "Violation";
+        if (dobPicker.getDate() == null) return "Invalid Date";
+        
+        // Converts the date chooser to a LocalDateTime that can be used
+        LocalDateTime dob = dobPicker.getDate().toInstant().atZone(
+                ZoneId.systemDefault()).toLocalDateTime();
+        
+        // Makes sure the date of birth isn't in the future/is possible
+        if (dob.isAfter(LocalDateTime.now())) return "Invalid "
+                + "Date";
+        
+        /* Checks if both old and new password match the length requirements and
+           if so it will run the method to update the user's password and 
+           returns what the method returns, if not it will check if anything 
+           was entered in the password fields and if something was it will tell 
+           the user that it was the wrong length */
+        if (lengthChecker(oldPassword, 250, 8) 
+                && lengthChecker(newPassword, 250,8)) {
+                String methodReturned = userManager.updatePassword(oldPassword
+                        , newPassword, oldUsername);
+                
+                /* Checks whether the method was run successfully (Password 
+                   updated) and if so will update the return string to show that
+                   a update was done successfully, if not returns the error */
+                if (methodReturned.equals("Password updated")) {
+                    returnStr = "Member";
+                } else {
+                    return methodReturned;
+                }
+        } else if (oldPassword.length() != 0 || newPassword.length() != 0) {
+                return "Length";
+        }
+        
+        /* Checks to make sure that the username was edited and if so runs the 
+           method to update the username and returns what the method returns */
+        if (!username.equals(oldUsername)) {
+                String methodReturned = userManager.updateUsername(
+                        oldUsername, username);
+                
+                /* Checks whether the method was run successfully (Username 
+                   updated) and if so will update the return string to show that
+                   a update was done successfully, if not checks whether the 
+                   password was updated, if not then it will just return the 
+                   error, if it was updated then it will return the error and 
+                   the fact that the password was updated*/
+                if (methodReturned.equals("Username updated")) {
+                    returnStr = "Member";
+                } else if (!returnStr.equals("Member")) {
+                    return methodReturned;
+                } else {
+                    return methodReturned + "; Only Password edited";
+                }
+            }
+        
+        /* Checks whether the full name was edited and if so updates it in the 
+           member and updates the return string to show that something was 
+           updated successfully */
+        if (!fullName.equals(member.getFullName())) {
+            member.setFullName(fullName);
+            returnStr = "Member";
+        }
+        
+        /* Converts gender to a char and then runs the same checks and does the 
+           same as the full name if block just for gender instead */
+        char g = gender.toUpperCase().charAt(0);
+        if (g != member.getGender()) {
+            member.setGender(g);
+            returnStr = "Member";
+        }
+        
+        /* Runs the same checks and does the same as the full name if block just
+           with date of birth instead */
+        if (!dob.isEqual(member.getDateOfBirth())) {
+            member.setDateOfBirth(dob);
+            returnStr = "Member";
+        }
+        
+        /* Checks if any updates were successfully run and if so updates the 
+           Member in the database; can use the entered username as checks have 
+           been run on it and if it wasn't the same or wasn't updated the method
+           wouldn't have gotten this far */
+        if (returnStr.equals("Member")) {
+            userManager.setMember(member, username);
+        }
+        
+        /* Returns whether a field was successfully updated (Member) or whether 
+           nothing was updated (No change) */
+        return returnStr;
+    }
+    
+    /* Find the username in the given string and returns it so that it can be 
+       used to do opertaions on that user */
+    public static String getSelectedUsername(String selected) {
+        // Makes sure the string isn't empty
+        if (selected == null) return "";
+        if (selected.isBlank()) return "";
+        
+        // Scans the selected given string
+        Scanner sc = new Scanner(selected).useDelimiter(" - ");
+        
+        // Gets the first part of the displayed string (username) and stores it
+        String username = sc.next();
+        
+        sc.close(); // Closes the scanner as it is no longer needed
+        
+        /* Checks to make sure that the string exists, if it doesn't it returns
+           an empty string (to signal that the username wasn't found/gotten) */
+        if (username == null) return "";
+        return username; // Returns the 1st part of the disp. string (username)
+    }
+    
     /* Gets all the users and their data and puts it in a string array so that
        it can be used to display a list of all the users to the user */
     public static String [] updateUserList() {

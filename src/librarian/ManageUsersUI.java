@@ -1,14 +1,21 @@
 package librarian;
 
 import com.toedter.calendar.JDateChooser;
+import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.Date;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-import static librarian.ManageUsers.updateUserList;
-import main.Login;
+import static librarian.ManageUsers.*;
+import static main.Login.createLibrarian;
+import static main.Login.createMember;
+import static main.Utilities.userManager;
+import member.Member;
 
 /**
  *
@@ -134,6 +141,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         EditUserBtn.setText("Edit User");
         EditUserBtn.setToolTipText("Opens up a dialog to edit the selected users details");
         EditUserBtn.setEnabled(false);
+        EditUserBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EditUserBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -195,6 +207,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         });
         UsersList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         UsersList.setToolTipText("List of members at the library - select one to either edit or remove them");
+        UsersList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
+                UsersListValueChanged(evt);
+            }
+        });
         UsersScrPn.setViewportView(UsersList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -246,7 +263,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         if (userType.equals(options[0])) { // If Librarian
             /* Creates a new librarian and sends a message based on what the 
                method returns (if successful or the error if there is one */
-            messageSender(Login.createLibrarian(enteredUsername
+            messageSender(createLibrarian(enteredUsername
                     , password));
         } else if (userType.equals(options[1])) { // If Member
             // Displays the second message
@@ -282,7 +299,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
             
             /* Creates a user with the inputed info & displays a message based
                on what the method returned */
-            messageSender(Login.createMember(fullName, IDNumber
+            messageSender(createMember(fullName, IDNumber
                     , enteredUsername, password, jd, gender));
         }
         
@@ -296,6 +313,132 @@ public class ManageUsersUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
 
+    private void UsersListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_UsersListValueChanged
+        // Gets the username of the selected user
+        String selected = UsersList.getSelectedValue();
+        usernameSelected = getSelectedUsername(selected);
+        
+        /* Checks if the username was gotten successfully and makes sure that it
+           isn't the current user, if both checks pass it enables the btns, 
+           otherwise it disables the buttons */
+        if (!usernameSelected.isBlank() 
+                && !usernameSelected.equals(username)) {
+            updateBtns(true);
+        } else {
+            updateBtns(false);
+        }
+    }//GEN-LAST:event_UsersListValueChanged
+
+    private void EditUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditUserBtnActionPerformed
+        // Get type user then get pos and then recall and allow edit of its data
+        if (userManager.checkUserType(usernameSelected).equals(
+                "Librarian")) { // If it is librarian
+            editLibrarian();
+        } else { // If not (will be member)
+            editMember();
+        }
+        updateUserListUI();
+    }//GEN-LAST:event_EditUserBtnActionPerformed
+
+    /* Displays messages where a user can see and edit the selected Member's 
+       details and then it will run checks and edit the Librarian to match any
+       changes the user makes */
+    private void editMember() {
+        // Gets the Member and it's position
+        int pos = userManager.findMemberUnamePos(usernameSelected);
+        Member selectedMember = userManager.getMember(pos);
+        String selectedUsername = selectedMember.getUsername();
+        
+        // Prepares the text fields for the first message
+        JTextField fullNameField = new JTextField(selectedMember
+                .getFullName());
+        JTextField genderField = new JTextField("" + selectedMember
+                .getGender());
+        JTextField usernameField = new JTextField(selectedUsername);
+        JPasswordField oldPasswordField = new JPasswordField();
+        JPasswordField newPasswordField = new JPasswordField();
+        
+        // Prepares the first message's layout
+        Object[] message = {
+            "Leave the password fields empty to not update the password",
+            "Full name:", fullNameField,
+            "Gender (1 character)", genderField,
+            "Username:", usernameField,
+            "Old Password:", oldPasswordField,
+            "New Password (min 8 characters):", newPasswordField
+        };
+        
+        // Shows the first message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Edit Member", JOptionPane.PLAIN_MESSAGE);
+        
+        // Gets the users date of birth with a date picker
+        JDateChooser dobPicker = new JDateChooser();
+        
+        /* Gets the date of birth of the Member and converts it from a 
+           LocalDateTime to a Date by getting it at the system's current time 
+           zone and converting that to a Instant and from that to a Date */
+        LocalDateTime dobLdt = selectedMember.getDateOfBirth() ;
+        Date dobDate;
+        dobDate = Date.from(dobLdt.atZone(ZoneId.systemDefault())
+                .toInstant());
+        
+        // Sets the date picker's default selection to the date of birth
+        dobPicker.setDate(dobDate);
+        
+        // Prepares the date picker's message's layout
+        Object[] dateMessage = {
+            "Select the date of birth:",
+            dobPicker
+        };
+        
+        // Shows the date picker message
+        JOptionPane.showMessageDialog(rootPane
+                , dateMessage, "Edit Member - Date of birth"
+                , JOptionPane.PLAIN_MESSAGE);
+        
+        /* Runs the method to update the Member and displays messages based on
+           what the method returned */
+        messageSender(updateMember(selectedMember, usernameField
+                , oldPasswordField, newPasswordField, fullNameField
+                , genderField, dobPicker));
+    }
+    
+    /* Displays a message where a user can see and edit the selected Librarian's
+       details and then it will edit the Librarian to match any changes the user
+       makes*/
+    private void editLibrarian() {
+        // Gets the librarian and it's username
+        int pos = userManager.findLibrarianUnamePos(usernameSelected);
+        Librarian selectedLibrarian = userManager.getLibrarian(pos);
+        String selectedUsername = selectedLibrarian.getUsername();
+        
+        // Prepares the text fields for the message
+        JTextField usernameField = new JTextField(selectedUsername);
+        JPasswordField oldPasswordField = new JPasswordField();
+        JPasswordField newPasswordField = new JPasswordField();
+        
+        // Prepares the message
+        Object[] message = {
+            "Leave the password fields empty to not update the password",
+            "Username:", usernameField,
+            "Old Password:", oldPasswordField,
+            "New Password (min 8 characters):", newPasswordField
+        };
+        
+        // Shows the message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Edit Librarian", JOptionPane.PLAIN_MESSAGE);
+        
+        /* Runs the method to update the Librarian and displays messages 
+           relating to what happened */
+        String update[] = LibrarianBE.updateCredentials(
+                selectedUsername, usernameField
+                , oldPasswordField, newPasswordField);
+        messageSender(update[0]);
+        messageSender(update[1]);
+    }
+    
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 
        with the user */
@@ -303,11 +446,25 @@ public class ManageUsersUI extends javax.swing.JFrame {
         // Stores the message type that most of the messages use
         int errorMessageType = JOptionPane.ERROR_MESSAGE;
         
+        /* Checks to see if the username failed while the password was updated
+           to show to the user that the password was update, and then cut of 
+           that information and show to the user that something else failed */
+        if (result.contains("; Only Password edited")){
+            JOptionPane.showMessageDialog(rootPane
+                        , "The password was updated successfully!"
+                        , "Password udpated"
+                        , JOptionPane.PLAIN_MESSAGE);
+            
+            /* Removes "; Only Password edited" from the string so that it shows
+               the other error message successfully */
+            result = result.substring(0, result
+                    .indexOf("; Only Password edited"));
+        }
+        
         /* Displays a specific message based on the given string (what one of 
            the back end methods returned) */
         switch (result) {
-            case "Member" :
-            case "Librarian" :
+            case "Member", "Librarian", "Password updated", "Username updated":
                 JOptionPane.showMessageDialog(rootPane
                         , "The operation was done successfully!"
                         , "Operation successful"
@@ -316,30 +473,49 @@ public class ManageUsersUI extends javax.swing.JFrame {
                 break;
             case "Incorrect" :
                 JOptionPane.showMessageDialog(rootPane
-                        , "Error: Incorrect username or password! Try "
+                        , "Error: Incorrect password! Try "
                                 + "again"
                         , "Error: Invalid Credentials"
                         , errorMessageType);
                 break;
             case "Length" :
                 JOptionPane.showMessageDialog(rootPane
-                        , "Error: 1+ credential(s) were too long/were empty! "
+                        , "Error: 1+ detail(s) were too long/were empty! "
                                 + "Try again"
                         , "Error: Invalid Credentials"
                         , errorMessageType);
                 break;
             case "Violation" :
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ credential(s) violated the rules for "
+                    , "Error: 1+ detail(s) violated the rules for "
                             + "credentials! Try again"
                     , "Error: Invalid Credentials"
                     , errorMessageType);
                 break;
             case "Invalid" :
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ credential(s) were invalid! Try Again"
+                    , "Error: 1+ detail(s) were invalid! Try Again"
                     , "Error: Invalid Credentials"
                     , errorMessageType);
+                break;
+            case "Invalid Date":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Date entered was invalid! Try Again"
+                    , "Error: Invalid Date"
+                    , errorMessageType);
+                break;
+            case "Same":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Passwords were the same! Try Again"
+                    , "Error: Invalid Password"
+                    , errorMessageType);
+                break;
+            case "Used":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Entered username is already used! Try Again"
+                    , "Error: Invalid Username"
+                    , errorMessageType);
+                break;
         }
     }
     
@@ -347,6 +523,25 @@ public class ManageUsersUI extends javax.swing.JFrame {
     private void updateUserListUI() {
         this.userList = updateUserList(); // Gets the new list
         UsersList.setListData(userList); // Updates the UI to show it
+        updateBtns(false); // Disables btns as update deselects selection
+    }
+    
+    /* Updates the edit and remove buttons (enables & disables them and sets 
+       their colours) */
+    private void updateBtns(boolean enabled) {
+        // Prepares the colour variables (for the text)
+        // Default colour if disabled
+        Color textColor = new Color(187,187,187); 
+        // White if enabled
+        if (enabled) textColor = new Color(225,225,225);
+        
+        // Updates the edit button
+        EditUserBtn.setEnabled(enabled);
+        EditUserBtn.setForeground(textColor);
+        
+        // Updates the remove button
+        RemoveUserBtn.setEnabled(enabled);
+        RemoveUserBtn.setForeground(textColor);
     }
     
     /**

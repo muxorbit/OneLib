@@ -361,8 +361,8 @@ public class LibrarianUI extends javax.swing.JFrame {
     private void UpdateCredsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateCredsBtnActionPerformed
         // Prepares fields for the message
         JTextField usernameField = new JTextField();
-        JTextField oldPassword = new JPasswordField();
-        JTextField newPassword = new JPasswordField();
+        JPasswordField oldPassword = new JPasswordField();
+        JPasswordField newPassword = new JPasswordField();
         
         // Prepares the structure of the message
         Object[] message = {
@@ -381,8 +381,8 @@ public class LibrarianUI extends javax.swing.JFrame {
            relating to what happened */
         String update[] = LibrarianBE.updateCredentials(username
                 , usernameField, oldPassword, newPassword);
-        messageSender(update[0], usernameField);
-        messageSender(update[1], usernameField);
+        messageSender(update[0]);
+        messageSender(update[1]);
     }//GEN-LAST:event_UpdateCredsBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -419,10 +419,7 @@ public class LibrarianUI extends javax.swing.JFrame {
     /* Front end method to send a message to the user explaining what happened
        after interacted with a dialog message; in the front end as interacts
        with the user */
-    public void messageSender(String message, JTextField uname) {
-        // Converts the textfield to a useable string
-        String usernameStr = uname.getText();
-        
+    public void messageSender(String message) {
         // Stores the message type that most of the messages use
         int errorMessageType = JOptionPane.ERROR_MESSAGE;
         
