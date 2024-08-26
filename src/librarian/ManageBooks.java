@@ -137,18 +137,6 @@ public class ManageBooks {
         return "Successful"; // Returns that the book was deleted successfully
     }
     
-    /* Runs the checks on the given string (query); separate as the other method
-       will be used to directly update the list so can't be used to send msgs */
-    public static String checkQuery(String query) {
-        // Checks if the string is within length bounds, returns if so
-        if (!lengthChecker(query, 250, 0)) return "Length";
-        
-        // Checks whether the string violates any rules, returns if so
-        if (!violationChecker(query)) return "Violation";
-        
-        return "Valid"; // Returns that it is valid if got this far
-    }
-    
     /* Searches for the given query, formats the books that 
        were found into a string array that can be displayed as a list to the 
        user */

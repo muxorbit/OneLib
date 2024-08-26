@@ -200,14 +200,68 @@ public class ManageUsers {
                     = buildMemberListEntry(currMember);
         }
         
-        /* If there are no users it will change the array so that it will 
-           display that there are no user to the user */
-        if (userList.length == 0) {
-            userList = new String [1];
-            userList[0] = "No users";
+        return userList; // Returns the list of users
+    }
+    
+    /* Searches all the users for the given string query, searches Librarians &
+       then Members, copies all that were found and their data to 1 array that 
+       is returned that contains all of the users, regardless of type */
+    public static String [] searchUsers(String query) {
+        /* Searches for the query in the Librarians and then in the Members and
+           stores what was found in string arrays */
+        String librariansFound [] = searchLibrarians(query);
+        String membersFound [] = searchMembers(query);
+        
+        // Prepares a string array to store both in the same array to return it
+        String userList [] = new String[librariansFound.length 
+                + membersFound.length];
+        
+        // Copys the arrays over into the 1 array that will be returned
+        System.arraycopy(librariansFound, 0, userList, 0
+                , librariansFound.length);
+        System.arraycopy(membersFound, 0, userList
+                , librariansFound.length, membersFound.length);
+        
+        return userList; // Returns the array with the list of users found
+    }
+    
+    /* Searches all the Members for the given string query, converts all the 
+        Members found from Members to strings in an array using their data */
+    private static String [] searchMembers(String query) {
+        // Searches for query and loads into array
+        Member membersFound [] = userManager.searchMembers(query);
+        
+        // Prepares array for the string data to be loaded into
+        String memberList [] = new String[membersFound.length];
+        
+        /* Iterates through all the Members that were found, gets their data &
+           formats it then puts it in the array to be returned */
+        for (int i = 0; i < memberList.length; i++) {
+            Member currMember = membersFound[i];
+            memberList[i] = buildMemberListEntry(currMember);
         }
         
-        return userList; // Returns the list of users
+        return memberList; // Returns the list of Members found
+    }
+    
+    /* Searches all the Librarians for the given string query, converts all the
+       Librarians found from Librarians to strings in an array using their 
+       data */
+    private static String [] searchLibrarians(String query) {
+        // Searches for query and loads into array
+        Librarian librariansFound [] = userManager.searchLibrarians(query);
+        
+        // Prepares array for the string data to be loaded into
+        String librarianList [] = new String[librariansFound.length];
+        
+        /* Iterates through all the Members that were found, gets their data &
+           formats it then puts it in the array to be returned */
+        for (int i = 0; i < librarianList.length; i++) {
+            Librarian currLibrarian = librariansFound[i];
+            librarianList[i] = currLibrarian.getUsername() + " - Librarian";
+        }
+        
+        return librarianList; // Returns the list of Members found
     }
     
     /* Gets the data from the given Member and formats it into a readable string

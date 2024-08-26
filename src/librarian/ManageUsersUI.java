@@ -14,6 +14,7 @@ import javax.swing.JTextField;
 import static librarian.ManageUsers.*;
 import static main.Login.createLibrarian;
 import static main.Login.createMember;
+import static main.Utilities.checkQuery;
 import static main.Utilities.userManager;
 import member.Member;
 
@@ -110,6 +111,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
         HelpBtn.setToolTipText("Opens a help idialog");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -177,6 +183,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
         SearchBtn.setToolTipText("Searches the list of members for the text in the search box");
+        SearchBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SearchBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -377,6 +388,44 @@ public class ManageUsersUI extends javax.swing.JFrame {
         
         
     }//GEN-LAST:event_RemoveUserBtnActionPerformed
+
+    private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
+        // Prepares variables
+        String query = SearchBarTxtf.getText();
+        String checkedQueryMsg = checkQuery(query);
+        
+        /* Checks whether it was a valid query, if so searches for it & updates
+           the ui, if not sends a message saying why */
+        if (checkedQueryMsg.equals("Valid")) {
+            this.userList = searchUsers(query); // Searches
+            UsersList.setListData(userList); // Updates the UI to show it
+            updateBtns(false); // Disables buttons
+        } else {
+            messageSender(checkedQueryMsg);
+        }
+    }//GEN-LAST:event_SearchBtnActionPerformed
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        // Shows a help message
+        JOptionPane.showMessageDialog(rootPane, "- Click on the "
+                + "\"Back\" button to go back to the previous page.\n- Click on"
+                + " the \"Add User\" button to open a dialog box where you can"
+                + " enter\nthe required info, and then insert a new user into "
+                + "the library's database\nof users.\n- Click on the \"Edit\\"
+                + "Remove User\" button to edit\\remove the selected\nuser in "
+                + "the list of books via dialog message boxes (can't edit\\"
+                + "remove\ncurrent user).\n- Type text into the search bar (bar"
+                + " next to the \"Search\" button) and then\nclick the \"Search"
+                + "\" button to search the list of users for that text.\n- "
+                + "Click any line in the list of users to select that user, so "
+                + "that it can be\nedited or removed "
+                + "using those buttons.\n- The list of users is listed in the "
+                + "format:\n-- Librarian's first in the format: Username - "
+                + "Librarian\n-- Member's following in the format: Username - "
+                + "Full name - Date of\nbirth - Gender - Number of loans"
+                , "OneLib - Help - Manage Users page"
+                , JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_HelpBtnActionPerformed
 
     /* Displays messages where a user can see and edit the selected Member's 
        details and then it will run checks and edit the Librarian to match any

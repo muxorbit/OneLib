@@ -50,6 +50,18 @@ public class Utilities {
         return true; // If it successfully converted it returns it is an long
     }
     
+    /* Runs the given checks for any search query's (in the utilities class as 
+       it is common to everywhere where the user can search) */
+    public static String checkQuery(String query) {
+        // Checks if the string is within length bounds, returns if so
+        if (!lengthChecker(query, 250, 0)) return "Length";
+        
+        // Checks whether the string violates any rules, returns if so
+        if (!violationChecker(query)) return "Violation";
+        
+        return "Valid"; // Returns that it is valid if got this far
+    }
+    
     /* Checks whether a given string is not empty and smaller or equal to the 
        max value it can be */
     public static boolean lengthChecker(String str, int max, int min) {

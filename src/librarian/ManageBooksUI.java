@@ -12,6 +12,7 @@ import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import static librarian.ManageBooks.*;
 import static main.Utilities.bookManager;
+import static main.Utilities.checkQuery;
 import obj.Book;
 
 /**

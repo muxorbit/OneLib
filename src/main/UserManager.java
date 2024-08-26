@@ -228,10 +228,11 @@ public class UserManager {
         
         // Searches for the data
         for (int i = 0; i < numberMembers; i++) {
-            String data = memberArr[i].toString();
+            // toLowerCase so that results will be case sensitive
+            String data = memberArr[i].toString().toLowerCase();
             // Checks if the query contains the forbidden char & leaves if so
             if (query.contains("^")) return null;
-            if (data.contains(query)) {
+            if (data.contains(query.toLowerCase())) {
                 temp[tempNumMembers] = memberArr[i];
                 tempNumMembers++;
             }
@@ -252,10 +253,11 @@ public class UserManager {
         
         // Searches
         for (int i = 0; i < numberLibrarians; i++) {
-            String data = librarianArr[i].toString();
-            // Checksforbiden char
+            // toLowerCase so that results will be case sensitive
+            String data = librarianArr[i].toString().toLowerCase();
+            // Checks for the forbidden char
             if (query.contains("^")) return null;
-            if (data.contains(query)) {
+            if (data.contains(query.toLowerCase())) {
                 temp[tempNumLibrarians] = librarianArr[i];
                 tempNumLibrarians++;
             }
