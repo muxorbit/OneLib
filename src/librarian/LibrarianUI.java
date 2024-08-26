@@ -6,6 +6,7 @@ import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import static main.Utilities.messageSender;
 
 /**
  *
@@ -381,8 +382,12 @@ public class LibrarianUI extends javax.swing.JFrame {
            relating to what happened */
         String update[] = LibrarianBE.updateCredentials(username
                 , usernameField, oldPassword, newPassword);
-        messageSender(update[0]);
-        messageSender(update[1]);
+        
+        /* Uses the global message sender to send a message relating to the 
+           messages returned by the update method, that will explain what 
+           happened after the user closes the update messages */
+        messageSender(update[0], rootPane);
+        messageSender(update[1], rootPane);
     }//GEN-LAST:event_UpdateCredsBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -416,52 +421,6 @@ public class LibrarianUI extends javax.swing.JFrame {
         NotificationBtn.setForeground(new java.awt.Color(187, 187, 187));
     }//GEN-LAST:event_NotificationBtnActionPerformed
 
-    /* Front end method to send a message to the user explaining what happened
-       after interacted with a dialog message; in the front end as interacts
-       with the user */
-    public void messageSender(String message) {
-        // Stores the message type that most of the messages use
-        int errorMessageType = JOptionPane.ERROR_MESSAGE;
-        
-        // Displays a specific message based on what was returned by the methods
-        switch(message) {
-            case "Length":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Username/password was too long! "
-                                + "Try again"
-                        , "Error: Invalid Credentials"
-                        , errorMessageType);
-                break;
-            case "Violation":
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: Username/password violated the rules for "
-                            + "credentials! Try again"
-                    , "Error: Invalid Credentials"
-                    , errorMessageType);
-                break;
-            case "Same":
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: The password you entered was the same as "
-                            + "your old password! Try again"
-                    , "Error: Invalid Credentials"
-                    , errorMessageType);
-                break;
-            case "Incorrect":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Incorrect old password! Try "
-                                + "again"
-                        , "Error: Invalid Credentials"
-                        , errorMessageType);
-                break;
-            case "Password updated", "Username updated":
-                JOptionPane.showMessageDialog(rootPane
-                        , "The update was successful!"
-                        , "Credential update"
-                        , JOptionPane.PLAIN_MESSAGE);
-                break;
-        }
-    }
-    
     /**
      * @param args the command line arguments
      */

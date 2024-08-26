@@ -1,6 +1,8 @@
 package main;
 
 import java.util.Scanner;
+import javax.swing.JOptionPane;
+import javax.swing.JRootPane;
 import obj.*;
 
 /**
@@ -116,5 +118,105 @@ public class Utilities {
         
         sc.close(); // Closes the scanner as done with it
         return returnArr; // Returns the proper array
+    }
+    
+    /* Sends a message to the user using the rootPane of the UI that calls this 
+       method (by passing that rootPane), the message is based on what a method
+       has returned and is passed to this method, it is here as even though it 
+       is a front end method, it is duplicated across all of the scripts and so
+       had to be put into a central method to avoid signifigant duplication, 
+       though this will mean that messages may be a little vauge */
+    public static void messageSender(String result, JRootPane rootPane) {
+        // Stores the message type that most of the messages use
+        int errorMessageType = JOptionPane.ERROR_MESSAGE;
+        
+        // Displays a specific message based on what was returned by the methods
+        switch(result) {
+            case "Successful", "Member", "Librarian", "Password updated"
+                    , "Username updated":
+                JOptionPane.showMessageDialog(rootPane
+                        , "The operation was done successfully!"
+                        , "Operation successful"
+                        , JOptionPane.PLAIN_MESSAGE);
+                break;
+            case "Length" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: 1+ detail(s) were too long/were empty! Try "
+                                + "again"
+                        , "Error: Invalid Details"
+                        , errorMessageType);
+                break;
+            case "Violation" :
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: 1+ detail(s) violated the rules for details! Try "
+                            + "again"
+                    , "Error: Invalid Details"
+                    , errorMessageType);
+                break;
+            case "Same":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Passwords were the same! Try Again"
+                    , "Error: Invalid Password"
+                    , errorMessageType);
+                break;
+            case "Incorrect" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Incorrect username or password! Try "
+                                + "again"
+                        , "Error: Invalid Credentials"
+                        , errorMessageType);
+                break;
+            case "Invalid" :
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: 1+ detail(s) were invalid! Try Again"
+                    , "Error: Invalid Details"
+                    , errorMessageType);
+                break;
+            case "Invalid Date":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Date entered was invalid! Try Again"
+                    , "Error: Invalid Date"
+                    , errorMessageType);
+                break;
+            case "Used":
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: Entered username is already used! Try Again"
+                    , "Error: Invalid Username"
+                    , errorMessageType);
+                break;
+            case "ISBN":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: ISBN was invalid! Try again"
+                        , "Error: Invalid ISBN"
+                        , errorMessageType);
+                break;
+            case "Genre":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Genre was invalid! Try again"
+                        , "Error: Invalid Genre"
+                        , errorMessageType);
+                break;
+            case "CheckOutTimes":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: The number of times checked out was invalid! "
+                                + "Try again"
+                        , "Error: Invalid number of check out times"
+                        , errorMessageType);
+                break;
+            case "Status":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Checked in status was invalid! Try again"
+                                + "again"
+                        , "Error: Invalid Status"
+                        , errorMessageType);
+                break;
+            case "Invalid Selection":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: The selection in the list was invalid! Try "
+                                + "again"
+                        , "Error: Invalid Selection"
+                        , errorMessageType);
+                break;
+        }
     }
 }

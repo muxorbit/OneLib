@@ -403,66 +403,13 @@ public class ManageBooksUI extends javax.swing.JFrame {
        after interacting with a dialog message; in the front end as interacts 
        with the user */
     private void messageSender(String message) {
-        // Stores the message type that most of the messages use
-        int errorMessageType = JOptionPane.ERROR_MESSAGE;
+        /* Checks if the message returned was that the operation was done 
+           successfully so that it can update the list to reflect the changes */
+        if (message.equals("Successful")) updateBookListUI();
         
-        /* Displays a specific message based on the given string (what one of 
-           the back end methods returned) */
-        switch (message) {
-            case "Successful":
-                JOptionPane.showMessageDialog(rootPane
-                        , "The operation was done successfully!"
-                        , "Operation successful"
-                        , JOptionPane.PLAIN_MESSAGE);
-                updateBookListUI();
-                break;
-            case "Length":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: A detail was too long/empty! "
-                                + "Try again"
-                        , "Error: Invalid Details"
-                        , errorMessageType);
-                break;
-            case "Violation":
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: A detail violated the rules! Try again"
-                    , "Error: Invalid Details"
-                    , errorMessageType);
-                break;
-            case "ISBN":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: ISBN was invalid! Try again"
-                        , "Error: Invalid ISBN"
-                        , errorMessageType);
-                break;
-            case "Genre":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Genre was invalid! Try again"
-                        , "Error: Invalid Genre"
-                        , errorMessageType);
-                break;
-            case "CheckOutTimes":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: The number of times checked out was invalid! "
-                                + "Try again"
-                        , "Error: Invalid number of check out times"
-                        , errorMessageType);
-                break;
-            case "Status":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Checked in status was invalid! Try "
-                                + "again"
-                        , "Error: Invalid Status"
-                        , errorMessageType);
-                break;
-            case "Invalid Selection":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: The selection of book was invalid! Try "
-                                + "again"
-                        , "Error: Invalid Book Selection"
-                        , errorMessageType);
-                break;
-        }
+        /* Uses the global message sender to send a message relating to the 
+           message returned by the methods */
+        main.Utilities.messageSender(message, rootPane);
     }
     
     // Gets & updates the list of books

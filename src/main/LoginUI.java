@@ -277,17 +277,10 @@ public class LoginUI extends javax.swing.JFrame {
     }//GEN-LAST:event_LogInBtnActionPerformed
 
     /* Handles the output from the creation/login methods and will login or 
-       emit an error message depending on the output 
-       Key: Member - Logs in as a Member; Librarian - Logs in as a Librarian;
-       Incorrect - Error - If incorrect details were entered; Length - Error - 
-       If a credential was too long/short; Violation - Error - If a credential 
-       violated one of the rules (ex. attempted SQL injection); Invalid Date -
-       Error - In the event that the date a user entered wasn't a date or not 
-       possible (ex. in the future) */
+       emit an error message depending on the output, if it is Member or 
+       Librarian it will log into the respecitive page, if not then it will use
+       the global message sender to send an appropriate message */
     private void accountHandler(String result, String username) {
-        // Stores the message type that most of the messages use
-        int errorMessageType = JOptionPane.ERROR_MESSAGE;
-        
         switch (result) {
             case "Member" :
                 MemberUI memberUI = new MemberUI();
@@ -299,32 +292,9 @@ public class LoginUI extends javax.swing.JFrame {
                 librarianUI.setVisible(true);
                 this.dispose();
                 break;
-            case "Incorrect" :
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Incorrect username or password! Try "
-                                + "again"
-                        , "Error: Invalid Credentials"
-                        , errorMessageType);
+            default:
+                main.Utilities.messageSender(result, rootPane);
                 break;
-            case "Length" :
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: 1+ credential(s) were too long/were empty! "
-                                + "Try again"
-                        , "Error: Invalid Credentials"
-                        , errorMessageType);
-                break;
-            case "Violation" :
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ credential(s) violated the rules for "
-                            + "credentials! Try again"
-                    , "Error: Invalid Credentials"
-                    , errorMessageType);
-                break;
-            case "Invalid" :
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ credential(s) were invalid! Try Again"
-                    , "Error: Invalid Credentials"
-                    , errorMessageType);
         }
     }
     

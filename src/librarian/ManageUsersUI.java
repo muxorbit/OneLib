@@ -463,10 +463,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 
        with the user */
-    private void messageSender(String result) {
-        // Stores the message type that most of the messages use
-        int errorMessageType = JOptionPane.ERROR_MESSAGE;
-        
+    private void messageSender(String result) {        
         /* Checks to see if the username failed while the password was updated
            to show to the user that the password was update, and then cut of 
            that information and show to the user that something else failed */
@@ -482,62 +479,19 @@ public class ManageUsersUI extends javax.swing.JFrame {
                     .indexOf("; Only Password edited"));
         }
         
-        /* Displays a specific message based on the given string (what one of 
-           the back end methods returned) */
+        /* Checks if the message returned was that the operation was done 
+           successfully so that it can update the list to reflect the changes;
+           Uses a switch statement as it is comparing one string to multiple 
+           strings and it easier to do that in a switch than use multiple ors in
+           a if statement */
         switch (result) {
-            case "Member", "Librarian", "Password updated", "Username updated":
-                JOptionPane.showMessageDialog(rootPane
-                        , "The operation was done successfully!"
-                        , "Operation successful"
-                        , JOptionPane.PLAIN_MESSAGE);
-                updateUserListUI();
-                break;
-            case "Incorrect" :
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Incorrect password! Try "
-                                + "again"
-                        , "Error: Invalid Credentials"
-                        , errorMessageType);
-                break;
-            case "Length" :
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: 1+ detail(s) were too long/were empty! "
-                                + "Try again"
-                        , "Error: Invalid Credentials"
-                        , errorMessageType);
-                break;
-            case "Violation" :
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ detail(s) violated the rules for "
-                            + "credentials! Try again"
-                    , "Error: Invalid Credentials"
-                    , errorMessageType);
-                break;
-            case "Invalid" :
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ detail(s) were invalid! Try Again"
-                    , "Error: Invalid Credentials"
-                    , errorMessageType);
-                break;
-            case "Invalid Date":
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: Date entered was invalid! Try Again"
-                    , "Error: Invalid Date"
-                    , errorMessageType);
-                break;
-            case "Same":
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: Passwords were the same! Try Again"
-                    , "Error: Invalid Password"
-                    , errorMessageType);
-                break;
-            case "Used":
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: Entered username is already used! Try Again"
-                    , "Error: Invalid Username"
-                    , errorMessageType);
-                break;
+            case "Member", "Librarian", "Password updated", "Username updated" 
+                    -> updateUserListUI();
         }
+        
+        /* Uses the global message sender to send a message relating to the 
+           message returned by the methods */
+        main.Utilities.messageSender(result, rootPane);
     }
     
     // Gets & updates the list of users
