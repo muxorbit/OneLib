@@ -159,6 +159,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         RemoveUserBtn.setText("Remove User");
         RemoveUserBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected users account");
         RemoveUserBtn.setEnabled(false);
+        RemoveUserBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RemoveUserBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 2;
@@ -332,13 +337,29 @@ public class ManageUsersUI extends javax.swing.JFrame {
     private void EditUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditUserBtnActionPerformed
         // Get type user then get pos and then recall and allow edit of its data
         if (userManager.checkUserType(usernameSelected).equals(
-                "Librarian")) { // If it is librarian
+                "Librarian")) { // If it is Librarian
             editLibrarian();
-        } else { // If not (will be member)
+        } else { // If not (will be Member)
             editMember();
         }
         updateUserListUI();
     }//GEN-LAST:event_EditUserBtnActionPerformed
+
+    private void RemoveUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveUserBtnActionPerformed
+        /* Gets the type of user and then removes that type of user at the 
+           position of the selected username and sends a message to the user 
+           saying that the operation was done successfully */
+        if (userManager.checkUserType(usernameSelected).equals(
+                "Librarian")) { // If a Librarian is selected
+            userManager.removeLibrarian(userManager.findLibrarianUnamePos(
+                    usernameSelected)); // Removes Librarian
+            messageSender("Librarian"); // Sends message
+        } else { // If not (will be Member)
+            userManager.removeMember(userManager.findMemberUnamePos(
+                    usernameSelected)); // Removes Member
+            messageSender("Member"); // Sends message
+        }
+    }//GEN-LAST:event_RemoveUserBtnActionPerformed
 
     /* Displays messages where a user can see and edit the selected Member's 
        details and then it will run checks and edit the Librarian to match any
