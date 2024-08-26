@@ -363,11 +363,9 @@ public class StatisticsUI extends javax.swing.JFrame {
             resetStatisticsData(); // Resets the stats
             updateStatisticsUI(); // Updates the lists of stats
             
-            // Displays a msg to the user to show that it was done succesfully
-            JOptionPane.showMessageDialog(rootPane
-                    , "The operation was done successfully!"
-                    , "Operation successful"
-                    , JOptionPane.PLAIN_MESSAGE);
+            /* Displays a msg to the user to show that it was done succesfully 
+               via the global method for sending messages */
+            main.Utilities.messageSender("Successful", rootPane);
         }
     }//GEN-LAST:event_ResetBtnActionPerformed
 
