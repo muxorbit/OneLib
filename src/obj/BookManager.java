@@ -1,7 +1,9 @@
 package obj;
 
 import java.util.Arrays;
+import main.DatabaseManager;
 import static main.Utilities.genreArr;
+import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
 import static main.Utilities.lengthChecker;
 import static main.Utilities.violationChecker;
@@ -137,8 +139,34 @@ public class BookManager {
         }
         
         /* Checks if the check in status was updated and if so updates it in the
-           book */
-        if (currBook.getStatus() != status) currBook.setStatus(status);
+           book and in the corresponding history entry if applicable */
+        if (currBook.getStatus() != status) {
+            /* Prepares variables to check whether a history entry is currently
+               open for this book directly via the history database table*/
+            String fields [] = {"HistoryID", "BookID", "BookStatus"};
+            String empty [] = {};
+            String conditions = "WHERE BookID=" + ID + " AND BookStatus=false";
+            
+            /* Searches for an open history entry for this book in the history
+               database table*/
+            String DB [][] = DatabaseManager.select("tblHistory", fields
+                    , 0, false, empty, "", empty
+                    , conditions);
+            
+            /* Checks if an open history entry was found & if so it gets the ID
+               of said entry & checks in that entry; No need to check if the 
+               updated status is going to be false as if it was it wouldn't
+               effect anything & it wouldn't get this far either as the status 
+               would be the same or it wouldn't find an open history entry */
+            if (DB != null) {
+                int historyID = Integer.parseInt(DB[0][0]);
+                historyManager.checkInEntry(historyManager.findhistoryIDPos(
+                        historyID)); // Checks in entry
+            }
+            
+            // Updates the status in the book
+            currBook.setStatus(status);
+        }
         
         /* Checks if the number of check out times was updated and if so 
            updates it in the book */

@@ -2,6 +2,7 @@ package librarian;
 
 import static main.Utilities.bookManager;
 import static main.Utilities.historyManager;
+import static main.Utilities.userManager;
 import obj.Book;
 import obj.HistoryEntry;
 
@@ -13,7 +14,19 @@ import obj.HistoryEntry;
  */
 
 public class History {
+    /* Resets the history (deletes all of the history entries at the library) 
+       including every user's history and every book's count of times checked 
+       out */
+    public static void resetHistory() {
+        historyManager.resetHistory(); // Resets library's history
+        userManager.resetHistoryAll(); // Resets user's history
+        bookManager.resetCount(); // Resets book's count of times checked out
+    }
+    
+    /* Updates the list of history entries so that it can be displayed to the 
+       user */
     public static String [] updateHistoryList() {
+        // Prepares the string where all the entries will be stored
         String historyList [] = new String[historyManager.getNumberEntries()];
         
         /* Iterates through all the historys in the database, gets their data &

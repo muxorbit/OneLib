@@ -65,9 +65,11 @@ public class HistoryManager {
     }
 
     public HistoryEntry getEntry(int pos) {
-        // Checks if the pos is a valid pos and if not returns null
-        if (pos < numberEntries && pos >= 0) {
-            return historyArr[pos];
+        /* Checks if the pos is a valid pos, and that there are entries and if
+           not returns null */
+        if (numberEntries > 0) { 
+            if (pos < numberEntries && pos >= 0) return historyArr[pos];
+            else return null;
         } else return null;
     }
     
@@ -164,11 +166,20 @@ public class HistoryManager {
             }
         }
         
-        /* Moves the temp array to the main array deleting any history entries
-           that are checked in */
-        System.arraycopy(tempArr, 0, historyArr, 0
-                , historyArr.length);
+        // Sets the arrays to the new size and overwrites any old data
+        historyArr = new HistoryEntry[numEntries];
+        numberEntries = numEntries;
+        
+        /* Checks if there are still any entries left and if so moves the temp 
+           array to the main array */
+        if (numEntries > 0) System.arraycopy(tempArr, 0, historyArr
+                , 0, numEntries);
         saveHistory(); // Saves the changes to the database
+    }
+    
+    // Checks in the history entry at the given position
+    public void checkInEntry(int pos) {
+        historyArr[pos].checkInBook();
     }
     
     // Searchs all the HistoryEntries for the given query
@@ -247,7 +258,6 @@ public class HistoryManager {
             default value */
             if (checkInDate == null) {
                 values[4] = null;
-                System.out.println(values[4]);
             } else {
                 values[4] = "#" + dtf.format(checkInDate) + "#";
             }

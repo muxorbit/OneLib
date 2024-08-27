@@ -5,6 +5,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static librarian.History.*;
+import static main.Utilities.messageSender;
 
 /**
  *
@@ -80,6 +81,11 @@ public class HistoryUI extends javax.swing.JFrame {
         ResetBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetBtn.setText("Reset");
         ResetBtn.setToolTipText("Opens up a confirmation dialog before deleting all the history entries");
+        ResetBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ResetBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -198,6 +204,31 @@ public class HistoryUI extends javax.swing.JFrame {
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
+    private void ResetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetBtnActionPerformed
+        // Prepares the message text for the confirmation dialog
+        String message = "Are you sure you want to delete all of the history "
+                + "entries?";
+        
+        /* Shows the user the confirmation dialog message and stores what the 
+           user pressed */
+        int confirmResult = JOptionPane.showConfirmDialog(
+                rootPane, message, "Reset confirmation"
+                , JOptionPane.YES_NO_OPTION
+                , JOptionPane.WARNING_MESSAGE);
+        
+        /* If yes was selected will run the method to reset the history and send 
+           any message it returns */
+        if (confirmResult == JOptionPane.YES_OPTION) {
+            resetHistory(); // Resets all of the history entries
+            updateHistoryListUI(); // Updates the list of history entries
+            
+            /* Displays a msg to the user to show that it was done succesfully 
+               via the global method for sending messages */
+            messageSender("Successful", rootPane);
+        }
+    }//GEN-LAST:event_ResetBtnActionPerformed
+
+    // Updates the list of history entries to match the data in the database
     private void updateHistoryListUI() {
         this.historyList = updateHistoryList();
         HistoryList.setListData(historyList);

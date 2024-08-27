@@ -104,6 +104,9 @@ public class HistoryEntry {
     }
     
     public void checkInBook() {
+        // Updates the check in status to show that the book has been checked in
+        bookStatus = true;
+        
         // Updates the check in date to that of when the method is run
         checkInDate = LocalDateTime.now();
         
