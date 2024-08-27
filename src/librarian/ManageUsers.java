@@ -216,11 +216,21 @@ public class ManageUsers {
         String userList [] = new String[librariansFound.length 
                 + membersFound.length];
         
-        // Copys the arrays over into the 1 array that will be returned
-        System.arraycopy(librariansFound, 0, userList, 0
-                , librariansFound.length);
-        System.arraycopy(membersFound, 0, userList
-                , librariansFound.length, membersFound.length);
+        /* Checks if the arrays have anything in them and if so copies the 
+           arrays over into the 1 array that will be returned, if not then it 
+           will update the array that will be returned so that it returns that 
+           no users were found */
+        if (librariansFound.length > 0) {
+            System.arraycopy(librariansFound, 0, userList, 0
+                    , librariansFound.length);
+        } if (membersFound.length > 0) {
+            System.arraycopy(membersFound, 0, userList
+                    , librariansFound.length, membersFound.length);
+        } if (librariansFound.length <= 0 && membersFound.length <= 0) {
+            userList = new String [1];
+            userList[0] = "No users";
+        }
+        
         
         return userList; // Returns the array with the list of users found
     }

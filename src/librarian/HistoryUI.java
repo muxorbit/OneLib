@@ -5,7 +5,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static librarian.History.*;
-import static main.Utilities.messageSender;
+import static main.Utilities.checkQuery;
 
 /**
  *
@@ -131,6 +131,11 @@ public class HistoryUI extends javax.swing.JFrame {
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
         SearchBtn.setToolTipText("Searches the list of history entries for the text in the search box");
+        SearchBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SearchBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -224,10 +229,38 @@ public class HistoryUI extends javax.swing.JFrame {
             
             /* Displays a msg to the user to show that it was done succesfully 
                via the global method for sending messages */
-            messageSender("Successful", rootPane);
+            messageSender("Successful");
         }
     }//GEN-LAST:event_ResetBtnActionPerformed
 
+    private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
+        // Prepares variables
+        String query = SearchBarTxtf.getText();
+        String checkedQueryMsg = checkQuery(query);
+        
+        /* Checks whether it was a valid query, if so searches for it & updates
+           the UI, if not sends a message saying why */
+        if (checkedQueryMsg.equals("Valid")) {
+            this.historyList = searchHistory(query); // Searches
+            HistoryList.setListData(historyList); // Updates UI to show
+        } else {
+            messageSender(checkedQueryMsg);
+        }
+    }//GEN-LAST:event_SearchBtnActionPerformed
+
+    /* Front end method to send a message to the user explaining what happened 
+       after interacting with a dialog message; in the front end as interacts 
+       with the user */
+    private void messageSender(String message) {
+        /* Checks if the message returned was that the operation was done 
+           successfully so that it can update the list to reflect the changes */
+        if (message.equals("Successful")) updateHistoryListUI();
+        
+        /* Uses the global message sender to send a message relating to the 
+           message returned by the methods */
+        main.Utilities.messageSender(message, rootPane);
+    }
+    
     // Updates the list of history entries to match the data in the database
     private void updateHistoryListUI() {
         this.historyList = updateHistoryList();

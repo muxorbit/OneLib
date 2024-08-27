@@ -53,6 +53,9 @@ public class Utilities {
     /* Runs the given checks for any search query's (in the utilities class as 
        it is common to everywhere where the user can search) */
     public static String checkQuery(String query) {
+        // Checks if the string exisits, returns if not
+        if (query == null) return "Length";
+        
         // Checks if the string is within length bounds, returns if so
         if (!lengthChecker(query, 250, 0)) return "Length";
         

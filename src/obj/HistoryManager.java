@@ -184,6 +184,9 @@ public class HistoryManager {
     
     // Searchs all the HistoryEntries for the given query
     public HistoryEntry[] searchHistory(String query) {
+        // Checks if the query contains the forbidden char & return if so
+        if (query.contains("^")) return null;
+        
         /* Creates an temp array with the max amount of entries that could
            be found */
         HistoryEntry[] temp = new HistoryEntry[numberEntries];
@@ -192,8 +195,6 @@ public class HistoryManager {
         // Searches all the entries for the data
         for (int i = 0; i < numberEntries; i++) {
             String data = historyArr[i].toString();
-            // Checks if the query contains the forbidden char & return if so
-            if (query.contains("^")) return null;
             if (data.contains(query)) {
                 temp[tempNumEntries] = historyArr[i];
                 tempNumEntries++;
