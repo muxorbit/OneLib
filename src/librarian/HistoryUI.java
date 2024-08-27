@@ -3,6 +3,8 @@ package librarian;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
+import static librarian.History.*;
 
 /**
  *
@@ -11,6 +13,7 @@ import javax.imageio.ImageIO;
 public class HistoryUI extends javax.swing.JFrame {
 
     private String username;
+    private String [] historyList;
     
     /**
      * Creates new form ViewHistoryUI
@@ -22,7 +25,8 @@ public class HistoryUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
@@ -34,6 +38,7 @@ public class HistoryUI extends javax.swing.JFrame {
     public HistoryUI(String username) {
         this();
         this.username = username;
+        updateHistoryListUI(); // Updates the list of history entries
     }
 
     /**
@@ -86,6 +91,11 @@ public class HistoryUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -98,6 +108,11 @@ public class HistoryUI extends javax.swing.JFrame {
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
         HelpBtn.setToolTipText("Opens a help dialog");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 0;
@@ -160,6 +175,34 @@ public class HistoryUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        // Goes back to LibrarianUI
+        LibrarianUI librarianUI = new LibrarianUI(username);
+        librarianUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBtnActionPerformed
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        // Shows a help message
+        JOptionPane.showMessageDialog(rootPane, "- Click on the \""
+                + "Back\" button to go back to the previous page.\n- Click on "
+                + "the \"Reset\" button to delete all of the history entries &"
+                + " reset any statistics\nrelating to them.\n- Type text into "
+                + "the search bar (bar next to the \"Search\" button) & then "
+                + "click the \"Search\"\nbutton to search the list of history "
+                + "entries.\n- The history entries in the list are displayed in"
+                + " the format: Book ID - Book title - Author -\nISBN - Date of "
+                + " loan - Borrowing Member ID - Due date/date of return - "
+                + "Status"
+                , "OneLib - Help - View History page"
+                , JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void updateHistoryListUI() {
+        this.historyList = updateHistoryList();
+        HistoryList.setListData(historyList);
+    }
+    
     /**
      * @param args the command line arguments
      */
