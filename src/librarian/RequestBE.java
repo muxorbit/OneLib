@@ -65,6 +65,30 @@ public class RequestBE {
         return ISBN; // Returns said ISBN
     }
     
+    public static String [] searchRequests(String query) {
+        // Searches for query and loads into array
+        Request booksFound [] = requestManager.searchRequests(query);
+        
+        // Prepares array for the string data to be loaded into
+        String requestList [] = new String[booksFound.length];
+        
+        /* Iterates through all the books that were found, gets their data &
+           formats it then puts it in the array to be returned */
+        for (int i = 0; i < requestList.length; i++) {
+            Request currRequest = booksFound[i];
+            requestList[i] = buildRequestListEntry(currRequest);
+        }
+        
+        /* If there are no Requests it will change the array so that it will 
+           display to the user that there are no Requests */
+        if (requestList.length == 0) {
+            requestList = new String [1];
+            requestList[0] = "No requests";
+        }
+        
+        return requestList; // Returns the list of Requests found
+    }
+    
     /* Gets all the Requests and their data and puts it in a string array so 
        that it can be used to display a list of all the Requests to the user */
     public static String [] updateRequestList() {

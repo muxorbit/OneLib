@@ -10,6 +10,7 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import static librarian.RequestBE.*;
+import static main.Utilities.checkQuery;
 import static main.Utilities.requestManager;
 
 /**
@@ -185,6 +186,11 @@ public class RequestsUI extends javax.swing.JFrame {
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
         SearchBtn.setToolTipText("Searches the list of requests for the text in the search box");
+        SearchBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SearchBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
@@ -326,6 +332,24 @@ public class RequestsUI extends javax.swing.JFrame {
             messageSender("Successful");
         }
     }//GEN-LAST:event_ResetRequestsBtnActionPerformed
+
+    private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
+        // Prepares variables
+        String query = SearchBarTxtf.getText();
+        String checkedQueryMsg = checkQuery(query);
+        
+        /* Checks whether it was a valid query, if so searches for it & updates
+           the ui, if not sends a message saying why */
+        if (checkedQueryMsg.equals("Valid")) {
+            this.requestList = searchRequests(query); // Searches
+            
+            // Updates the UI to show what Requests were found
+            RequestsList.setListData(requestList); 
+            updateBtns(false); // Disables buttons
+        } else {
+            messageSender(checkedQueryMsg);
+        }
+    }//GEN-LAST:event_SearchBtnActionPerformed
     
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 

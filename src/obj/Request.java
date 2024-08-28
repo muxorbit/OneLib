@@ -57,9 +57,9 @@ public class Request {
     @Override
     public String toString() {
         if (requestOwned) {
-            return requestID + "^" + ISBN + "^" + requestAmount + "^Owned";
+            return "^" + ISBN + "^" + requestAmount + "^Owned";
         } else {
-            return requestID + "^" + ISBN + "^" + requestAmount + "^Not";
+            return "^" + ISBN + "^" + requestAmount + "^Not";
         }
     }
     

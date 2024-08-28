@@ -155,7 +155,7 @@ public class ManageBooks {
         }
         
         /* If there are no books it will change the array so that it will 
-           display that there are no books to the user */
+           display to the user that there are no books */
         if (bookList.length == 0) {
             bookList = new String [1];
             bookList[0] = "No books";

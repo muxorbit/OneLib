@@ -143,7 +143,7 @@ public class RequestManager {
         for (int i = 0; i < numberRequests; i++) {
             String data = requestArr[i].toString();
             // Checks if the query contains the forbidden char & return if so
-            if (query.contains("^")) return null;
+            if (query.contains("^")) return new Request[0];
             if (data.contains(query)) {
                 temp[tempNumRequests] = requestArr[i];
                 tempNumRequests++;
