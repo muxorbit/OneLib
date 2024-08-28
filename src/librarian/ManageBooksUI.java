@@ -293,7 +293,8 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private void EditBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditBookBtnActionPerformed
         // Gets the position in the database array of the selected book
         int pos = bookManager.findBookIDPos(IDSelected);
-        // Gets the book at that position to get it's information
+        
+        // Gets the book at that position to get its information
         Book selectedBook = bookManager.getBook(pos);
         
         // Prepares fields for the message

@@ -5,6 +5,7 @@ import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import static main.Utilities.isWholeNumber;
 import static main.Utilities.requestManager;
+import obj.BookManager;
 import obj.Request;
 
 /**
@@ -69,6 +70,27 @@ public class RequestBE {
         
         // Runs the method to edit the request and returns anything it sends
         return requestManager.editRequest(pos, ISBN, requestAmount);
+    }
+    
+    // Runs some checks, if passed deletes the Request with the given ISBN
+    public static String deleteRequest(String ISBNSelected) {
+        /* Checks if the given ISBN is a valid ISBN, if not returns that it 
+           isn't valid */
+        if (!BookManager.ISBNChecker(ISBNSelected)) {
+            return "Invalid Selection";
+        }
+        
+        // Gets the position in the array of the given ISBN
+        int pos = requestManager.findRequestISBNPos(ISBNSelected);
+        
+        // Checks if the pos is a valid pos and if not returns that it isn't
+        if (pos == -1) return "Invalid Selection";
+        
+        // Deletes the request with the given position in the array
+        requestManager.removeRequest(pos);
+        
+        // Returns that the Request was deleted successfully
+        return "Successful";
     }
     
     /* Gets the ISBN out of the given string */

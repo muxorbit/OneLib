@@ -164,12 +164,11 @@ public class RequestManager {
         // Moves from old to new array (excluding one to be deleted)
         for (int i = 0; i < requestArr.length; i++) {
             if (i < pos) requestArrTemp[i] = requestArr[i];
-            if (i > pos) requestArrTemp[i - 1] = requestArr[i];
+            else if (i > pos) requestArrTemp[i - 1] = requestArr[i];
         }
         
         // Saves the temporary array to the new array
         requestArr = requestArrTemp;
-        numberRequests--;
         saveRequests();
     }
     

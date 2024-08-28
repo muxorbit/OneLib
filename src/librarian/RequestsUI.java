@@ -161,6 +161,11 @@ public class RequestsUI extends javax.swing.JFrame {
         RemoveRequestBtn.setText("Remove Request");
         RemoveRequestBtn.setToolTipText("Opens up a confirmation dialog before delecting the selected request");
         RemoveRequestBtn.setEnabled(false);
+        RemoveRequestBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RemoveRequestBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 2;
@@ -358,7 +363,10 @@ public class RequestsUI extends javax.swing.JFrame {
     }//GEN-LAST:event_SearchBtnActionPerformed
 
     private void EditRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditRequestBtnActionPerformed
+        // Gets the position in the database arrray of the selected Request
         int pos = requestManager.findRequestISBNPos(ISBNSelected);
+        
+        // Gets the Request at that position to get its information
         Request selectedRequest = requestManager.getRequest(pos);
         
         // Prepares fields for the message
@@ -381,9 +389,28 @@ public class RequestsUI extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(rootPane, message
                 , "Edit a request", JOptionPane.PLAIN_MESSAGE);
         
-        // Creates a new Request with the information from the user's input
+        // Edits a Request with the info from the user's input & selection
         messageSender(editRequest(pos, ISBNField, requestAmountField));
     }//GEN-LAST:event_EditRequestBtnActionPerformed
+
+    private void RemoveRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveRequestBtnActionPerformed
+        // Prepares the message text for the confirmation dialog
+        String message = "Are you sure you want to delete the request with the "
+                + "ISBN: " + ISBNSelected + "?";
+        
+        /* Shows the user the confirmation dialog message and stores what the 
+           user pressed */
+        int confirmResult = JOptionPane.showConfirmDialog(
+                rootPane, message, "Removal confirmation"
+                , JOptionPane.YES_NO_OPTION
+                , JOptionPane.WARNING_MESSAGE);
+        
+        /* If yes was selected will run the method to delete the Request & send 
+           any message it returns */
+        if (confirmResult == JOptionPane.YES_OPTION) {
+            messageSender(deleteRequest(ISBNSelected));
+        }
+    }//GEN-LAST:event_RemoveRequestBtnActionPerformed
     
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 
