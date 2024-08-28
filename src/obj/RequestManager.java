@@ -68,7 +68,7 @@ public class RequestManager {
     
     /* Adds a new Request with the given ID & ISBN, while the method gets the
        other variables */
-    public String addRequest(int ID, String ISBN) {
+    public String addRequest(int ID, String ISBN, int requestAmount) {
         /* Checks if the given ISBN is a valid ISBN, if not returns that it 
            isn't valid */
         if (!BookManager.ISBNChecker(ISBN)) return "Invalid";
@@ -76,7 +76,8 @@ public class RequestManager {
         /* Checks if the Request has already been requested, if so increments 
            the request amount of that request */
         if (checkRequested(ISBN) != -1) {
-            requestArr[checkRequested(ISBN)].requestAgain();
+            requestArr[checkRequested(ISBN)].addRequestAmount(
+                    requestAmount);
             saveRequests();
             return "Successful";
         }
@@ -91,7 +92,7 @@ public class RequestManager {
                 , numberRequests);
         
         // Adds the new entry
-        temp[numberRequests] = new Request(ID, ISBN, 1
+        temp[numberRequests] = new Request(ID, ISBN, requestAmount
                 , checkOwned(ISBN));
         numberRequests++; // Update to include new request
         

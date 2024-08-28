@@ -1,6 +1,9 @@
 package librarian;
 
 import java.util.Scanner;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import static main.Utilities.isWholeNumber;
 import static main.Utilities.requestManager;
 import obj.Request;
 
@@ -12,6 +15,37 @@ import obj.Request;
  */
 
 public class RequestBE {
+    /* Adds a Request with the given information and saves it to the database of
+       Requests after running some conversions and checks on the given data */
+    public static String addRequest(JTextField ISBNField
+            , JSpinner requestAmountField) {
+        // Converts the ISBN field to text
+        String ISBN = ISBNField.getText();
+        
+        /* Converts requestAmount spinner to an object to check whether it had a
+           value, if not returns that there was something wrong with it, if has 
+           a value convert it to a string to check if it is a number */
+        Object requestAmountObj = requestAmountField.getValue();
+        if (requestAmountObj == null) return "RequestAmount";
+        String requestAmountStr = requestAmountObj.toString();
+        
+        /* Checks if requestAmount is a valid number, if not returns that there 
+           is something wrong with it, if is valid converts it to an integer */
+        if (!isWholeNumber(requestAmountStr)) return "RequestAmount";
+        int requestAmount = Integer.parseInt(requestAmountStr);
+        
+        /* Removes all of the '-''s in the ISBN for easier storage & better 
+           consistency */
+        ISBN = ISBN.replace("-", "");
+        
+        /* Adds the Request to the database and returns the message the method
+           that adds it returns */
+        return requestManager.addRequest(
+                requestManager.findAvailableRequestID(), ISBN
+                , requestAmount);
+    }
+    
+    /* Gets the ISBN out of the given string */
     public static String getSelectedISBN(String selected) {
         // Makes sure the string isn't empty
         if (selected == null) return "";
@@ -21,14 +55,14 @@ public class RequestBE {
         Scanner sc = new Scanner(selected).useDelimiter(" - ");
         
         // Declares the ISBN var outside of the if so that it can be used later
-        String ID = ""; 
+        String ISBN = ""; 
         
         /* Checks if the ISBN is there, if it is it will get the ISBN from the 
-           string, if not it will return that the ID wasn't found (blank) */
-        if (sc.hasNext()) ID = sc.next(); 
+           string, if not it will return that the ISBN wasn't found (blank) */
+        if (sc.hasNext()) ISBN = sc.next(); 
         
         sc.close(); // Closes the scanner as it is no longer needed
-        return ID; // Returns said ISBN
+        return ISBN; // Returns said ISBN
     }
     
     /* Gets all the Requests and their data and puts it in a string array so 

@@ -5,6 +5,10 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SpinnerModel;
+import javax.swing.SpinnerNumberModel;
 import static librarian.RequestBE.*;
 
 /**
@@ -118,6 +122,11 @@ public class RequestsUI extends javax.swing.JFrame {
         AddRequestBtn.setForeground(new java.awt.Color(225, 225, 225));
         AddRequestBtn.setText("Add Request");
         AddRequestBtn.setToolTipText("Opens up a confirmation dialog to add the request as a new book");
+        AddRequestBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                AddRequestBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -265,6 +274,43 @@ public class RequestsUI extends javax.swing.JFrame {
         if (!ISBNSelected.isBlank()) updateBtns(true);
     }//GEN-LAST:event_RequestsListValueChanged
 
+    private void AddRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddRequestBtnActionPerformed
+        // Prepares fields for the message
+        JTextField ISBNField = new JTextField();
+        
+        /* JSpinner with a SpinnerNumberModel so that the user can only enter a
+           number in the given range (1-32bit int limit) */
+        SpinnerModel requestAmountModel = new SpinnerNumberModel(1, 1
+                ,2147483647, 1); 
+        JSpinner requestAmountField = new JSpinner(requestAmountModel);
+        
+        // Prepares the structure of the message
+        Object[] message = {
+            "ISBN:", ISBNField,
+            "Number of times requested:", requestAmountField
+        };
+        
+        // Displays the message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Add a request", JOptionPane.PLAIN_MESSAGE);
+        
+        // Creates a new Request with the information from the user's input
+        messageSender(addRequest(ISBNField, requestAmountField));
+    }//GEN-LAST:event_AddRequestBtnActionPerformed
+    
+    /* Front end method to send a message to the user explaining what happened 
+       after interacting with a dialog message; in the front end as interacts 
+       with the user */
+    private void messageSender(String message) {
+        /* Checks if the message returned was that the operation was done 
+           successfully so that it can update the list to reflect the changes */
+        if (message.equals("Successful")) updateRequestListUI();
+        
+        /* Uses the global message sender to send a message relating to the 
+           message returned by the methods */
+        main.Utilities.messageSender(message, rootPane);
+    }
+    
     // Getse & updates the list of Requests
     private void updateRequestListUI() {
         this.requestList = updateRequestList(); // Gets the new list

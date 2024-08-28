@@ -63,8 +63,9 @@ public class Request {
         }
     }
     
-    // Increments the number of times the request has been requested
-    public void requestAgain() {
-        requestAmount++;
+    /* Increments the number of times the request has been requested by the 
+       given amount */
+    public void addRequestAmount(int addition) {
+        requestAmount += addition;
     }
 }
