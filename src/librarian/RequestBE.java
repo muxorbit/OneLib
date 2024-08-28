@@ -45,6 +45,32 @@ public class RequestBE {
                 , requestAmount);
     }
     
+    // Updates the Request with the given position with the given information
+    public static String editRequest(int pos, JTextField ISBNField
+            , JSpinner requestAmountField) {
+        // Converts the ISBN field to text
+        String ISBN = ISBNField.getText();
+        
+        /* Converts requestAmount spinner to an object to check whether it had a
+           value, if not returns that there was something wrong with it, if has 
+           a value convert it to a string to check if it is a number */
+        Object requestAmountObj = requestAmountField.getValue();
+        if (requestAmountObj == null) return "RequestAmount";
+        String requestAmountStr = requestAmountObj.toString();
+        
+        /* Checks if requestAmount is a valid number, if not returns that there 
+           is something wrong with it, if is valid converts it to an integer */
+        if (!isWholeNumber(requestAmountStr)) return "RequestAmount";
+        int requestAmount = Integer.parseInt(requestAmountStr);
+        
+        /* Removes all of the '-''s in the ISBN for easier storage & better 
+           consistency */
+        ISBN = ISBN.replace("-", "");
+        
+        // Runs the method to edit the request and returns anything it sends
+        return requestManager.editRequest(pos, ISBN, requestAmount);
+    }
+    
     /* Gets the ISBN out of the given string */
     public static String getSelectedISBN(String selected) {
         // Makes sure the string isn't empty

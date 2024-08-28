@@ -291,7 +291,7 @@ public class UserManager {
         return availableID;
     }
     
-        // Finds the position of the given username in memberArr; -1 means not found
+    // Finds the position of the given username in memberArr; -1 means not found
     public int findMemberUnamePos(String uname) {
         // Runs some checks to make sure that it is a valid username
         if (uname == null) return -1;

@@ -12,6 +12,7 @@ import javax.swing.SpinnerNumberModel;
 import static librarian.RequestBE.*;
 import static main.Utilities.checkQuery;
 import static main.Utilities.requestManager;
+import obj.Request;
 
 /**
  *
@@ -142,6 +143,11 @@ public class RequestsUI extends javax.swing.JFrame {
         EditRequestBtn.setText("Edit Request");
         EditRequestBtn.setToolTipText("Opens up a dialog to edit the selected requests details");
         EditRequestBtn.setEnabled(false);
+        EditRequestBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                EditRequestBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -350,6 +356,34 @@ public class RequestsUI extends javax.swing.JFrame {
             messageSender(checkedQueryMsg);
         }
     }//GEN-LAST:event_SearchBtnActionPerformed
+
+    private void EditRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditRequestBtnActionPerformed
+        int pos = requestManager.findRequestISBNPos(ISBNSelected);
+        Request selectedRequest = requestManager.getRequest(pos);
+        
+        // Prepares fields for the message
+        JTextField ISBNField = new JTextField(selectedRequest.getISBN());
+        
+        /* JSpinner with a SpinnerNumberModel so that the user can only enter a
+           number in the given range (1-32bit int limit) */
+        SpinnerModel requestAmountModel = new SpinnerNumberModel(
+                selectedRequest.getRequestAmount(), 1
+                ,2147483647, 1); 
+        JSpinner requestAmountField = new JSpinner(requestAmountModel);
+        
+        // Prepares the structure of the message
+        Object[] message = {
+            "ISBN:", ISBNField,
+            "Number of times requested:", requestAmountField
+        };
+        
+        // Displays the message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Edit a request", JOptionPane.PLAIN_MESSAGE);
+        
+        // Creates a new Request with the information from the user's input
+        messageSender(editRequest(pos, ISBNField, requestAmountField));
+    }//GEN-LAST:event_EditRequestBtnActionPerformed
     
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 

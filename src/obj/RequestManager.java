@@ -75,8 +75,8 @@ public class RequestManager {
         
         /* Checks if the Request has already been requested, if so increments 
            the request amount of that request */
-        if (checkRequested(ISBN) != -1) {
-            requestArr[checkRequested(ISBN)].addRequestAmount(
+        if (findRequestISBNPos(ISBN) != -1) {
+            requestArr[findRequestISBNPos(ISBN)].addRequestAmount(
                     requestAmount);
             saveRequests();
             return "Successful";
@@ -101,6 +101,53 @@ public class RequestManager {
         
         // Returns that the operation was done successfully
         return "Successful";
+    }
+    
+    // Updates the request at the given pos with the given data (checks first) 
+    public String editRequest(int pos, String ISBN, int requestAmount) {
+        String returnStr = "No updates";
+        /* Checks if the given ISBN is a valid ISBN, if not returns that it 
+           isn't valid */
+        if (!BookManager.ISBNChecker(ISBN)) return "ISBN";
+        
+        /* Checks if the given ISNB is not used in another request */
+        if (findRequestISBNPos(ISBN) != -1 && findRequestISBNPos(ISBN) != pos) {
+            return "ISBN";
+        }
+        
+        /* Checks if the given position is a valid position in the array, if not
+           returns that it isn't a valid position in the array and therefore an
+           invalid selection */
+        if (pos < 0 || pos >= numberRequests) return "Invalid Selection";
+        
+        /* Checks if the request amount is a valid amount, if not returns that
+           it isn't */
+        if (requestAmount < 1) return "Invalid";
+        
+        /* Checks if the ISBN has been edited and if so will update the Request
+           at the given position in the array's ISBN, and update the return
+           string so that it will tell the user that the operation was done 
+           successfully */
+        if (!requestArr[pos].getISBN().equals(ISBN)) {
+            requestArr[pos].setISBN(ISBN);
+            returnStr = "Successful";
+        }
+        
+        /* Checks if the amount of requests has been edited and if so will 
+           update the Request at the given pos's amount of requests, and update
+           the return string so that it will tell the user that the operation 
+           was done successfully */
+        if (requestArr[pos].getRequestAmount() != requestAmount) {
+            requestArr[pos].setRequestAmount(requestAmount);
+            returnStr = "Successful";
+        }
+        
+        saveRequests(); // Saves the changes to the database
+        
+        /* Returns whether any things was updated or not, if something was 
+           updated it will display to the user that the operation was done 
+           successfully */
+        return returnStr;
     }
     
     // Removes the Request at the give pos
@@ -197,25 +244,26 @@ public class RequestManager {
         return DB.length > 0; // Returns whether it was found (> 0/true) or not
     }
     
-    /* Checks if the given ISBN has already been requested and if so finds it's
-       pos in the array */
-    private int checkRequested(String ISBN) {
-        // Variables
-        int pos = -1;
-        String empty[] = new String[0];
-        String fields[] = {"RequestID", "RequestISBN"};
+    // Find the pos of the given ISBN in requestArr; -1 means not found
+    public int findRequestISBNPos(String ISBN) {
+        // Makes sure that ISBN isn't empty
+        if (ISBN == null) return -1;
+        if (ISBN.isBlank()) return -1;
         
-        // Searches for the ISBN
-        String DB[][] = main.DatabaseManager.select("tblRequests"
-                , fields, 0, false, empty, ""
-                , empty, "WHERE RequestISBN=" + ISBN);
-        
-        if (DB.length == 1) { // Checks if the ISBN exists
-            int ID = Integer.parseInt(DB[0][0]); // Saves the found ID
-            pos = findRequestIDPos(ID); // Finds the position of said ID
+        // Checks whether a Request has used it (Iterates through each Request)
+        for (int i = 0; i < numberRequests; i++) {
+            // Gets current Request's ISBN to compare
+            String data = requestArr[i].getISBN();
+            
+            /* Checks if it equals to the given ISBN and if so returns this 
+               Request's position */
+            if (data.equalsIgnoreCase(ISBN)) {
+                return i;
+            }
         }
         
-        return pos;
+        // If no Requests were found with the matching ISBN returns -1
+        return -1;
     }
     
     // Save the array to the database
