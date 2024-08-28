@@ -6,6 +6,7 @@ import static main.Utilities.genreArr;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
 import static main.Utilities.lengthChecker;
+import static main.Utilities.requestManager;
 import static main.Utilities.violationChecker;
 
 /**
@@ -97,6 +98,11 @@ public class BookManager {
         if (!obj.BookManager.ISBNChecker(ISBN)) return "ISBN";
         if (!obj.BookManager.genreChecker(genre)) return "Genre";
         
+        /* Checks if there are is a request with the ISBN of the book being 
+           added, if there is then it will set the request's ownership status 
+           to owned */
+        requestManager.updateOwnership(ISBN, true);
+        
         // Adds the new entry
         temp[numberBooks] = new Book(bookID, ISBN, cOT, title, author, genre
                 , status);
@@ -174,11 +180,38 @@ public class BookManager {
             currBook.setCheckOutTimes(checkOutTimes);
         }
         
+        // Gets the original ISBN of the book
+        String oldISBN = currBook.getISBN();
+        
+        // Gets whether the ISBN was edited
+        boolean ISBNChanged = !oldISBN.equals(ISBN);
+        
+        /* If the ISBN was edited then it will set the book's ISBN to the new 
+           ISBN and then check if there is a request with the edited ISBN, if 
+           there is then it will set the request's ownership status to owned */
+        if (ISBNChanged) {
+            currBook.setISBN(ISBN); // Updates book's ISBN
+            
+            // Update ownership and run request checkes
+            requestManager.updateOwnership(ISBN, true);
+        }
+        
         // Checks if the genre was updated and if so updates it in the book
         if (!currBook.getGenre().equals(genre)) currBook.setGenre(genre);
         
         bookArr[pos] = currBook; // Saves the updated book back into the array
         saveBooks(); // Saves the array to the database
+        
+        /* Checks if the ISBN was updated and if there is another book with the 
+           given ISBN (that's why it's after the database update) and if it was
+           updated and there isn't another book with the ISBN it will check if
+           there is a request with the old ISBN and if there is then it will set
+           the request to not owned as because of the update and lack of any 
+           other book with the ISBN that ISBN is no longer owned */
+        if (ISBNChanged && findBookISBNPos(oldISBN) == -1) {
+            requestManager.updateOwnership(oldISBN, false);
+        }
+        
         return "Successful"; // Returns that the operation was successful
     }
  
@@ -187,6 +220,17 @@ public class BookManager {
         // Checks if the position given is valid, if not returns from the method
         if (pos >= numberBooks || pos < 0) {
             return;
+        }
+        
+        // Gets the ISBN of the book being removed
+        String ISBN = bookArr[pos].getISBN();
+        
+        /* Checks if there are no other books with the removed book's ISBN & if
+           there is a request with the ISBN of the book being removed, if there 
+           is no other book with the ISBN and there is a request with the ISBN
+           then it will set the request's ownership status to not owned */
+        if (findBookISBNPos(ISBN) == -1) {
+            requestManager.updateOwnership(ISBN, false);
         }
         
         numberBooks--; // Update to reflect removal
@@ -267,6 +311,20 @@ public class BookManager {
                 return i;
             }
         }
+        return -1;
+    }
+    
+    // Finds the position in the database of the first book with the given ISBN
+    public int findBookISBNPos(String ISBN) {
+        // Searches each book in the array for the ISBN & returns pos if found
+        for (int i = 0; i < numberBooks; i++) {
+            String data = bookArr[i].getISBN(); // Get curr book ISBN
+            if (data.equals(ISBN)) { // Check if equal to given ISBN
+                return i; // If is returns position of curr book
+            }
+        }
+        
+        // Returns -1 if no book was found with the given ISBN
         return -1;
     }
     

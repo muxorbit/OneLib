@@ -179,6 +179,20 @@ public class RequestManager {
         saveRequests(); // Saves changes to database
     }
     
+    /* Checks if there is a request with the given ISBN and if there is then it
+       sets whether it is owned or not to the given ownership status and saves 
+       the changes to the database*/
+    public void updateOwnership(String ISBN, boolean ownershipStatus) {
+        /* Checks if there is an request with the given ISBN, if not returns
+           from method */
+        int pos = findRequestISBNPos(ISBN);
+        if (pos == -1) return;
+        
+        // Sets the requests ownership status
+        requestArr[pos].setRequestOwned(ownershipStatus);
+        saveRequests(); // Saves the changes to the database
+    }
+    
     // Searches all Requests for the given query
     public Request [] searchRequests(String query) {
         // Creates temp array with max possible requests returned
