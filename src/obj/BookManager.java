@@ -273,9 +273,6 @@ public class BookManager {
     /* Gets the data from the given book and formats it into a readable string
        that can be returned to the user later on */
     public static String buildBookListEntry(Book currBook) {
-        // Prepares string that data will be returned in
-        String bookListEntry;
-        
         // Gets the data from the book and stores it
         String title = currBook.getTitle();
         String author = currBook.getAuthor();
@@ -285,8 +282,8 @@ public class BookManager {
         String checkOutTimes = "" + currBook.getCheckOutTimes();
         
         // Formats that data into a readable string
-        bookListEntry = title + " - " + author + " - " + bookID + " - " + ISBN
-                + " - " + genre + " - " + checkOutTimes + " - ";
+        String bookListEntry = title + " - " + author + " - " + bookID + " - " 
+                + ISBN + " - " + genre + " - " + checkOutTimes + " - ";
             
         /* Converts the books status from true/false to In/Out & adds it to the
            string that will be returned */

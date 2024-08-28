@@ -1,8 +1,11 @@
 package librarian;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JOptionPane;
+import static librarian.RequestBE.*;
 
 /**
  *
@@ -11,6 +14,8 @@ import javax.imageio.ImageIO;
 public class RequestsUI extends javax.swing.JFrame {
 
     private String username;
+    private String [] requestList;
+    private String ISBNSelected = "";
     
     /**
      * Creates new form ViewRequestsUI
@@ -21,7 +26,8 @@ public class RequestsUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
@@ -30,17 +36,9 @@ public class RequestsUI extends javax.swing.JFrame {
     
     // Another constructor to be able to pass the username along to this UI
     public RequestsUI(String username) {
-        initComponents();
-        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
+        this();
         this.username = username;
-        
-        // Sets icon
-        try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
-            }
-        catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
-        }
+        updateRequestListUI();
     }
 
     /**
@@ -84,6 +82,11 @@ public class RequestsUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -97,6 +100,11 @@ public class RequestsUI extends javax.swing.JFrame {
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
         HelpBtn.setToolTipText("Opens a help idialog");
+        HelpBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                HelpBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -197,6 +205,11 @@ public class RequestsUI extends javax.swing.JFrame {
         });
         RequestsList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         RequestsList.setToolTipText("List of requests at the library - select one to either add, edit or remove it");
+        RequestsList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
+                RequestsListValueChanged(evt);
+            }
+        });
         RequestsScrPn.setViewportView(RequestsList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -213,6 +226,75 @@ public class RequestsUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        // Goes back to LibrarianUI
+        LibrarianUI librarianUI = new LibrarianUI(username);
+        librarianUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_backBtnActionPerformed
+
+    private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
+        // Shows a help message
+        JOptionPane.showMessageDialog(rootPane, "- Click on the "
+                + "\"Back\" button to go back to the previous page.\n- Click on"
+                + " the \'Add Request\" button to open a dialog box where\nyou "
+                + "can enter the request's ISBN and add that ISBN as a\nrequest"
+                + " into the database of requests.\n- Click on the \"Edit\\"
+                + "Remove Request\" buttons to edit\\remove\nthe selected "
+                + "request via a dialog message box.\n- Press the \"Reset\" "
+                + "button to open a confirmation dialog box\nand if confirmed "
+                + "it will delete all of the requests in the database.\n- Type "
+                + "text into the search bar (bar next to the \"Search\" button)"
+                + "\nand then click the \"Search\" button to search the list "
+                + "of requests\nfor that text.\n- Click any line in the list of"
+                + " requests to select that request, so\nthat it can be edited "
+                + "or removed using those buttons.\n- The list of requests is "
+                + "listed in the format: ISBN - No. of\nrequests - Whether it "
+                + "is owned or not"
+                , "OneLib - Help - View Requests page"
+                , JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_HelpBtnActionPerformed
+
+    private void RequestsListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_RequestsListValueChanged
+         // Gets which Request was selected (it's ISBN)
+        String selected = RequestsList.getSelectedValue();
+        ISBNSelected = getSelectedISBN(selected);
+        
+        /* Checks if a Request was indeed selected by seeing if the ISBNSelected
+           variable isn't black & if so enables the req btns */
+        if (!ISBNSelected.isBlank()) updateBtns(true);
+    }//GEN-LAST:event_RequestsListValueChanged
+
+    // Getse & updates the list of Requests
+    private void updateRequestListUI() {
+        this.requestList = updateRequestList(); // Gets the new list
+        RequestsList.setListData(requestList); // Updates UI to show it
+        
+        // Disables buttons (cause list updated will have been deselected)
+        updateBtns(false); 
+        
+        // Resets the selected ISBN variable to show that not ISBN is selected
+        ISBNSelected = ""; 
+    }
+    
+    /* Updates the edit and remove buttons (enables & disables them and sets 
+       their colours) */
+    private void updateBtns(boolean enabled) {
+        // Prepares the colour variables (for the text)
+        // Default colour if disabled
+        Color textColor = new Color(187,187,187); 
+        // White if enabled
+        if (enabled) textColor = new Color(225,225,225);
+        
+        // Updates the edit button
+        EditRequestBtn.setEnabled(enabled);
+        EditRequestBtn.setForeground(textColor);
+        
+        // Updates the remove button
+        RemoveRequestBtn.setEnabled(enabled);
+        RemoveRequestBtn.setForeground(textColor);
+    }
+    
     /**
      * @param args the command line arguments
      */

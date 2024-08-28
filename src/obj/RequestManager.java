@@ -28,7 +28,7 @@ public class RequestManager {
         // Saves each row in the table into a new Request in requestArr
         for (int i = 0; i < DB.length; i++) {
             int requestID = Integer.parseInt(DB[i][0]);
-            int ISBN = Integer.parseInt(DB[i][1]);
+            String ISBN = DB[i][1];
             boolean owned = Boolean.parseBoolean(DB[i][2]);
             int requestAmount = Integer.parseInt(DB[i][3]);
             
@@ -68,15 +68,21 @@ public class RequestManager {
     
     /* Adds a new Request with the given ID & ISBN, while the method gets the
        other variables */
-    public void addRequest(int ID, int ISBN) {
+    public String addRequest(int ID, String ISBN) {
+        /* Checks if the given ISBN is a valid ISBN, if not returns that it 
+           isn't valid */
+        if (!BookManager.ISBNChecker(ISBN)) return "Invalid";
+        
+        /* Checks if the Request has already been requested, if so increments 
+           the request amount of that request */
         if (checkRequested(ISBN) != -1) {
             requestArr[checkRequested(ISBN)].requestAgain();
             saveRequests();
-            return;
+            return "Successful";
         }
         
         // If the ID already exists it doesn't add it
-        if (findRequestIDPos(ID) != -1) return;
+        if (findRequestIDPos(ID) != -1) return "Invalid";
         
         // Creates temp bigger array (so can add another entry to the array)
         Request temp [] = new Request[numberRequests + 1];
@@ -91,6 +97,9 @@ public class RequestManager {
         
         requestArr = temp; // Saves temporary array into the normal array
         saveRequests();
+        
+        // Returns that the operation was done successfully
+        return "Successful";
     }
     
     // Removes the Request at the give pos
@@ -166,7 +175,7 @@ public class RequestManager {
     }
     
     // Checks if the given ISBN is already in the collection of books
-    private boolean checkOwned(int ISBN) {
+    private boolean checkOwned(String ISBN) {
         // Variables
         String empty[] = new String[0];
         String fields[] = {"bookISBN"};
@@ -181,7 +190,7 @@ public class RequestManager {
     
     /* Checks if the given ISBN has already been requested and if so finds it's
        pos in the array */
-    private int checkRequested(int ISBN) {
+    private int checkRequested(String ISBN) {
         // Variables
         int pos = -1;
         String empty[] = new String[0];

@@ -8,11 +8,12 @@ package obj;
 
 public class Request {
     // Variables
-    private int requestID, ISBN, requestAmount;
+    private int requestID, requestAmount;
+    private String ISBN;
     private boolean requestOwned;
 
     // Constructor
-    public Request(int ID, int ISBN, int requestAmount, boolean requestOwned) {
+    public Request(int ID, String ISBN, int requestAmount, boolean requestOwned) {
         this.requestID = ID;
         this.ISBN = ISBN;
         this.requestAmount = requestAmount;
@@ -24,7 +25,7 @@ public class Request {
         return requestID;
     }
 
-    public int getISBN() {
+    public String getISBN() {
         return ISBN;
     }
 
@@ -41,7 +42,7 @@ public class Request {
         this.requestID = requestID;
     }
 
-    public void setISBN(int ISBN) {
+    public void setISBN(String ISBN) {
         this.ISBN = ISBN;
     }
 
