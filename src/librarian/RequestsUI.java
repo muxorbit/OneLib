@@ -10,6 +10,7 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import static librarian.RequestBE.*;
+import static main.Utilities.requestManager;
 
 /**
  *
@@ -166,6 +167,11 @@ public class RequestsUI extends javax.swing.JFrame {
         ResetRequestsBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetRequestsBtn.setText("Reset");
         ResetRequestsBtn.setToolTipText("Opens up a confirmation dialog before deleting all the requests");
+        ResetRequestsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ResetRequestsBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 2;
@@ -297,6 +303,29 @@ public class RequestsUI extends javax.swing.JFrame {
         // Creates a new Request with the information from the user's input
         messageSender(addRequest(ISBNField, requestAmountField));
     }//GEN-LAST:event_AddRequestBtnActionPerformed
+
+    private void ResetRequestsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetRequestsBtnActionPerformed
+        // Prepares the message text for the confirmation dialog
+        String message = "Are you sure you want to delete all of the Requests?";
+        
+        /* Shows the user the confirmation dialog message and stores what the 
+           user pressed */
+        int confirmResult = JOptionPane.showConfirmDialog(
+                rootPane, message, "Reset confirmation"
+                , JOptionPane.YES_NO_OPTION
+                , JOptionPane.WARNING_MESSAGE);
+        
+        /* If yes was selected will run the method to delete all the Requests 
+           and displays a message to say that it was done successfully */
+        if (confirmResult == JOptionPane.YES_OPTION) {
+            requestManager.resetRequests(); // Deletes all of the Requests
+            updateRequestListUI(); // Updates the list of Requests
+            
+            /* Displays a msg to the user to show that it was done succesfully 
+               via the global method for sending messages */
+            messageSender("Successful");
+        }
+    }//GEN-LAST:event_ResetRequestsBtnActionPerformed
     
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 

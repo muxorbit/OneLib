@@ -122,7 +122,15 @@ public class RequestManager {
         
         // Saves the temporary array to the new array
         requestArr = requestArrTemp;
+        numberRequests--;
         saveRequests();
+    }
+    
+    // Deletes all of the Requests in the array & then saves it to the database
+    public void resetRequests() {
+        requestArr = new Request[0]; // Deletes all in the array
+        numberRequests = 0; // Resets count of requests back to 0
+        saveRequests(); // Saves changes to database
     }
     
     // Searches all Requests for the given query
@@ -214,6 +222,11 @@ public class RequestManager {
     private void saveRequests() {
         // Deletes all current entries
         main.DatabaseManager.delete("tblRequests", "");
+        
+        /* Checks if there are any requests to save, if not returns from method
+           Runs this check as otherwise will error out as it will try to get the
+           data from entry 0 from an array with no entries */
+        if (numberRequests == 0) return;
         
         // Saves each entry in the array
         for (int i = 0; i < numberRequests; i++) {
