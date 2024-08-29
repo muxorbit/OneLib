@@ -323,6 +323,11 @@ public class UserManager {
         return -1;
     }
     
+    public int findMemberUsernameID(String username) {
+        int pos = findMemberUnamePos(username);
+        return memberArr[pos].getMemberID();
+    }
+    
     // Finds the position of the given memberID; -1 means it wan't found
     public int findMemberIDPos(int ID) {
         for (int i = 0; i < numberMembers; i++) {

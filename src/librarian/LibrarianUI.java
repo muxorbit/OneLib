@@ -410,7 +410,7 @@ public class LibrarianUI extends javax.swing.JFrame {
 
     private void NotificationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotificationBtnActionPerformed
         // Clears all the notifications
-        String temp []= {"No notifications"};
+        String temp [] = {"No notifications"};
         notifications = temp;
         
         // Displays the change to the user

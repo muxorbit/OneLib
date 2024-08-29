@@ -15,35 +15,27 @@ import javax.swing.JOptionPane;
  */
 public class ManageBooksUI extends javax.swing.JFrame {
 
-    MemberUI memberUI = new MemberUI();
+    private String username;
     /**
      * Creates new form ManageBooksUI
      */
-    public ManageBooksUI(MemberUI temp) {
-        initComponents();
-        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
-        memberUI = temp;
-        
-        // Sets icon
-        try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
-            }
-        catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
-        }
-    }
-    
     public ManageBooksUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(0, 0, 0));
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
+    }
+    
+    public ManageBooksUI(String username) {
+        this();
+        this.username = username;
     }
 
     /**
@@ -219,6 +211,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        MemberUI memberUI = new MemberUI(username);
         memberUI.setVisible(true);
         this.dispose(); // Perma close
     }//GEN-LAST:event_backBtnActionPerformed

@@ -19,22 +19,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
      * Creates new form StatsAndHistoryUI
      */
     
-    MemberUI memberUI = new MemberUI();
-    
-    public StatsAndHistoryUI(MemberUI temp) {
-        initComponents();
-        // Sets background to black
-        getContentPane().setBackground(new java.awt.Color(0, 0, 0));
-        memberUI = temp;
-        
-        // Sets icon
-        try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
-            }
-        catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
-        }
-    }
+    private String username;
     
     public StatsAndHistoryUI() {
         initComponents();
@@ -43,11 +28,17 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
+    }
+    
+    public StatsAndHistoryUI(String username) {
+        this();
+        this.username = username;
     }
 
     /**
@@ -294,6 +285,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+        MemberUI memberUI = new MemberUI(username);
         memberUI.setVisible(true);
         this.dispose(); // Perma close
     }//GEN-LAST:event_backBtnActionPerformed

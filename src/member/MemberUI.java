@@ -4,11 +4,13 @@
  */
 package member;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 import javax.imageio.ImageIO;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import static member.MemberBE.updateNotifications;
 
 /**
  *
@@ -16,6 +18,9 @@ import javax.swing.JOptionPane;
  */
 public class MemberUI extends javax.swing.JFrame {
 
+    private String username;
+    private String [] notifications;
+    
     /**
      * Creates new form MemberUI
      */
@@ -25,11 +30,22 @@ public class MemberUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
+                    + "Logo.png")));
             }
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
+    }
+    
+    /* Another constructor ot be able to pass the username along to this UI
+       Calls the other constructor to prervent the duplication of code */
+    public MemberUI(String username) {
+        this();
+        this.username = username;
+        
+        // Gets the notifications for the user and displays them
+        setNotifications(updateNotifications(username));
     }
 
     /**
@@ -137,6 +153,11 @@ public class MemberUI extends javax.swing.JFrame {
         SignOutBtn.setText("Sign out");
         SignOutBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         SignOutBtn.setPreferredSize(new java.awt.Dimension(74, 30));
+        SignOutBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SignOutBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -207,6 +228,11 @@ public class MemberUI extends javax.swing.JFrame {
         NotificationBtn.setText("Clear");
         NotificationBtn.setToolTipText("When pressed clears the selected notification");
         NotificationBtn.setEnabled(false);
+        NotificationBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NotificationBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 2;
@@ -217,9 +243,10 @@ public class MemberUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ManageBooksBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageBooksBtnActionPerformed
-        ManageBooksUI manageBooksUI = new ManageBooksUI(this);
-        manageBooksUI.setVisible(true);
-        this.setVisible(false); // Temp close
+        // Creates new page
+        ManageBooksUI manageBooksUI = new ManageBooksUI(username);
+        manageBooksUI.setVisible(true); // Shows new page
+        this.dispose(); // Closes this apge
     }//GEN-LAST:event_ManageBooksBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
@@ -231,24 +258,68 @@ public class MemberUI extends javax.swing.JFrame {
                 + "History\" button goes to a page where you can\nview or clear "
                 + "all of your statistics and previous history entries.\n - "
                 + "The \"Sign Out\" button signs out of your account and\n"
-                + "returns to the login page.\n-- The notifications pane will "
-                + "show any important messages such as\nbooks that need to be"
-                + "checked in and the \"Clear\" button will clear all of them",
+                + "returns to the login page.\n- The notifications pane will "
+                + "show any important messages such as\nbooks that are overdue"
+                + "(14+ days since check out) and the \"Clear\"\nbutton will "
+                + "clear all of them",
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void ManageAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageAccountBtnActionPerformed
-        ManageAccountUI manageAccountUI = new ManageAccountUI(this);
+        ManageAccountUI manageAccountUI = new ManageAccountUI(username);
         manageAccountUI.setVisible(true);
-        this.setVisible(false); // Temp close
+        this.dispose();
     }//GEN-LAST:event_ManageAccountBtnActionPerformed
 
     private void StatsHistoryBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StatsHistoryBtnActionPerformed
-        StatsAndHistoryUI statsAndHistoryUI = new StatsAndHistoryUI(this);
+        StatsAndHistoryUI statsAndHistoryUI = new StatsAndHistoryUI(username);
         statsAndHistoryUI.setVisible(true);
-        this.setVisible(false); // Temp close
+        this.dispose();
     }//GEN-LAST:event_StatsHistoryBtnActionPerformed
 
+    private void SignOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignOutBtnActionPerformed
+        main.LoginUI loginUI = new main.LoginUI();
+        loginUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_SignOutBtnActionPerformed
+
+    private void NotificationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NotificationBtnActionPerformed
+        String temp [] = {"No notifications"};
+        setNotifications(temp);
+    }//GEN-LAST:event_NotificationBtnActionPerformed
+
+    /* Sets the notifications displayed to the user to the given stirng array 
+       and updates the clear button to match whether there are notifications or 
+       not*/
+    private void setNotifications(String passedNotifications[]) {
+        // Sets the notification array to the given string
+        this.notifications = passedNotifications;
+        
+        // Displays the notification array to the user
+        NotificationList.setListData(notifications);
+        
+        /* Checks whether there are any notifications enables/disables the
+           button accordingly */
+        if (!notifications[0].equals("No notifications")) {
+            updateBtn(true); // Enables if are
+        } else {
+            updateBtn(false); // Disables if aren't
+        }
+    }
+    
+    // Updates the clear button (enables & disables it and sets its colours)
+    private void updateBtn(boolean enabled) {
+        // Prepares the colour variables (for the text)
+        // Default colour if disabled
+        Color textColor = new Color(187,187,187); 
+        // White if enabled
+        if (enabled) textColor = new Color(225,225,225);
+        
+        // Updates the edit button
+        NotificationBtn.setEnabled(enabled);
+        NotificationBtn.setForeground(textColor);
+    }
+    
     /**
      * @param args the command line arguments
      */

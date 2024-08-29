@@ -283,7 +283,7 @@ public class LoginUI extends javax.swing.JFrame {
     private void accountHandler(String result, String username) {
         switch (result) {
             case "Member" :
-                MemberUI memberUI = new MemberUI();
+                MemberUI memberUI = new MemberUI(username);
                 memberUI.setVisible(true);
                 this.dispose();
                 break;
