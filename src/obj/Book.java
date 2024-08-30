@@ -1,5 +1,7 @@
 package obj;
 
+import static main.Utilities.getDueDate;
+
 /**
  *
  * @author Djkcool
@@ -84,6 +86,7 @@ public class Book {
 
     @Override
     public String toString() {
+        // Converts the status in true/false to in/out via if statement
         if (status) {
             return bookID + "^" + ISBN 
                 + "^" + checkOutTimes + "^" + title + "^" + author + "^" 
@@ -92,6 +95,21 @@ public class Book {
             return bookID + "^" + ISBN 
                 + "^" + checkOutTimes + "^" + title + "^" + author + "^" 
                 + genre + "^Out";
+        }
+    }
+    
+    /* Variant of toString that is used to get the books data so that it can be
+       searched by a member */
+    public String getMemberSearchData(int memberID) {
+        // Converts the status in true/false to in/out via if statement
+        if (status) {
+            return bookID + "^" + ISBN 
+                + "^" + getDueDate(bookID, memberID) + "^" + title + "^"
+                + author + "^" + genre + "^In";
+        } else {
+            return bookID + "^" + ISBN 
+                + "^" + getDueDate(bookID, memberID) + "^" + title + "^"
+                + author + "^" + genre + "^Out";
         }
     }
     

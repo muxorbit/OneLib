@@ -72,12 +72,14 @@ public class ManageBooks {
         return ID; // Returns said ID
     }
     
-     /* Searches for the given query, formats the books that 
-       were found into a string array that can be displayed as a list to the 
-       user */
+     /* Searches for the given query, formats the books that were found into a
+        string array that can be displayed as a list to the user */
     public static String [] searchBooks(String query, String username) {
+        // Gets the memberID of the given username
+        int memberID = userManager.findMemberUsernameID(username);
+        
         // Searches for query and loads into array
-        Book booksFound [] = bookManager.searchBook(query);
+        Book booksFound [] = bookManager.searchBook(query, memberID);
         
         // Prepares array for the string data to be loaded into
         String bookList [] = new String[booksFound.length];
@@ -86,8 +88,7 @@ public class ManageBooks {
            formats it then puts it in the array to be returned */
         for (int i = 0; i < bookList.length; i++) {
             Book currBook = booksFound[i];
-            bookList[i] = buildBookListEntry(currBook
-                    , userManager.findMemberUsernameID(username));
+            bookList[i] = buildBookListEntry(currBook, memberID);
         }
         
         /* If there are no books it will change the array so that it will 

@@ -10,6 +10,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static main.Utilities.bookManager;
+import static main.Utilities.checkQuery;
 import static member.ManageBooks.*;
 import static main.Utilities.messageSender;
 
@@ -59,7 +60,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
-        SearchboxTxtF = new javax.swing.JTextField();
+        SearchBarTxtf = new javax.swing.JTextField();
         SearchBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         RequestBookBtn = new javax.swing.JButton();
@@ -72,7 +73,6 @@ public class ManageBooksUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
         setMinimumSize(new java.awt.Dimension(500, 119));
-        setPreferredSize(new java.awt.Dimension(500, 403));
         setSize(new java.awt.Dimension(500, 400));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
@@ -87,10 +87,10 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
 
-        SearchboxTxtF.setBackground(new java.awt.Color(50, 50, 50));
-        SearchboxTxtF.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        SearchboxTxtF.setForeground(new java.awt.Color(225, 225, 225));
-        SearchboxTxtF.setToolTipText("Search bar - Type in here to search the books");
+        SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBarTxtf.setToolTipText("Search bar - Type in here to search the books");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -98,13 +98,18 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
-        getContentPane().add(SearchboxTxtF, gridBagConstraints);
+        getContentPane().add(SearchBarTxtf, gridBagConstraints);
 
         SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
         SearchBtn.setToolTipText("Click here to search books");
+        SearchBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SearchBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -298,6 +303,25 @@ public class ManageBooksUI extends javax.swing.JFrame {
         updateBooksListUI(); // Updates the list of books to show change
     }//GEN-LAST:event_checkOutBtnActionPerformed
 
+    private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
+        // Prepares variables
+        String query = SearchBarTxtf.getText();
+        String checkedQueryMsg = checkQuery(query);
+        
+        /* Checks whether it was a valid query, if so searches for it & updates
+           the ui, if not sends a message saying why */
+        if (checkedQueryMsg.equals("Valid")) {
+            this.bookList = searchBooks(query, username); // Searches
+            booksList.setListData(bookList); // Updates the UI to show it
+            
+            // Disables button as list reloaded, so selection deselected
+            IDSelected = -1;
+            updateBtns();
+        } else {
+            messageSender(checkedQueryMsg, rootPane);
+        }
+    }//GEN-LAST:event_SearchBtnActionPerformed
+
     // Gets & updates the list of books
     private void updateBooksListUI() {
         this.bookList = updateBookList(username); // Gets the new list
@@ -382,8 +406,8 @@ public class ManageBooksUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton HelpBtn;
     private javax.swing.JButton RequestBookBtn;
+    private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
-    private javax.swing.JTextField SearchboxTxtF;
     private javax.swing.JLabel TitleLbl;
     private javax.swing.JButton backBtn;
     private javax.swing.JList<String> booksList;

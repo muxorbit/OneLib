@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import main.DatabaseManager;
 import static main.Utilities.genreArr;
+import static main.Utilities.getDueDate;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
 import static main.Utilities.lengthChecker;
@@ -287,16 +288,24 @@ public class BookManager {
     }
     
     // Searchs all the Books for the given query
-    public Book[] searchBook(String query) {
+    public Book[] searchBook(String query, int memberID) {
         // Creates temp array with max pos books returned
         Book[] temp = new Book[numberBooks];
         int tempNumBooks = 0; // Counts how many books have been found
         
         // Searches for the data
         for (int i = 0; i < numberBooks; i++) {
-            /* Converts data to a lower case string so that it can be compared
-               regardles of case */
-            String data = bookArr[i].toString().toLowerCase();
+            /* Checks if the search is being done by a member (will have a valid
+               memberID (not -1) and then gets search data according to what 
+               data that user type has (memberSearchData for members, toString 
+               for librarians) ;Converts data to a lower case string so that it
+               can be compared regardles of case */
+            String data; // Stored outside so can be accessed later
+            if (memberID != -1)  {
+                data = bookArr[i].getMemberSearchData(memberID).toLowerCase();
+            } else {
+                data = bookArr[i].toString().toLowerCase();
+            }
             
             // Checks if the query contains the forbidden char & return if so
             if (query.contains("^")) return null;
@@ -385,37 +394,12 @@ public class BookManager {
         if (userManager.findMemberIDPos(memberID) == -1) {
             bookListEntry += checkOutTimes + " - ";
         } else {
-            /* Gets the check out date of any history entries that are for this
-               book, member and are checked out (should never return more than 1
-               date) */
-            String empty[] = {};
-            String fields[] = {"CheckOutDate"};
-            String DB[][] = main.DatabaseManager.select("tblHistory", fields,
-                    0, false, empty, "", empty
-                    , "WHERE BookStatus = false AND BookID=" + bookID + " AND "
-                            + "MemberID=" + memberID);
+            // Gets the due date of the book
+            String dueDate = getDueDate(Integer.parseInt(bookID)
+                    , memberID);
             
-            /* Makes sure that the array of dates returned isn't empty & if so
-               converts the string of the date to an actual date and then adds 
-               14 days to that to get the due date and then converts it to a
-               string of a date (instead of a date with time) and then adds it 
-               to the string that will be returned */
-            if (DB != null) {
-                if (DB.length != 0) {
-                    // Conv from string to date
-                    DateTimeFormatter dtf = DateTimeFormatter.ofPattern(
-                            "yyyy-MM-dd HH:mm:ss.SSSSSS");
-                    
-                    LocalDateTime checkOutDate = LocalDateTime.parse(DB[0][0]
-                            , dtf);
-                    
-                    // Get due date
-                    LocalDateTime dueDate = checkOutDate.plusDays(14);
-                    
-                    // Add to string
-                    bookListEntry += dueDate + " - ";
-                }
-            }
+            // Checks if a due date was returned, if so adds it to the entry
+            if (!dueDate.isBlank()) bookListEntry += dueDate + " - ";
         }
         
             

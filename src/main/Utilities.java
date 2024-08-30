@@ -1,5 +1,7 @@
 package main;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import javax.swing.JOptionPane;
 import javax.swing.JRootPane;
@@ -137,6 +139,42 @@ public class Utilities {
         
         sc.close(); // Closes the scanner as done with it
         return returnArr; // Returns the proper array
+    }
+    
+    /* Gets the due date of the history entry with the given bookID, memberID
+       and is checked out */
+    public static String getDueDate(int bookID, int memberID) {
+        /* Gets the check out date of any history entries that are for the
+           given bookID, memberID and are checked out (should never return more
+           than 1 date) */
+        String empty[] = {};
+        String fields[] = {"CheckOutDate"};
+        String DB[][] = main.DatabaseManager.select("tblHistory", fields
+                ,0, false, empty, "", empty
+                , "WHERE BookStatus = false AND BookID=" + bookID + " AND "
+                + "MemberID=" + memberID);
+            
+        /* Makes sure that the array of dates returned isn't empty & if so
+           converts the string of the date to an actual date and then adds 
+           14 days to that to get the due date and then converts it to a
+           string of a date (instead of a date with time) and then returns it;
+           returns an empty string if the array is empty */
+        if (DB != null) {
+            if (DB.length != 0) {
+                // Conv from string to date
+                DateTimeFormatter dtf = DateTimeFormatter.ofPattern(
+                        "yyyy-MM-dd HH:mm:ss.SSSSSS");
+                    
+                LocalDateTime checkOutDate = LocalDateTime.parse(DB[0][0]
+                        , dtf);
+                    
+                // Get due date
+                LocalDateTime dueDate = checkOutDate.plusDays(14);
+                    
+                // Add to string
+                return dueDate + "";
+            } else return "";
+        } else return "";
     }
     
     /* Sends a message to the user using the rootPane of the UI that calls this 

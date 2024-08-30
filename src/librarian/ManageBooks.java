@@ -142,7 +142,7 @@ public class ManageBooks {
        user */
     public static String [] searchBooks(String query) {
         // Searches for query and loads into array
-        Book booksFound [] = bookManager.searchBook(query);
+        Book booksFound [] = bookManager.searchBook(query, -1);
         
         // Prepares array for the string data to be loaded into
         String bookList [] = new String[booksFound.length];
