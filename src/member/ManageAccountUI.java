@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import static main.Utilities.userManager;
 
 /**
  *
@@ -378,7 +379,35 @@ public class ManageAccountUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void DeleteAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteAccBtnActionPerformed
-        // TODO add your handling code here:
+        // Prepares the message text for the confirmation dialog
+        String message = "Are you sure you want to delete your account?\nIt " 
+                + "cannot be undone!";
+        
+        /* Shows the user the confirmation dialog message and stores what the 
+           user pressed */
+        int confirmResult = JOptionPane.showConfirmDialog(
+                rootPane, message, "Removal confirmation"
+                , JOptionPane.YES_NO_OPTION
+                , JOptionPane.WARNING_MESSAGE);
+        
+        /* If yes was selected will run the method to delete the Member's
+           account and sends a message a to tell the Member that the operation
+           was successful */
+        if (confirmResult == JOptionPane.YES_OPTION) {
+            // Removes the Member's account
+            userManager.removeMember(
+                userManager.findMemberUnamePos(username));
+            
+            /* Displays a msg to the user to show that it was done succesfully 
+               via the global method for sending messages, has to be sent before
+               logging out as logging out kills this process */
+            main.Utilities.messageSender("Successful", rootPane);
+            
+            // Logs out
+            main.LoginUI loginUI = new main.LoginUI();
+            loginUI.setVisible(true);
+            this.dispose();
+        }
     }//GEN-LAST:event_DeleteAccBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed

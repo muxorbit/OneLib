@@ -346,7 +346,7 @@ public class StatisticsUI extends javax.swing.JFrame {
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void ResetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetBtnActionPerformed
-       // Prepares the message text for the confirmation dialog
+        // Prepares the message text for the confirmation dialog
         String message = "Are you sure you want to reset the statistics (It " 
                 + "will also reset the libraries history)?";
         
