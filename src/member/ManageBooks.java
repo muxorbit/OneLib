@@ -2,12 +2,15 @@ package member;
 
 import java.time.LocalDateTime;
 import java.util.Scanner;
+import javax.swing.JTextField;
 import static main.Utilities.bookManager;
 import static main.Utilities.historyManager;
 import static main.Utilities.userManager;
 import static main.Utilities.CHECKED_IN;
 import static main.Utilities.CHECKED_OUT;
+import static main.Utilities.requestManager;
 import obj.Book;
+import static obj.BookManager.ISBNChecker;
 import static obj.BookManager.buildBookListEntry;
 
 /**
@@ -156,5 +159,20 @@ public class ManageBooks {
         
         // Returns that the operation was done successfully
         return "Successful";
+    }
+    
+    // Requests the given ISBN
+    public static String requestBook(JTextField ISBNField) {
+        // Converts the field to a string
+        String ISBN = ISBNField.getText();
+        
+        // Makes sure it is a valid ISBN
+        if (!ISBNChecker(ISBN)) return "ISBN";
+        
+        /* Runs the method to add a request to the database (using first
+           available requestID, given ISBN, and then it will add 1 request) then
+           returns what the method returns */
+        return requestManager.addRequest(
+                requestManager.findAvailableRequestID(), ISBN, 1);
     }
 }

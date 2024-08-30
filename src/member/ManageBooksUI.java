@@ -9,10 +9,10 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 import static main.Utilities.bookManager;
 import static main.Utilities.checkQuery;
 import static member.ManageBooks.*;
-import static main.Utilities.messageSender;
 
 /**
  *
@@ -39,6 +39,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
+        
+        /* Makes it so that when the user presses the enter button it will press
+           the search button (for convenience); The button's colour is also 
+           darkened in the UI to counteract the brightening from being the 
+           default button*/
+        this.getRootPane().setDefaultButton(SearchBtn);
     }
     
     public ManageBooksUI(String username) {
@@ -100,7 +106,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(SearchBarTxtf, gridBagConstraints);
 
-        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setBackground(new java.awt.Color(18, 18, 18));
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
@@ -138,6 +144,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         RequestBookBtn.setForeground(new java.awt.Color(225, 225, 225));
         RequestBookBtn.setText("Request Book");
         RequestBookBtn.setToolTipText("Click here to input data to request a book");
+        RequestBookBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RequestBookBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 1;
@@ -278,8 +289,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         
         /* Sends a message to the member telling them that the operation was
            done successfully */
-        messageSender("Successful", rootPane);
-        updateBooksListUI(); // Updates the list of books to show change
+        messageSender("Successful");
     }//GEN-LAST:event_checkInBtnActionPerformed
 
     private void checkOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkOutBtnActionPerformed
@@ -299,8 +309,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         
         /* Checks out the selected book and sends a message to the emmber based
            on what the method returns */
-        messageSender(checkOutBook(IDSelected, username), rootPane);
-        updateBooksListUI(); // Updates the list of books to show change
+        messageSender(checkOutBook(IDSelected, username));
     }//GEN-LAST:event_checkOutBtnActionPerformed
 
     private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
@@ -318,10 +327,44 @@ public class ManageBooksUI extends javax.swing.JFrame {
             IDSelected = -1;
             updateBtns();
         } else {
-            messageSender(checkedQueryMsg, rootPane);
+            messageSender(checkedQueryMsg);
         }
     }//GEN-LAST:event_SearchBtnActionPerformed
 
+    private void RequestBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RequestBookBtnActionPerformed
+        // Prepares fields for the message
+        JTextField ISBNField = new JTextField();
+        
+        // Prepares the structure of the message
+        Object[] message = {
+          "Enter the ISBN you want to request:\n(Type in the ISBN of a book "
+                + "already at the\nlibrary to request more copies of that book)"
+                , ISBNField
+        };
+        
+        // Displays the request message
+        JOptionPane.showMessageDialog(rootPane, message
+                , "Request a book", JOptionPane.PLAIN_MESSAGE);
+        
+        /* Runs the method to request a book with the inputed info and sends a
+           message based on what it returns */
+        messageSender(requestBook(ISBNField));
+    }//GEN-LAST:event_RequestBookBtnActionPerformed
+
+    /* Front end method to send a message to the user explaining what happened 
+       after interacting with a dialog message; in the front end as interacts 
+       with the user; intercepts successful message so that it can update the
+       list of books then sends the message using the global message sender*/
+    private void messageSender(String message) {
+        /* Checks if the message returned was that the operation was done 
+           successfully so that it can update the list to reflect the changes */
+        if (message.equals("Successful")) updateBooksListUI();
+        
+        /* Uses the global message sender to send a message relating to the 
+           message returned by the methods */
+        main.Utilities.messageSender(message, rootPane);
+    }
+    
     // Gets & updates the list of books
     private void updateBooksListUI() {
         this.bookList = updateBookList(username); // Gets the new list
