@@ -9,6 +9,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static main.Utilities.userManager;
+import static member.ManageAccount.*;
 
 /**
  *
@@ -20,6 +21,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
      * Creates new form ManageAccountUI
      */
     private String username;
+    private String userData [];
     
     public ManageAccountUI() {
         initComponents();
@@ -39,6 +41,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
     public ManageAccountUI(String username) {
         this();
         this.username = username;
+        setFields();
     }
 
     /**
@@ -169,7 +172,8 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(DOBLbl, gridBagConstraints);
 
-        DOBTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        DOBTxtf.setEditable(false);
+        DOBTxtf.setBackground(new java.awt.Color(30, 30, 30));
         DOBTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         DOBTxtf.setForeground(new java.awt.Color(225, 225, 225));
         DOBTxtf.setText("dd/mm/yyyy");
@@ -186,7 +190,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         DPBSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
         DPBSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         DPBSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
-        DPBSaveBtn.setText("Save");
+        DPBSaveBtn.setText("Edit");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 4;
@@ -215,7 +219,6 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 6;
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 173;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(IDNumberTxtf, gridBagConstraints);
@@ -224,6 +227,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         IDNumberBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         IDNumberBtn.setForeground(new java.awt.Color(225, 225, 225));
         IDNumberBtn.setText("Show");
+        IDNumberBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                IDNumberBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 6;
@@ -415,10 +423,14 @@ public class ManageAccountUI extends javax.swing.JFrame {
                 + "Account\" button opens up a confirmation dialog box\n& "
                 + "asks for your password & then deletes your account.\n- The "
                 + "\"Back\" button goes back to the member's page.\n- The "
-                + "textboxes next to the: full name, date of birth, gender\n& "
-                + "username pieces of text allow you to edit that info "
-                + "\n& then click the save button next to them to update that "
-                + "info.\n- The textbox next to the ID Number text only shows "
+                + "textboxes next to the: full name, gender\n& username pieces "
+                + "of text allow you to edit that info \n& then click the save "
+                + "button next to them to update that info.\n- The text box "
+                + "next to \"Date of Birth\" text is not editable, but rather\n"
+                + "to edit your date of birth, you need to click on the \"Edit"
+                + "\" button next\nto the textbox and then a pop up message "
+                + "dialog will appear\nwhere you can select your date of birth."
+                + "\n- The textbox next to the ID Number text only shows "
                 + "stars\nuntil you press the \"Show\" button then it will "
                 + "show your ID number.\n- To change your password you need to "
                 + "type your old password\ninto the textbox next to the old "
@@ -433,6 +445,29 @@ public class ManageAccountUI extends javax.swing.JFrame {
         this.dispose(); // Perma close
     }//GEN-LAST:event_backBtnActionPerformed
 
+    private void IDNumberBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IDNumberBtnActionPerformed
+        // Checks what action the button says it will do and then does it
+        if (IDNumberBtn.getText().equals("Show")) {
+            IDNumberTxtf.setText(userData[2]);
+            IDNumberBtn.setText("Hide");
+        } else {
+            IDNumberTxtf.setText("*************");
+            IDNumberBtn.setText("Show");
+        }
+    }//GEN-LAST:event_IDNumberBtnActionPerformed
+
+    // Sets the values for the fields from the Member's data
+    private void setFields() {
+        // Gets the user's data and saves it to the array
+        userData = getUserData(username);
+        
+        // Displays the changes to the user
+        FullNameTxtf.setText(userData[0]);
+        DOBTxtf.setText(userData[1]);
+        GenderTxtf.setText(userData[3]);
+        UsernameTxtf.setText(userData[4]);
+    }
+    
     /**
      * @param args the command line arguments
      */
