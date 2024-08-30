@@ -116,4 +116,18 @@ public class ManageBooks {
             return false;
         }
     }
+    
+    // Checks in the book with the given bookID
+    public static void checkInBook(int bookID) {
+        // Gets the position of the history entry with the given bookID
+        int pos = historyManager.findOutBookIDPos(bookID);
+        
+        /* Checks to make sure that there is a history entry with the given ID
+           and that that history entry is checked out */
+        if (pos == -1 && historyManager.getEntry(pos).getBookStatus()) return;
+        
+        // Checks in the entry in the managers/arrays/databases
+        historyManager.checkInEntry(pos);
+        bookManager.checkInBook(bookID);
+    }
 }

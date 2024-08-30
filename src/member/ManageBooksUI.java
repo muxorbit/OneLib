@@ -44,7 +44,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         this.username = username;
         
         // Gets all of the books and displays them to the user
-        updateBookListUI();
+        updateBooksListUI();
     }
 
     /**
@@ -174,6 +174,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         checkInBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         checkInBtn.setText("Check In");
         checkInBtn.setEnabled(false);
+        checkInBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                checkInBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 1;
@@ -243,8 +248,27 @@ public class ManageBooksUI extends javax.swing.JFrame {
         updateBtns();
     }//GEN-LAST:event_booksListValueChanged
 
+    private void checkInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInBtnActionPerformed
+       // Checks if a book is selected, if not disables btns and leaves method
+        if (booksList.isSelectionEmpty()) {
+           IDSelected = -1;
+           updateBtns();
+           return;
+       }
+       
+       /* Checks if the selected book loaned by user, if not disables btns and
+          leaves method */
+       if (!bookLoanedByUser(IDSelected, username)) {
+           updateBtns();
+           return;
+       }
+       
+       checkInBook(IDSelected); // Checks in the selected book
+       updateBooksListUI(); // Updates the list of books to show change
+    }//GEN-LAST:event_checkInBtnActionPerformed
+
     // Gets & updates the list of books
-    private void updateBookListUI() {
+    private void updateBooksListUI() {
         this.bookList = updateBookList(username); // Gets the new list
         booksList.setListData(bookList); // Updates the UI to show it
         

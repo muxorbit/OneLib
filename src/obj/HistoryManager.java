@@ -177,9 +177,10 @@ public class HistoryManager {
         saveHistory(); // Saves the changes to the database
     }
     
-    // Checks in the history entry at the given position
+    // Checks in the history entry at the given position & saves the changes
     public void checkInEntry(int pos) {
-        historyArr[pos].checkInBook();
+        historyArr[pos].checkInBook(); // Checks in
+        saveHistory(); // Saves the changes to the database
     }
     
     // Searchs all the HistoryEntries for the given query

@@ -251,6 +251,22 @@ public class BookManager {
         saveBooks();
     }
     
+    // Checks in the book with the given bookID if it is not already checked in
+    public void checkInBook(int bookID) {
+        // Gets the position of the given bookID
+        int pos = findBookIDPos(bookID);
+        
+        // Checks the ID was found, if not returns from method
+        if (pos == -1) return;
+        
+        /* Checks if the book is checked out, if so checks it in and saves the
+           change to the database */
+        if (!bookArr[pos].getStatus()) {
+            bookArr[pos].setStatus(true); // Checks in
+            saveBooks(); // Saves to DB
+        }
+    }
+    
     /* Resets the number of times every book was taken out, resets to 1 if taken
        out to be able to see who took the book out */
     public void resetCount() {
@@ -301,6 +317,7 @@ public class BookManager {
         while (findBookIDPos(availableID) != -1) {
             availableID++;
         }
+        
         // After finds one that not used it returns it
         return availableID;
     }
@@ -314,6 +331,7 @@ public class BookManager {
                 return i;
             }
         }
+        
         return -1;
     }
     

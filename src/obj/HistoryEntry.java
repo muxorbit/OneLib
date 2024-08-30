@@ -109,18 +109,6 @@ public class HistoryEntry {
         
         // Updates the check in date to that of when the method is run
         checkInDate = LocalDateTime.now();
-        
-        // Converts the date to the correct format for the database
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
-            + " hh:mm:ss a");
-        String locDateStr = dtf.format(checkInDate);
-        
-        // Updating database to reflect changes
-        String changes[] = new String[1];
-        changes[0] = "CheckInDate=#" + locDateStr + "#";
-        String conditions = "WHERE HistoryID=" + historyID;
-        main.DatabaseManager.update("tblHistory", changes, 
-                conditions);
     }
     
 }
