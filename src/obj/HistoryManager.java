@@ -3,6 +3,7 @@ package obj;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
+import static main.Utilities.userManager;
 
 /**
  *
@@ -106,7 +107,10 @@ public class HistoryManager {
         numberEntries++; // Updates numberEntries to include new entry
         
         historyArr = temp; // Saves temporary array into the normal array
-        saveHistory();
+        
+        // Adds the history entry to the member's history entry array
+        userManager.addHistoryEntryToMember(hID, mID);
+        saveHistory(); // Saves the changes
     }
     
     // Adds a new entry that has been checked back in
@@ -121,7 +125,10 @@ public class HistoryManager {
         numberEntries++;
         
         historyArr = temp;
-        saveHistory();
+        
+        // Adds the history entry to the member's history entry array
+        userManager.addHistoryEntryToMember(hID, mID);
+        saveHistory(); // Saves the changes
     }
     
     /* Removes the entry at the given position by shifting it out and then 

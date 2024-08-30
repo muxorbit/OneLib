@@ -209,11 +209,15 @@ public class UserManager {
         saveLibrarians();
     }
     
+    /* Adds the given history of a history entry to the member with the given
+       memberID's array of history entries */
     public void addHistoryEntryToMember(int historyID, int memberID) {
+        // Gets the member's position in the array
         int pos = findMemberIDPos(memberID);
         
+        // Adds a new history entry to it
         memberArr[pos].addMemberHistoryEntry(historyID + "");
-        saveMembers();
+        saveMembers(); // Saves the changes
     }
     
     /* Resets the history for all the members in the array and then saves it to

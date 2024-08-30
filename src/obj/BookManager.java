@@ -264,8 +264,11 @@ public class BookManager {
            updates its status to the new status and saves the change to the
            database */
         if (bookArr[pos].getStatus() != newStatus) {
-            bookArr[pos].setStatus(newStatus); // Updates status
-            saveBooks(); // Saves to DB
+            // Checks if book is being checked in or out and runs accordingly
+            if (!newStatus) bookArr[pos].checkOutBook(); // Checks out book
+            // Updates status (checks in book)
+            else bookArr[pos].setStatus(newStatus); 
+            saveBooks(); // Saves changes
         }
     }
     
