@@ -31,6 +31,10 @@ public class Utilities {
     public static RequestManager requestManager = new RequestManager();
     public static UserManager userManager = new UserManager();
     
+    // Variables relating to when a book is checked in or out
+    public static final boolean CHECKED_IN = true;
+    public static final boolean CHECKED_OUT = false;
+    
     /* Checks whether a given string is an whole number (uses long so both int &
        long are acceptedd */
     public static boolean isWholeNumber(String wholeNumberStr) {
@@ -230,6 +234,15 @@ public class Utilities {
                         , "Error: The selection in the list was invalid! Try "
                                 + "again"
                         , "Error: Invalid Selection"
+                        , errorMessageType);
+                break;
+            case "Limit reached":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: You have reached the maximum number of "
+                                + "books that one user can\nhave checked out at"
+                                + "one point in time (10 books)! Check in a "
+                                + "book before you\ncheck out another book."
+                        , "Error: Limit reached"
                         , errorMessageType);
                 break;
         }

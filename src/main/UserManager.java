@@ -209,6 +209,13 @@ public class UserManager {
         saveLibrarians();
     }
     
+    public void addHistoryEntryToMember(int historyID, int memberID) {
+        int pos = findMemberIDPos(memberID);
+        
+        memberArr[pos].addMemberHistoryEntry(historyID + "");
+        saveMembers();
+    }
+    
     /* Resets the history for all the members in the array and then saves it to
        the database */
     public void resetHistoryAll() {

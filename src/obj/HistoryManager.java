@@ -177,6 +177,29 @@ public class HistoryManager {
         saveHistory(); // Saves the changes to the database
     }
     
+    /* Returns whether the member has reached the limit on the number of books
+       one member can have checked out at one point in time */
+    public boolean memberAllowedToCheckOut(int memberID) {
+        int numBooksCheckedOut = 0;
+        
+        /* Searches all in the array for the member's ID and if it checked out
+           and if both are true it increments the total number of books the
+           member has checked out */
+        for (int i = 0; i < numberEntries; i++) {
+            int data = historyArr[i].getMemberID(); // Gets entry's memberID
+            boolean in = historyArr[i].getBookStatus(); // Gets if book is in
+            
+            // Checks if id's match and if book is out
+            if (data == memberID && !in) {
+               numBooksCheckedOut++; // Inc tot. num of book's member has out
+            }
+        }
+        
+        /* Returns whether the total number of books the member has checked out
+           is below the limit that they can check out (10 books) */
+        return numBooksCheckedOut < 10;
+    }
+
     // Checks in the history entry at the given position & saves the changes
     public void checkInEntry(int pos) {
         historyArr[pos].checkInBook(); // Checks in

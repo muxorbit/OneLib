@@ -94,7 +94,7 @@ public class HistoryEntry {
         /* Checks if the book is checked in or out to output "out"/"in" instead
            of outputing true/false (so that user can't search for true/false) 
            (false = checked out; true = checked in) */
-        if (bookStatus = false) { 
+        if (bookStatus = main.Utilities.CHECKED_OUT) { 
             return historyID + "^" + bookID + "^" + memberID + "^Out^" 
                     + checkOutDate + "^" + checkInDate;
         } else {
@@ -105,7 +105,7 @@ public class HistoryEntry {
     
     public void checkInBook() {
         // Updates the check in status to show that the book has been checked in
-        bookStatus = true;
+        bookStatus = main.Utilities.CHECKED_IN;
         
         // Updates the check in date to that of when the method is run
         checkInDate = LocalDateTime.now();

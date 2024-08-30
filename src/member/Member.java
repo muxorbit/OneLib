@@ -151,19 +151,6 @@ public class Member {
                 , historyArr.length);
         tempArr[historyArr.length] = hE;
         historyArr = tempArr;
-        
-        // Puts the array into a string that can be stored in the database
-        String [] changes = new String [1];
-        changes[0] = "MemberHistoryBookID=\"[";
-        for (String tempArr1 : tempArr) {
-            changes[0] += tempArr1 + ", ";
-        }
-        changes[0] = changes[0].substring(0, changes[0].length() - 2);
-        changes[0] += "]\"";
-        String conditions = "WHERE MemberID=" + memberID;
-        
-        // Updates the user's data in the database
-        main.DatabaseManager.update("tblMembers", changes, conditions);
         updateStatistics();
     }
     
@@ -195,20 +182,6 @@ public class Member {
         
         // Overrides the old array with the new smaller array
         historyArr = tempArr;
-        
-        // Stores the change
-        String [] changes = new String [1];
-        changes[0] = "MemberHistoryBookID=\"[";
-        
-        for (String tempArr1 : tempArr) {
-            changes[0] += tempArr1 + ", ";
-        }
-        
-        changes[0] = changes[0].substring(0, changes[0].length() - 2);
-        changes[0] += "]\"";
-        String conditions = "WHERE MemberID=" + memberID;
-        
-        main.DatabaseManager.update("tblMembers", changes, conditions);
         updateStatistics();
     }
     

@@ -1,9 +1,12 @@
 package member;
 
+import java.time.LocalDateTime;
 import java.util.Scanner;
 import static main.Utilities.bookManager;
 import static main.Utilities.historyManager;
 import static main.Utilities.userManager;
+import static main.Utilities.CHECKED_IN;
+import static main.Utilities.CHECKED_OUT;
 import obj.Book;
 import static obj.BookManager.buildBookListEntry;
 
@@ -128,6 +131,29 @@ public class ManageBooks {
         
         // Checks in the entry in the managers/arrays/databases
         historyManager.checkInEntry(pos);
-        bookManager.checkInBook(bookID);
+        bookManager.changeBookStatus(bookID, CHECKED_IN);
+    }
+    
+    // Checks out the book with the given bookID
+    public static String checkOutBook(int bookID, String username) {
+        // Gets the memberID of the current user
+        int memberID = userManager.findMemberUsernameID(username);
+        
+        /* Checks whether the member can check out more books, if not returns
+           that the limit has been reached */
+        if(!historyManager.memberAllowedToCheckOut(memberID)) {
+            return "Limit reached";
+        }
+        
+        // Adds a new entry to the library's history
+        historyManager.addEntry(historyManager.findAvailablehistoryID()
+                , bookID, CHECKED_OUT, LocalDateTime.now()
+                , memberID);
+        
+        // Updates the books status to checked out in the book database
+        bookManager.changeBookStatus(bookID, CHECKED_OUT);
+        
+        // Returns that the operation was done successfully
+        return "Successful";
     }
 }

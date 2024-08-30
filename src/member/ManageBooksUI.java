@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static main.Utilities.bookManager;
 import static member.ManageBooks.*;
+import static main.Utilities.messageSender;
 
 /**
  *
@@ -191,6 +192,11 @@ public class ManageBooksUI extends javax.swing.JFrame {
         checkOutBtn.setText("Check Out");
         checkOutBtn.setEnabled(false);
         checkOutBtn.setOpaque(true);
+        checkOutBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                checkOutBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 1;
@@ -254,18 +260,43 @@ public class ManageBooksUI extends javax.swing.JFrame {
            IDSelected = -1;
            updateBtns();
            return;
-       }
+        }
        
-       /* Checks if the selected book loaned by user, if not disables btns and
-          leaves method */
-       if (!bookLoanedByUser(IDSelected, username)) {
+        /* Checks if the selected book loaned by user, if not disables buttons
+           and returns from the method */
+        if (!bookLoanedByUser(IDSelected, username)) {
            updateBtns();
            return;
-       }
+        }
        
-       checkInBook(IDSelected); // Checks in the selected book
-       updateBooksListUI(); // Updates the list of books to show change
+        checkInBook(IDSelected); // Checks in the selected book
+        
+        /* Sends a message to the member telling them that the operation was
+           done successfully */
+        messageSender("Successful", rootPane);
+        updateBooksListUI(); // Updates the list of books to show change
     }//GEN-LAST:event_checkInBtnActionPerformed
+
+    private void checkOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkOutBtnActionPerformed
+        // Checks if a book is selected, if not disables btns and leaves method
+        if (booksList.isSelectionEmpty()) {
+           IDSelected = -1;
+           updateBtns();
+           return;
+        }
+        
+        /* Checks if the selected booked is available to be loaned, if not 
+           disables buttons and returns from the method */
+        if (!bookManager.isBookCheckedIn(IDSelected)) {
+           updateBtns();
+           return;
+        }
+        
+        /* Checks out the selected book and sends a message to the emmber based
+           on what the method returns */
+        messageSender(checkOutBook(IDSelected, username), rootPane);
+        updateBooksListUI(); // Updates the list of books to show change
+    }//GEN-LAST:event_checkOutBtnActionPerformed
 
     // Gets & updates the list of books
     private void updateBooksListUI() {
@@ -301,7 +332,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
             checkInBtn.setForeground(textColour);
         }
         
-        /* Checks if the selected book is available to bee loaned, if so it 
+        /* Checks if the selected book is available to be loaned, if so it 
            allows the user to check out the book by enabling said button, if not
            it will disable said button (see above comment for more info) */
         if (bookManager.isBookCheckedIn(IDSelected)) {

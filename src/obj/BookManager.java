@@ -251,18 +251,20 @@ public class BookManager {
         saveBooks();
     }
     
-    // Checks in the book with the given bookID if it is not already checked in
-    public void checkInBook(int bookID) {
+    /* Updates the book with the given bookID's checked in status to a new
+       status if that status is not the same as the book's current status */
+    public void changeBookStatus(int bookID, boolean newStatus) {
         // Gets the position of the given bookID
         int pos = findBookIDPos(bookID);
         
         // Checks the ID was found, if not returns from method
         if (pos == -1) return;
         
-        /* Checks if the book is checked out, if so checks it in and saves the
-           change to the database */
-        if (!bookArr[pos].getStatus()) {
-            bookArr[pos].setStatus(true); // Checks in
+        /* Checks if the book's status is different to the given status, if so
+           updates its status to the new status and saves the change to the
+           database */
+        if (bookArr[pos].getStatus() != newStatus) {
+            bookArr[pos].setStatus(newStatus); // Updates status
             saveBooks(); // Saves to DB
         }
     }
@@ -408,7 +410,7 @@ public class BookManager {
                     LocalDateTime dueDate = checkOutDate.plusDays(14);
                     
                     // Add to string
-                    bookListEntry += dueDate.toLocalDate() + " - ";
+                    bookListEntry += dueDate + " - ";
                 }
             }
         }
