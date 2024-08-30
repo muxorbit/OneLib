@@ -28,7 +28,7 @@ public class Statistics {
             Book currBook = bookManager.getBook(bookManager.findBookIDPos(
                     Integer.parseInt(IDStr[i]))); // Gets the book
             // Stores the book's data as a string in the array
-            returnStr[i] = buildBookListEntry(currBook);
+            returnStr[i] = buildBookListEntry(currBook, -1);
         }
         
         // Returns the array so that it can be shown to the user

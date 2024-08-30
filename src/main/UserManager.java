@@ -323,6 +323,8 @@ public class UserManager {
         return -1;
     }
     
+    /* Gets the position of the given Member's username and then gets the Member
+       at that position's memberID and returns it */
     public int findMemberUsernameID(String username) {
         int pos = findMemberUnamePos(username);
         return memberArr[pos].getMemberID();

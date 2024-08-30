@@ -1,0 +1,119 @@
+package member;
+
+import java.util.Scanner;
+import static main.Utilities.bookManager;
+import static main.Utilities.historyManager;
+import static main.Utilities.userManager;
+import obj.Book;
+import static obj.BookManager.buildBookListEntry;
+
+/**
+ *
+ * @author Damian Kluza
+ * OneLib
+ * Back-end of ManageBooksUI (Member package)
+ */
+
+public class ManageBooks {
+    /* Gets all the books and their data and puts it in a string array so that
+       it can be used to display a list of all the books to the user */
+    public static String [] updateBookList(String username) {
+        String bookList [] = new String[bookManager.getNumberBooks()];
+        
+        /* Iterates through all the books in the database, gets their data &
+           formats it then puts it in the array to be returned */
+        for (int i = 0; i < bookList.length; i++) {
+            Book currBook = bookManager.getBook(i);
+            bookList[i] = buildBookListEntry(currBook
+                    , userManager.findMemberUsernameID(username));
+        }
+        
+        /* If there are no books it will change the array so that it will 
+           display that there are no books to the user */
+        if (bookList.length == 0) {
+            bookList = new String [1];
+            bookList[0] = "No books";
+        }
+        
+        return bookList; // Returns the list of books
+    }
+    
+    /* Finds the ID in the given string and returns it so that it can be used to
+       do operations on the book */
+    public static int getSelectedID(String selected) {
+        // Makes sure the string isn't empty
+        if (selected == null) return -1;
+        if (selected.isBlank()) return -1;
+        
+        // Scans the selected given string
+        Scanner sc = new Scanner(selected).useDelimiter(" - ");
+        
+        /* Checks that there is the correct information infront of the ID and 
+           if there is it discards it, if there isn't it returns that the ID 
+           wasn't found as the given string is in the incorrect format */
+        for (int i = 0; i < 2; i++) {
+            if (sc.hasNext()) {
+                sc.next();
+            } else return -1;
+        }
+        
+        // Declares the ID var outside of the if so that it can be used later
+        int ID = -1; 
+        
+        /* Checks if the ID is there and is a valid number, if it is it will get
+           the ID from the string, if not it will return that the ID wasn't 
+           found */
+        if (sc.hasNextInt()) ID = sc.nextInt(); 
+        
+        sc.close(); // Closes the scanner as it is no longer needed
+        return ID; // Returns said ID
+    }
+    
+     /* Searches for the given query, formats the books that 
+       were found into a string array that can be displayed as a list to the 
+       user */
+    public static String [] searchBooks(String query, String username) {
+        // Searches for query and loads into array
+        Book booksFound [] = bookManager.searchBook(query);
+        
+        // Prepares array for the string data to be loaded into
+        String bookList [] = new String[booksFound.length];
+        
+        /* Iterates through all the books that were found, gets their data &
+           formats it then puts it in the array to be returned */
+        for (int i = 0; i < bookList.length; i++) {
+            Book currBook = booksFound[i];
+            bookList[i] = buildBookListEntry(currBook
+                    , userManager.findMemberUsernameID(username));
+        }
+        
+        /* If there are no books it will change the array so that it will 
+           display to the user that there are no books */
+        if (bookList.length == 0) {
+            bookList = new String [1];
+            bookList[0] = "No books";
+        }
+        
+        return bookList; // Returns the list of books found
+    }
+    
+    // Gets whether the given bookID is loaned by the given username
+    public static boolean bookLoanedByUser(int bookID, String username) {
+        // Converts username to memberID
+        int memberID = userManager.findMemberUsernameID(username);
+        
+        /* Gets the pos of the history entry that is checked out and has the 
+           same bookID (should always only be 1 at any point in time so should
+           be no getting the pos of another history entry with the same ID) */
+        int pos = historyManager.findOutBookIDPos(bookID);
+        
+        /* Checks if a entry was found, if so gets whether it was checked out by
+           the given user, if not returns that the book isn't loaned by the user
+           as it wasn't found */
+        if (pos != -1) {
+            return historyManager.getEntry(pos).getMemberID() == memberID;
+        } else {
+            return false;
+        }
+    }
+}

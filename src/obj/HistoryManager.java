@@ -214,7 +214,7 @@ public class HistoryManager {
         // No worry of not finding one as there are infinite IDs
         int availableID = 0; // Starts at lowest possible num
         // Checks if the current ID is used, if so checks the next
-        while (findhistoryIDPos(availableID) != -1) {
+        while (findHistoryIDPos(availableID) != -1) {
             availableID++;
         }
         // After finds one that not used it returns it
@@ -222,8 +222,8 @@ public class HistoryManager {
     }
     
     // Finds the position in the database of the given historyID
-    public int findhistoryIDPos(int ID) {
-        // Searches all in the array for the ID & returns pos if found
+    public int findHistoryIDPos(int ID) {
+        // Searches all in the array for the history ID & returns pos if found
         for (int i = 0; i < numberEntries; i++) {
             int data = historyArr[i].getHistoryID();
             if (data == ID) {
@@ -231,6 +231,23 @@ public class HistoryManager {
             }
         }
         return -1;
+    }
+    
+    /* Finds the position in the database of the given bookID, if the book is 
+       checked out */
+    public int findOutBookIDPos(int ID) {
+        // Searches all in the array for the book ID & returns pos if found
+        for (int i = 0; i < numberEntries; i++) {
+            int data = historyArr[i].getBookID();
+            boolean in = historyArr[i].getBookStatus(); // Gets if book is in
+            
+            // Checks if id's match and if book is out
+            if (data == ID && !in) {
+                return i;
+            }
+        }
+        
+        return -1; // Returns -1 if nothing found
     }
     
     /* Saves the historyArr array into the history table in the database by

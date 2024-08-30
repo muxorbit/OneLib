@@ -4,10 +4,13 @@
  */
 package member;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import static main.Utilities.bookManager;
+import static member.ManageBooks.*;
 
 /**
  *
@@ -16,6 +19,9 @@ import javax.swing.JOptionPane;
 public class ManageBooksUI extends javax.swing.JFrame {
 
     private String username;
+    private String [] bookList;
+    private int IDSelected = -1;
+    
     /**
      * Creates new form ManageBooksUI
      */
@@ -36,6 +42,9 @@ public class ManageBooksUI extends javax.swing.JFrame {
     public ManageBooksUI(String username) {
         this();
         this.username = username;
+        
+        // Gets all of the books and displays them to the user
+        updateBookListUI();
     }
 
     /**
@@ -54,14 +63,16 @@ public class ManageBooksUI extends javax.swing.JFrame {
         HelpBtn = new javax.swing.JButton();
         RequestBookBtn = new javax.swing.JButton();
         listScrollPane = new javax.swing.JScrollPane();
-        bookList = new javax.swing.JList<>();
+        booksList = new javax.swing.JList<>();
         checkInBtn = new javax.swing.JButton();
         checkOutBtn = new javax.swing.JButton();
         backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
-        setSize(new java.awt.Dimension(400, 400));
+        setMinimumSize(new java.awt.Dimension(500, 119));
+        setPreferredSize(new java.awt.Dimension(500, 403));
+        setSize(new java.awt.Dimension(500, 400));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -131,16 +142,21 @@ public class ManageBooksUI extends javax.swing.JFrame {
         listScrollPane.setForeground(new java.awt.Color(225, 225, 225));
         listScrollPane.setPreferredSize(new java.awt.Dimension(400, 300));
 
-        bookList.setBackground(new java.awt.Color(50, 50, 50));
-        bookList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        bookList.setForeground(new java.awt.Color(225, 225, 225));
-        bookList.setModel(new javax.swing.AbstractListModel<String>() {
+        booksList.setBackground(new java.awt.Color(50, 50, 50));
+        booksList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        booksList.setForeground(new java.awt.Color(225, 225, 225));
+        booksList.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "Book title - Author - Book ID - ISBN - Genre - Due Date or Availability" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
-        bookList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        listScrollPane.setViewportView(bookList);
+        booksList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        booksList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
+            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
+                booksListValueChanged(evt);
+            }
+        });
+        listScrollPane.setViewportView(booksList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -206,7 +222,9 @@ public class ManageBooksUI extends javax.swing.JFrame {
                 + "Check out\" button checks the selected book out if it's "
                 + "available.\n- The \"Search\" button search the list of "
                 + "books for any text in the search bar next to it.\n- "
-                + "Clicking an book in the list of books selects it.",
+                + "Clicking an book in the list of books selects it.\n- The "
+                + "list of books is in the format: Book Title - Author - Book "
+                + "ID - ISBN - Genre - Due\ndate or checked in/out status",
                 "OneLib - Member's Manage Books Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
@@ -216,6 +234,61 @@ public class ManageBooksUI extends javax.swing.JFrame {
         this.dispose(); // Perma close
     }//GEN-LAST:event_backBtnActionPerformed
 
+    private void booksListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_booksListValueChanged
+        // Gets which book was selected (it's ID)
+        String selected = booksList.getSelectedValue();
+        IDSelected = getSelectedID(selected);
+        
+        // Updates the buttons (if invalid selection will disable buttons)
+        updateBtns();
+    }//GEN-LAST:event_booksListValueChanged
+
+    // Gets & updates the list of books
+    private void updateBookListUI() {
+        this.bookList = updateBookList(username); // Gets the new list
+        booksList.setListData(bookList); // Updates the UI to show it
+        
+        /* Resets selected id and therefore disables buttons (cause list updated
+           will have been deselected) */
+        IDSelected = -1;
+        
+        updateBtns(); // Updates button to match id reset (disables them)
+    }
+    
+    /* Updates the check in and out buttons to be enabled if the selected ID 
+       matches the conditions for each button to be enabled, the selected ID 
+       must be set to -1 to disable both buttons */
+    private void updateBtns() {
+        // Prepares the colour variables (for the text)
+        // Default colour if disabled
+        Color textColour = new Color(187,187,187); 
+        // White if enabled
+        Color enabledTextColour = new Color(225,225,225);
+        
+        /* Checks if the selected book is loaned by the current user, if so it
+           allows the user to check the book back in by enabling said button, if
+           not it will disable said button so that it is correctly disabled even
+           after a possible previous selection where it was enabled */
+        if (bookLoanedByUser(IDSelected, username)) {
+            checkInBtn.setEnabled(true);
+            checkInBtn.setForeground(enabledTextColour);
+        } else {
+            checkInBtn.setEnabled(false);
+            checkInBtn.setForeground(textColour);
+        }
+        
+        /* Checks if the selected book is available to bee loaned, if so it 
+           allows the user to check out the book by enabling said button, if not
+           it will disable said button (see above comment for more info) */
+        if (bookManager.isBookCheckedIn(IDSelected)) {
+            checkOutBtn.setEnabled(true);
+            checkOutBtn.setForeground(enabledTextColour);
+        } else {
+            checkOutBtn.setEnabled(false);
+            checkOutBtn.setForeground(textColour);
+        }
+    }
+    
     /**
      * @param args the command line arguments
      */
@@ -258,7 +331,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private javax.swing.JTextField SearchboxTxtF;
     private javax.swing.JLabel TitleLbl;
     private javax.swing.JButton backBtn;
-    private javax.swing.JList<String> bookList;
+    private javax.swing.JList<String> booksList;
     private javax.swing.JButton checkInBtn;
     private javax.swing.JButton checkOutBtn;
     private javax.swing.JScrollPane listScrollPane;

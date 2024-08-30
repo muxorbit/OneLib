@@ -1,5 +1,7 @@
 package obj;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import main.DatabaseManager;
 import static main.Utilities.genreArr;
@@ -7,6 +9,7 @@ import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
 import static main.Utilities.lengthChecker;
 import static main.Utilities.requestManager;
+import static main.Utilities.userManager;
 import static main.Utilities.violationChecker;
 
 /**
@@ -166,7 +169,7 @@ public class BookManager {
                would be the same or it wouldn't find an open history entry */
             if (DB != null) {
                 int historyID = Integer.parseInt(DB[0][0]);
-                historyManager.checkInEntry(historyManager.findhistoryIDPos(
+                historyManager.checkInEntry(historyManager.findHistoryIDPos(
                         historyID)); // Checks in entry
             }
             
@@ -328,9 +331,17 @@ public class BookManager {
         return -1;
     }
     
+    
+    // Checks whether the book with the given bookID is checked in or not
+    public boolean isBookCheckedIn(int bookID) {
+        int pos = findBookIDPos(bookID); // Conv ID to pos in array
+        if (pos == -1) return false; // Returns false if not a valid bookID
+        return bookArr[pos].getStatus(); // Get status and returns it
+    }
+    
     /* Gets the data from the given book and formats it into a readable string
        that can be returned to the user later on */
-    public static String buildBookListEntry(Book currBook) {
+    public static String buildBookListEntry(Book currBook, int memberID) {
         // Gets the data from the book and stores it
         String title = currBook.getTitle();
         String author = currBook.getAuthor();
@@ -341,7 +352,49 @@ public class BookManager {
         
         // Formats that data into a readable string
         String bookListEntry = title + " - " + author + " - " + bookID + " - " 
-                + ISBN + " - " + genre + " - " + checkOutTimes + " - ";
+                + ISBN + " - " + genre + " - ";
+        
+        /* Checks whether it is building the list for a member (by checking if 
+           the ID is a valid memberID), if not it will build the list for 
+           librarians to see (with the number of times the book was checked out)
+           , if it is a member then it will add the due date of the book if the
+           user checked the book out */
+        if (userManager.findMemberIDPos(memberID) == -1) {
+            bookListEntry += checkOutTimes + " - ";
+        } else {
+            /* Gets the check out date of any history entries that are for this
+               book, member and are checked out (should never return more than 1
+               date) */
+            String empty[] = {};
+            String fields[] = {"CheckOutDate"};
+            String DB[][] = main.DatabaseManager.select("tblHistory", fields,
+                    0, false, empty, "", empty
+                    , "WHERE BookStatus = false AND BookID=" + bookID + " AND "
+                            + "MemberID=" + memberID);
+            
+            /* Makes sure that the array of dates returned isn't empty & if so
+               converts the string of the date to an actual date and then adds 
+               14 days to that to get the due date and then converts it to a
+               string of a date (instead of a date with time) and then adds it 
+               to the string that will be returned */
+            if (DB != null) {
+                if (DB.length != 0) {
+                    // Conv from string to date
+                    DateTimeFormatter dtf = DateTimeFormatter.ofPattern(
+                            "yyyy-MM-dd HH:mm:ss.SSSSSS");
+                    
+                    LocalDateTime checkOutDate = LocalDateTime.parse(DB[0][0]
+                            , dtf);
+                    
+                    // Get due date
+                    LocalDateTime dueDate = checkOutDate.plusDays(14);
+                    
+                    // Add to string
+                    bookListEntry += dueDate.toLocalDate() + " - ";
+                }
+            }
+        }
+        
             
         /* Converts the books status from true/false to In/Out & adds it to the
            string that will be returned */

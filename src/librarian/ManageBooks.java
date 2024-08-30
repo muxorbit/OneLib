@@ -47,7 +47,7 @@ public class ManageBooks {
            formats it then puts it in the array to be returned */
         for (int i = 0; i < bookList.length; i++) {
             Book currBook = bookManager.getBook(i);
-            bookList[i] = buildBookListEntry(currBook);
+            bookList[i] = buildBookListEntry(currBook, -1);
         }
         
         /* If there are no books it will change the array so that it will 
@@ -151,7 +151,7 @@ public class ManageBooks {
            formats it then puts it in the array to be returned */
         for (int i = 0; i < bookList.length; i++) {
             Book currBook = booksFound[i];
-            bookList[i] = buildBookListEntry(currBook);
+            bookList[i] = buildBookListEntry(currBook, -1);
         }
         
         /* If there are no books it will change the array so that it will 

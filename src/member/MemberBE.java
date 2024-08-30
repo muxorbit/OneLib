@@ -1,6 +1,5 @@
 package member;
 
-import java.util.Arrays;
 import static main.Utilities.userManager;
 
 /**

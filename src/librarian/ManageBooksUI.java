@@ -428,17 +428,17 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private void updateBtns(boolean enabled) {
         // Prepares the colour variables (for the text)
         // Default colour if disabled
-        Color textColor = new Color(187,187,187); 
+        Color textColour = new Color(187,187,187); 
         // White if enabled
-        if (enabled) textColor = new Color(225,225,225);
+        if (enabled) textColour = new Color(225,225,225);
         
         // Updates the edit button
         EditBookBtn.setEnabled(enabled);
-        EditBookBtn.setForeground(textColor);
+        EditBookBtn.setForeground(textColour);
         
         // Updates the remove button
         RemoveBookBtn.setEnabled(enabled);
-        RemoveBookBtn.setForeground(textColor);
+        RemoveBookBtn.setForeground(textColour);
     }
     
     /**
