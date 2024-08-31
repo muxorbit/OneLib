@@ -4,7 +4,8 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
-import static main.Utilities.stringToArray;
+import static main.Utilities.checkQuery;
+import static main.Utilities.messageSender;
 import static member.StatsAndHistory.*;
 
 /**
@@ -18,8 +19,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
      */
     
     private String username;
-    private String [][] statsArr;
-    private String [] historyArr;
+    private String [][] statsList;
+    private String [] historyList;
     
     public StatsAndHistoryUI() {
         initComponents();
@@ -137,6 +138,11 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
+        SearchBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                SearchBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
@@ -288,24 +294,39 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         this.dispose(); // Perma close
     }//GEN-LAST:event_backBtnActionPerformed
 
+    private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
+        // Prepares variables
+        String query = SearchBarTxtf.getText();
+        String checkedQueryMsg = checkQuery(query);
+        
+        /* Checks whether it was a valid query, if so searches for it & updates
+           the ui, if not sends a message saying why */
+        if (checkedQueryMsg.equals("Valid")) {
+            this.historyList = searchHistory(query, username); // Searches
+            HistoryList.setListData(historyList); // Updates the UI to show it
+        } else {
+            messageSender(checkedQueryMsg, rootPane);
+        }
+    }//GEN-LAST:event_SearchBtnActionPerformed
+
     // Updates the lists of statistics
     private void updateStatisticsListUI() {
         // Gets the formatted statistics of the Member
-        this.statsArr = buildStatisticsList(username);
+        this.statsList = buildStatisticsList(username);
         
         // Updates the lists so that they display the statistics
-        BooksLoanedList.setListData(statsArr[0]);
-        LoanLengthList.setListData(statsArr[1]);
+        BooksLoanedList.setListData(statsList[0]);
+        LoanLengthList.setListData(statsList[1]);
     }
     
     
     // Updates the history list
     private void updateHistoryListUI() {
         // Gets the formatted history of the Member
-        this.historyArr = buildHistoryList(username);
+        this.historyList = buildHistoryList(username, " - ");
         
         // Updates the history list to show the Member's history
-        HistoryList.setListData(historyArr);
+        HistoryList.setListData(historyList);
     }
     
     /**

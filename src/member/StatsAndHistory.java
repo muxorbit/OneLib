@@ -6,6 +6,7 @@ import static main.Utilities.bookManager;
 import static main.Utilities.genreArr;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
+import static main.Utilities.searchList;
 import static main.Utilities.userManager;
 import obj.Book;
 import obj.HistoryEntry;
@@ -18,9 +19,24 @@ import obj.HistoryEntry;
  */
 
 public class StatsAndHistory {
+    /* Gets the history but with '^' as separators instead of " - " and then 
+       searches that history for the given query using the global searchList to
+       get a string array with the entries that matched the query and that can
+       be displayed as a list to the user */
+    public static String [] searchHistory(String query, String username) {
+        /* Loads all the history entries data into a string that to be searched
+           separated by the special char '^' so that there is no interference 
+           if the normal " - " separator comes up anywhere in the data */
+        String allEntries [] = buildHistoryList(username,"^");
+        
+        // Runs the global list searcher and returns what it returns
+        return searchList(query, allEntries, "No History Entries");
+    }
+    
     /* Gets the history for the Member with the given username and then returns
        the formatted version of it so that it can be shown to the user */
-    public static String [] buildHistoryList(String username) {
+    public static String [] buildHistoryList(String username
+            , String separator) {
         // Gets the history of the member with the given username
         String [] history = userManager.getMember(
                 userManager.findMemberUnamePos(username))
@@ -38,7 +54,8 @@ public class StatsAndHistory {
            so that the array is inverted so that it is in the order of most
            recent to oldest */
         for (int i = formattedHistory.length - 1; i >= 0 ; i--) {
-            formattedHistory[i] = buildHistoryListEntry(history[count]);
+            formattedHistory[i] = buildHistoryListEntry(history[count]
+                    , separator);
             count++; // Increments count
         }
         
@@ -46,7 +63,7 @@ public class StatsAndHistory {
            no history */
         if (formattedHistory.length == 0) {
             formattedHistory = new String [1];
-            formattedHistory[0] = "No History";
+            formattedHistory[0] = "No History Entries";
         }
         
         return formattedHistory; // Returns the array of the formatted history
@@ -79,7 +96,8 @@ public class StatsAndHistory {
     
     /* Gets the data associated with the given historyID and formats into a
        readable string that will eventually be seen by the user */
-    private static String buildHistoryListEntry(String historyID) {
+    private static String buildHistoryListEntry(String historyID
+            , String separator) {
         // Makes sure that the ID is a valid number
         if (!isWholeNumber(historyID)) return "";
         
@@ -104,18 +122,19 @@ public class StatsAndHistory {
         String genre = currEntryBook.getGenre();
         
         // Prepares the readable string with some of the formatted data
-        String historyListEntry = title + " - " + author + " - " + ISBN + " - " 
-                + genre + " - " + dateOfCheckOut + " - ";
+        String historyListEntry = title + separator + author + separator + ISBN
+                + separator + genre + separator + dateOfCheckOut + separator;
         
         /* Gets whether the history entry is checked in or not, if it is then it
            will add the date it was checked in and the fact that it is checked 
            in to the readable string, if not it will add the due date and that 
            it is checked out to the readable string */
         if (status == CHECKED_IN) {
-            historyListEntry += currEntry.getCheckInDate() + " - In";
+            historyListEntry += currEntry.getCheckInDate() + separator + "In";
         } else {
             // Due date is +14d from check out date
-            historyListEntry += dateOfCheckOut.plusDays(14) + " - Out";
+            historyListEntry += dateOfCheckOut.plusDays(14) + separator 
+                    + "Out";
         }
         
         return historyListEntry; // Returns the readable string with the data

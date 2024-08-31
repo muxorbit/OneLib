@@ -141,6 +141,96 @@ public class Utilities {
         return returnArr; // Returns the proper array
     }
     
+    /* Searches the given string array (that should be separated by '^') for the
+       given query and returns what is found in a string array, if nothing is 
+       found or the method need to return it returns the given fallback */
+    public static String [] searchList(String query, String [] allEntries
+            , String fallBack) {
+        // Checks if the query contains the forbidden char & return if so
+        if (query.contains("^")) {
+            String returnStr [] = {fallBack};
+            return returnStr;
+        }
+        
+        // Prepares array for the string data to be loaded into
+        String foundEntries [] = new String[allEntries.length];
+        int numFound = 0;
+        
+        /* Iterates through all of the entries and their data and checks
+           the data for the query and if it is found it copies the entry
+           and its data to the array of entries found that will be returned */
+        for (String entry : allEntries) {
+            // Scanner used to remove the seperators in the entry's data
+            Scanner sc = new Scanner(entry).useDelimiter("^");
+            
+            while (sc.hasNext()) {
+                // Gets part of the entry's data
+                String data = sc.next().toLowerCase(); 
+                
+                // Checks if the data contains the query
+                if (data.contains(query.toLowerCase())) {
+                    foundEntries[numFound] = entry;
+                    numFound++;
+                }
+            }
+        }
+        
+        // Sets up an array of the correct size that will be returned
+        String returnArr [] = new String [numFound];
+        
+        /* If there are no entries it will change the array so that it will 
+           display that there are no entries to the user, if there are it will 
+           move that over to an array of the proper size, and convert it so that
+           it displays in the correct format to the user */
+        if (returnArr.length == 0) {
+            returnArr = new String [1];
+            returnArr[0] = fallBack;
+        } else {
+            System.arraycopy(foundEntries, 0, returnArr, 0
+                    , numFound); // Moves to properly sized array
+            
+            // Corrects the format; \\ as ^ is a special symbol
+            returnArr = convertSeparators("\\^", " - "
+                    , returnArr);
+        }
+        
+        return returnArr; // Returns the entries found
+    }
+    
+    /* Converts the given array of strings separated by the given oldSeparator 
+       to a new array of strings that are separated by the given newSeparator */
+    public static String [] convertSeparators(String oldSeparator
+            , String newSeparator, String [] list) {
+        // Prepares the string array that will use the new separator
+        String convertedList [] = new String [list.length];
+        
+        // Initialises the string array
+        for (int i = 0; i < convertedList.length; i++) {
+            convertedList[i] = "";
+        }
+        
+        /* Iterates through each item in the string array with the old separator
+           , converts it to use the new separator and saves it in the new 
+           separator array */
+        for (int i = 0; i < list.length; i++) {
+            // Prepares a scanner to break up the string with the old separator
+            Scanner sc = new Scanner(list[i]).useDelimiter(oldSeparator);
+            
+            /* Joins the broken up strings with the new separator and moves it
+               to the new separator array */
+            while (sc.hasNext()) {
+                convertedList[i] += sc.next() + newSeparator;
+            }
+            
+            // Removes the extra separator at the end
+            int entryLength = convertedList[i].length() - newSeparator.length();
+            convertedList[i] = convertedList[i].substring(0
+                    , entryLength);
+        }
+        
+        return convertedList; // Returns the array using the new separator
+    }
+    
     /* Gets the due date of the history entry with the given bookID, memberID
        and is checked out */
     public static String getDueDate(int bookID, int memberID) {
