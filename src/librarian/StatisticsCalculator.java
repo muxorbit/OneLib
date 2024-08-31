@@ -2,8 +2,8 @@ package librarian;
 
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import static main.Utilities.fromAccessFormatter;
 
 /**
  *
@@ -14,8 +14,6 @@ import java.time.temporal.ChronoUnit;
 public class StatisticsCalculator {
     public static final int NUMBERSTATISTICS = 5;
     public static final String[] EMPTY = {};
-    public static final DateTimeFormatter dtf = DateTimeFormatter.ofPattern(
-            "yyyy-MM-dd HH:mm:ss.SSSSSS");
     
     public static String [] calcStatistics() {
         /* Statistic order: Ave Loan Length; Ave. loans per day; Top 3 Genres;
@@ -43,7 +41,7 @@ public class StatisticsCalculator {
             // Loans per hour
             // Converts strings into proper dates
             LocalDateTime checkOutDate = LocalDateTime.parse(DBLoan[0]
-                    , dtf);
+                    , fromAccessFormatter);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkOutDate.getHour() == j) {
@@ -62,7 +60,7 @@ public class StatisticsCalculator {
         for (String[] DBReturn : DBReturns) {
             // Returns per hour
             LocalDateTime checkInDate = LocalDateTime.parse(DBReturn[0]
-                    , dtf);
+                    , fromAccessFormatter);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkInDate.getHour() == j) {
@@ -100,9 +98,9 @@ public class StatisticsCalculator {
         
         // Converts strings into proper dates
         LocalDateTime checkOutDateAve = LocalDateTime.parse(
-                checkOutDateAveStr, dtf);
+                checkOutDateAveStr, fromAccessFormatter);
         LocalDateTime checkInDateAve = LocalDateTime.parse(
-                checkInDateAveStr, dtf);
+                checkInDateAveStr, fromAccessFormatter);
         
         // Gets the difference between the dates
         long secondsDiff = ChronoUnit.SECONDS.between(

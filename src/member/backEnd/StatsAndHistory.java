@@ -7,6 +7,7 @@ import static main.Utilities.bookManager;
 import static main.Utilities.genreArr;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
+import static main.Utilities.outputFormatter;
 import static main.Utilities.searchList;
 import static main.Utilities.userManager;
 import obj.Book;
@@ -139,18 +140,20 @@ public class StatsAndHistory {
         
         // Prepares the readable string with some of the formatted data
         String historyListEntry = title + separator + author + separator + ISBN
-                + separator + genre + separator + dateOfCheckOut + separator;
+                + separator + genre + separator 
+                + dateOfCheckOut.format(outputFormatter) + separator;
         
         /* Gets whether the history entry is checked in or not, if it is then it
            will add the date it was checked in and the fact that it is checked 
            in to the readable string, if not it will add the due date and that 
            it is checked out to the readable string */
         if (status == CHECKED_IN) {
-            historyListEntry += currEntry.getCheckInDate() + separator + "In";
+            historyListEntry += currEntry.getCheckInDate()
+                    .format(outputFormatter) + separator + "In";
         } else {
             // Due date is +14d from check out date
-            historyListEntry += dateOfCheckOut.plusDays(14) + separator 
-                    + "Out";
+            historyListEntry += dateOfCheckOut.plusDays(14)
+                    .format(outputFormatter) + separator + "Out";
         }
         
         return historyListEntry; // Returns the readable string with the data

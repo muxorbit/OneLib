@@ -34,10 +34,8 @@ public class UserManager {
         for (int i = 0; i < DB.length; i++) {
             int memberID = Integer.parseInt(DB[i][0]);
             String fN = DB[i][1];
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd "
-                    + "HH:mm:ss.SSSSSS");
             LocalDateTime dob = LocalDateTime.parse(DB[i][2]
-                    , dtf);
+                    , fromAccessFormatter);
             char g = DB[i][3].charAt(0);
             String IDN = DB[i][4];
             String memberUsername = DB[i][5];
@@ -128,8 +126,8 @@ public class UserManager {
     }
     
     // Adds a new member with the required information; Pword passed is hashed
-    public void addMember(int mID, String fN, LocalDateTime dob, char g, String IDN
-            , String uname, String pword, String hBID[]) {
+    public void addMember(int mID, String fN, LocalDateTime dob, char g
+            , String IDN, String uname, String pword, String hBID[]) {
         if (checkUsername(uname)) return;
         if (findMemberIDPos(mID) != -1) return;
         
@@ -495,10 +493,6 @@ public class UserManager {
         
         // Saves each entry in the array
         for (int i = 0; i < numberMembers; i++) {
-            // Formatter for access's insert format
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
-                    + " hh:mm:ss a");
-            
             // Creates an empty array to show that all columns will be entered
             String columns [] = new String [0];
             
@@ -506,7 +500,8 @@ public class UserManager {
             String values [] = new String [8];
             values[0] = "" + memberArr[i].getMemberID();
             values[1] = "\"" + memberArr[i].getFullName() + "\"";
-            values[2] = "#" + dtf.format(memberArr[i].getDateOfBirth()) + "#"; 
+            values[2] = "#" + toAccessFormatter.format(
+                    memberArr[i].getDateOfBirth()) + "#"; 
             values[3] = "\"" + memberArr[i].getGender() + "\"";
             values[4] = "" + memberArr[i].getIDNumber();
             values[5] = "\"" + memberArr[i].getUsername() + "\"";

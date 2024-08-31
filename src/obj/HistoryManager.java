@@ -1,9 +1,10 @@
 package obj;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import static main.Utilities.CHECKED_OUT;
+import static main.Utilities.fromAccessFormatter;
+import static main.Utilities.toAccessFormatter;
 import static main.Utilities.userManager;
 
 /**
@@ -36,17 +37,16 @@ public class HistoryManager {
             int bookID = Integer.parseInt(DB[i][1]);
             int memberID = Integer.parseInt(DB[i][5]);
             boolean bookStatus = Boolean.parseBoolean(DB[i][2]);
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy-MM-dd "
-                    + "HH:mm:ss.SSSSSS");
             LocalDateTime checkOutDate = LocalDateTime.parse(DB[i][3]
-                    , dtf);
+                    , fromAccessFormatter);
             
             /* Checks if the book was checked back in (if was checkInDate 
                wouldn't be null, and if so creates a HistoryEntry with that
                data, if not, it won't pass the null to the HistoryEntry */
             if (DB[i][4] != null) {
                 LocalDateTime checkInDate = 
-                        LocalDateTime.parse(DB[i][4], dtf);
+                        LocalDateTime.parse(DB[i][4]
+                                , fromAccessFormatter);
             
                 historyArr[i] = new HistoryEntry(historyID, bookID
                         , bookStatus, checkOutDate, checkInDate
@@ -291,9 +291,6 @@ public class HistoryManager {
         
         // Saves each entry in the array, 1 by 1
         for (HistoryEntry historyArr1 : historyArr) {
-            // Formatter to format into access's insert format
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
-                    + " hh:mm:ss a");
             // Creates an empty array to show that all columns will be entered
             String columns [] = new String [0];
             // Values to be inserted
@@ -301,15 +298,16 @@ public class HistoryManager {
             values[0] = "" + historyArr1.getHistoryID();
             values[1] = "" + historyArr1.getBookID();
             values[2] = "" + historyArr1.getBookStatus();
-            values[3] = "#" + dtf.format(historyArr1.getCheckOutDate()) 
-                    + "#";
+            values[3] = "#" + toAccessFormatter.format(
+                    historyArr1.getCheckOutDate()) + "#";
             LocalDateTime checkInDate = historyArr1.getCheckInDate();
             /* Checks if the book has a check in date, if not it resets to the
             default value */
             if (checkInDate == null) {
                 values[4] = null;
             } else {
-                values[4] = "#" + dtf.format(checkInDate) + "#";
+                values[4] = "#" + toAccessFormatter.format(checkInDate)
+                        + "#";
             }
             values[5] = "" + historyArr1.getMemberID();
             main.DatabaseManager.insert("tblHistory", columns, values

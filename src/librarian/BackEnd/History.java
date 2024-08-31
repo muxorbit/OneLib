@@ -2,6 +2,7 @@ package librarian.backEnd;
 
 import static main.Utilities.bookManager;
 import static main.Utilities.historyManager;
+import static main.Utilities.outputFormatter;
 import static main.Utilities.userManager;
 import static main.Utilities.searchList;
 import obj.Book;
@@ -61,7 +62,8 @@ public class History {
         String ISBN = bookOfEntry.getISBN();
         
         // Gets the data from the history entry and stores it
-        String dateOfLoan = "" + currHistoryEntry.getCheckOutDate();
+        String dateOfLoan = currHistoryEntry.getCheckOutDate()
+                .format(outputFormatter);
         String borrowingMember = "" + currHistoryEntry.getMemberID();
         
         // Formats that data into a readable string
@@ -72,11 +74,13 @@ public class History {
         /* Checks whether the book has been checked back in and outputs the
            returned/due date accordingly */
         if (currHistoryEntry.getCheckInDate() != null) {
-            historyListEntry += currHistoryEntry.getCheckInDate() + separator;
+            historyListEntry += currHistoryEntry.getCheckInDate()
+                    .format(outputFormatter) + separator;
         } else {
             /* Due date is 14 days after check out date so adds that to the 
                check out date */
-            historyListEntry += currHistoryEntry.getCheckOutDate().plusDays(14)
+            historyListEntry += currHistoryEntry.getCheckOutDate()
+                    .plusDays(14).format(outputFormatter)
                     + separator;
         }
             

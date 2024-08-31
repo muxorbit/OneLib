@@ -25,6 +25,22 @@ public class Utilities {
             , "Science fiction", "Short stories", "Thrillers", "War"
             , "Women’s fiction", "Young adult", "Autobiography and memoir"
             , "Biography", "Essays", "Non-fiction novel", "Self-help"};
+    // Variables relating to when a book is checked in or out
+    public static final boolean CHECKED_IN = true;
+    public static final boolean CHECKED_OUT = false;
+    
+    // Variables relating to dates (loading and saving to access)
+    // Loading from access formatter
+    public static final DateTimeFormatter fromAccessFormatter = 
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS");
+    
+    // Saving to access formatter
+    public static final DateTimeFormatter toAccessFormatter =
+            DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss a");
+    
+    // Output format
+    public static final DateTimeFormatter outputFormatter = 
+            DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");
     
     /* Loads all databases into a common place so that no other class creates
        another instance of a manager (avoids duplication) */
@@ -32,10 +48,6 @@ public class Utilities {
     public static HistoryManager historyManager = new HistoryManager();
     public static RequestManager requestManager = new RequestManager();
     public static UserManager userManager = new UserManager();
-    
-    // Variables relating to when a book is checked in or out
-    public static final boolean CHECKED_IN = true;
-    public static final boolean CHECKED_OUT = false;
     
     /* Checks whether a given string is an whole number (uses long so both int &
        long are acceptedd */
@@ -251,18 +263,15 @@ public class Utilities {
            returns an empty string if the array is empty */
         if (DB != null) {
             if (DB.length != 0) {
-                // Conv from string to date
-                DateTimeFormatter dtf = DateTimeFormatter.ofPattern(
-                        "yyyy-MM-dd HH:mm:ss.SSSSSS");
-                    
+                // Conv from string to date                    
                 LocalDateTime checkOutDate = LocalDateTime.parse(DB[0][0]
-                        , dtf);
+                        , fromAccessFormatter);
                     
                 // Get due date
                 LocalDateTime dueDate = checkOutDate.plusDays(14);
                     
                 // Add to string
-                return dueDate + "";
+                return dueDate.format(outputFormatter) + "";
             } else return "";
         } else return "";
     }
