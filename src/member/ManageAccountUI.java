@@ -4,10 +4,12 @@
  */
 package member;
 
+import com.toedter.calendar.JDateChooser;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import static main.Utilities.messageSender;
 import static main.Utilities.userManager;
 import static member.ManageAccount.*;
 
@@ -62,7 +64,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         FullNameSaveBtn = new javax.swing.JButton();
         DOBLbl = new javax.swing.JLabel();
         DOBTxtf = new javax.swing.JTextField();
-        DPBSaveBtn = new javax.swing.JButton();
+        DOBSaveBtn = new javax.swing.JButton();
         IDNumberbl = new javax.swing.JLabel();
         IDNumberTxtf = new javax.swing.JTextField();
         IDNumberBtn = new javax.swing.JButton();
@@ -154,6 +156,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         FullNameSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         FullNameSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
         FullNameSaveBtn.setText("Save");
+        FullNameSaveBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                FullNameSaveBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 2;
@@ -187,17 +194,22 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(DOBTxtf, gridBagConstraints);
 
-        DPBSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
-        DPBSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        DPBSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
-        DPBSaveBtn.setText("Edit");
+        DOBSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
+        DOBSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        DOBSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
+        DOBSaveBtn.setText("Edit");
+        DOBSaveBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                DOBSaveBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
-        getContentPane().add(DPBSaveBtn, gridBagConstraints);
+        getContentPane().add(DOBSaveBtn, gridBagConstraints);
 
         IDNumberbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         IDNumberbl.setForeground(new java.awt.Color(225, 225, 225));
@@ -253,7 +265,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         GenderTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         GenderTxtf.setForeground(new java.awt.Color(225, 225, 225));
         GenderTxtf.setText("X");
-        GenderTxtf.setToolTipText("Enter your gender marker/symbol here - Edit the text and click the save button to update it");
+        GenderTxtf.setToolTipText("Enter your gender marker here (1 character only) - Edit the text and click the save button to update it");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 8;
@@ -267,6 +279,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         GenderBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         GenderBtn.setForeground(new java.awt.Color(225, 225, 225));
         GenderBtn.setText("Save");
+        GenderBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                GenderBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 8;
@@ -302,6 +319,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         UsernameBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         UsernameBtn.setForeground(new java.awt.Color(225, 225, 225));
         UsernameBtn.setText("Save");
+        UsernameBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UsernameBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 10;
@@ -336,6 +358,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         PasswordUpdateBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         PasswordUpdateBtn.setForeground(new java.awt.Color(225, 225, 225));
         PasswordUpdateBtn.setText("Update");
+        PasswordUpdateBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PasswordUpdateBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 3;
         gridBagConstraints.gridy = 12;
@@ -456,6 +483,79 @@ public class ManageAccountUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_IDNumberBtnActionPerformed
 
+    private void FullNameSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FullNameSaveBtnActionPerformed
+        /* Runs the method to update the full name and sends a message to the
+           user based on what it returns */
+        messageSender(updateFullName(FullNameTxtf, username)
+                , rootPane);
+    }//GEN-LAST:event_FullNameSaveBtnActionPerformed
+
+    private void DOBSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DOBSaveBtnActionPerformed
+        // Allows the user to edit their date of birth with a date picker
+        JDateChooser dobPicker = new JDateChooser();
+        
+        // Sets the date picker's default selection to the date of birth
+        dobPicker.setDate(getDateOfBirth(username));
+        
+        // Prepares the structure of the message
+        Object[] dateMessage = {
+            "Select your date of birth:\n",
+            dobPicker
+        };
+        
+        // Displays the message
+        JOptionPane.showMessageDialog(rootPane
+                , dateMessage, "Edit date of birth"
+                , JOptionPane.PLAIN_MESSAGE);
+        
+       /* Runs the method to update the user's date of birth and sends a message
+          based on what it returns */
+       messageSender(updateDateOfBirth(dobPicker, username), rootPane);
+       
+       /* Updates only the date of birth field so that any changes not saved in
+          the other fields aren't reset */
+       userData = getUserData(username);
+       DOBTxtf.setText(userData[1]);
+    }//GEN-LAST:event_DOBSaveBtnActionPerformed
+
+    private void GenderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenderBtnActionPerformed
+        /* Runs the method to update the gender and sends a message to the user
+           based on what it returns */
+        messageSender(updateGender(GenderTxtf
+                , username), rootPane);
+    }//GEN-LAST:event_GenderBtnActionPerformed
+
+    private void UsernameBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsernameBtnActionPerformed
+        // Runs the method to update the username and saves what it returns
+        String message = updateUsername(UsernameTxtf, username);
+        
+        /* If the username was updated successfully it updates the username
+           variable so that the new username can be used to interact with the
+           current Member (obj) */
+        if (message.equals("Username updated")) {
+            username = UsernameTxtf.getText();
+        }
+        
+        // Sends a message based on what the method returned
+        messageSender(message, rootPane);
+    }//GEN-LAST:event_UsernameBtnActionPerformed
+
+    private void PasswordUpdateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordUpdateBtnActionPerformed
+        // Runs the method to update the password and saves what it returns
+        String message = updatePassword(OldPasswordPf
+                , NewPasswordPf, username);
+        
+        /* If the password was updated successfully it resets the text in the
+           password fields */
+        if (message.equals("Password updated")) {
+            OldPasswordPf.setText("");
+            NewPasswordPf.setText("");
+        }
+        
+        // Sends a message based on what the method returned
+        messageSender(message, rootPane);
+    }//GEN-LAST:event_PasswordUpdateBtnActionPerformed
+
     // Sets the values for the fields from the Member's data
     private void setFields() {
         // Gets the user's data and saves it to the array
@@ -505,8 +605,8 @@ public class ManageAccountUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel DOBLbl;
+    private javax.swing.JButton DOBSaveBtn;
     private javax.swing.JTextField DOBTxtf;
-    private javax.swing.JButton DPBSaveBtn;
     private javax.swing.JButton DeleteAccBtn;
     private javax.swing.JLabel FullNameLbl;
     private javax.swing.JButton FullNameSaveBtn;

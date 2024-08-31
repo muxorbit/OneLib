@@ -57,10 +57,10 @@ public class ManageUsers {
         if (!lengthChecker(username, 250, 1) 
                 || !lengthChecker(fullName, 250, 1) 
                 || !lengthChecker(gender, 1, 1)) return "Length";
+        
         if (!violationChecker(fullName) || !violationChecker(username) 
-                || !violationChecker(gender) 
-                || !violationChecker(newPassword) 
-                || !violationChecker(oldPassword)) return "Violation";
+                || !violationChecker(gender)) return "Violation";
+        
         if (dobPicker.getDate() == null) return "Invalid Date";
         
         // Converts the date chooser to a LocalDateTime that can be used

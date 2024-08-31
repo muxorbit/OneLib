@@ -397,9 +397,12 @@ public class UserManager {
             , String username) {
         /* Makes sure the new password isn't violating rules, with a specical 
            rule for passwords where it can't have a space & isn't the same as
-           the old password */
-        if (!violationChecker(newPassword) || newPassword
-                .contains(" ")) return "Violation";
+           the old password; Doesn't use normal violation checker as it block 
+           many special characters that should be used in password and it is
+           not needed as the password is hashed before being saved to the DB */
+        if (newPassword.contains(" ") || oldPassword.contains(" ")) {
+            return "Violation";
+        }
         if (oldPassword.equals(newPassword)) return "Same";
         
         // Checks if the user is a Member or a Librarian & updates accordingly
