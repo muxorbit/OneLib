@@ -1,7 +1,5 @@
 package librarian.UI;
 
-import librarian.UI.HistoryUI;
-import librarian.UI.StatisticsUI;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
@@ -385,6 +383,13 @@ public class LibrarianUI extends javax.swing.JFrame {
            relating to what happened */
         String update[] = LibrarianBE.updateCredentials(username
                 , usernameField, oldPassword, newPassword);
+        
+        /* If the username was updated successfully it updates the username
+           variable so that the new username can be used to interact with the
+           current Librarian (obj) */
+        if (update[0].equals("Username updated")) {
+            username = usernameField.getText();
+        }
         
         /* Uses the global message sender to send a message relating to the 
            messages returned by the update method, that will explain what 
