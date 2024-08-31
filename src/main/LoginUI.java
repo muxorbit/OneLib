@@ -1,19 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package main;
 
 import member.UI.MemberUI;
 import librarian.UI.LibrarianUI;
 import com.toedter.calendar.JDateChooser;
-import member.*;
-import librarian.*;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
+import static main.Login.*;
 
 /**
  *
@@ -206,9 +201,9 @@ public class LoginUI extends javax.swing.JFrame {
         
         /* Checks whether this is the first user for this instance and creates 
            accordingly */
-        if (Login.isFirstUser()) {
+        if (isFirstUser()) {
             // If it is the first user it will create a librarian account
-            String lib = Login.createLibrarian(username, password);
+            String lib = createLibrarian(username, password);
             password = new char[0]; // Deletes password array for security
             accountHandler(lib, username);
         } else {
@@ -240,7 +235,7 @@ public class LoginUI extends javax.swing.JFrame {
                     , dateMessage, "New account details"
                     , JOptionPane.PLAIN_MESSAGE);
             
-            String mem = Login.createMember(fullName, IDNumber, username
+            String mem = createMember(fullName, IDNumber, username
                     , password, jd, gender);
             password = new char[0]; // Deletes password array for security
             accountHandler(mem, username);
@@ -267,7 +262,7 @@ public class LoginUI extends javax.swing.JFrame {
         
         // Attempts to log the user in
         String username = UsernameTextFld.getText();
-        String loginStatus = Login.loginUser(username
+        String loginStatus = loginUser(username
                 , String.valueOf(UserPasswordFld.getPassword()));
         accountHandler(loginStatus, username);
         

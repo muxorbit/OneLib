@@ -1,22 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package member.UI;
 
-import member.UI.ManageBooksUI;
-import member.UI.ManageAccountUI;
 import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
-import java.util.Arrays;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static member.backEnd.MemberBE.updateNotifications;
 
 /**
  *
- * @author djkpr
+ * @author Djkcool
  */
 public class MemberUI extends javax.swing.JFrame {
 
