@@ -1,6 +1,5 @@
 package librarian.UI;
 
-import librarian.UI.LibrarianUI;
 import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
 import java.io.File;

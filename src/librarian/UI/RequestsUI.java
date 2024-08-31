@@ -10,7 +10,7 @@ import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
-import static librarian.backEnd.RequestBE.*;
+import static librarian.backEnd.Requests.*;
 import static main.Utilities.checkQuery;
 import static main.Utilities.requestManager;
 import obj.Request;

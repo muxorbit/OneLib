@@ -15,7 +15,7 @@ import obj.Request;
  * Back-end of the RequestsUI front-end class
  */
 
-public class RequestBE {
+public class Requests {
     /* Adds a Request with the given information and saves it to the database of
        Requests after running some conversions and checks on the given data */
     public static String addRequest(JTextField ISBNField
