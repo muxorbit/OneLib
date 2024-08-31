@@ -1,4 +1,4 @@
-package member;
+package member.backEnd;
 
 import static main.Utilities.userManager;
 

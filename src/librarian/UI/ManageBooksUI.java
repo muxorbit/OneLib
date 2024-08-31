@@ -1,5 +1,6 @@
-package librarian;
+package librarian.UI;
 
+import librarian.UI.LibrarianUI;
 import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
@@ -10,7 +11,7 @@ import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
-import static librarian.ManageBooks.*;
+import static librarian.backEnd.ManageBooks.*;
 import static main.Utilities.bookManager;
 import static main.Utilities.checkQuery;
 import obj.Book;

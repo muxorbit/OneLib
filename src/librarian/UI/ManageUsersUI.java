@@ -1,5 +1,6 @@
-package librarian;
+package librarian.UI;
 
+import librarian.UI.LibrarianUI;
 import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
 import java.io.File;
@@ -11,7 +12,9 @@ import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-import static librarian.ManageUsers.*;
+import librarian.Librarian;
+import librarian.backEnd.LibrarianBE;
+import static librarian.backEnd.ManageUsers.*;
 import static main.Login.createLibrarian;
 import static main.Login.createMember;
 import static main.Utilities.checkQuery;

@@ -1,12 +1,13 @@
-package member;
+package member.UI;
 
+import member.UI.MemberUI;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static main.Utilities.checkQuery;
 import static main.Utilities.messageSender;
-import static member.StatsAndHistory.*;
+import static member.backEnd.StatsAndHistory.*;
 
 /**
  *
@@ -76,7 +77,6 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Statistics and History");
         setMinimumSize(new java.awt.Dimension(875, 400));
-        setPreferredSize(new java.awt.Dimension(875, 400));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N

@@ -1,4 +1,4 @@
-package member;
+package member.backEnd;
 
 import com.toedter.calendar.JDateChooser;
 import java.time.LocalDateTime;
@@ -6,6 +6,7 @@ import java.time.ZoneId;
 import java.util.Date;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import member.Member;
 import static main.Utilities.lengthChecker;
 import static main.Utilities.userManager;
 import static main.Utilities.violationChecker;

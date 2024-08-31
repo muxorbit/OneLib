@@ -1,6 +1,7 @@
-package member;
+package member.backEnd;
 
 import java.time.LocalDateTime;
+import member.Member;
 import static main.Utilities.CHECKED_IN;
 import static main.Utilities.bookManager;
 import static main.Utilities.genreArr;

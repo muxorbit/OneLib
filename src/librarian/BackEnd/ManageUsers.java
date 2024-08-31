@@ -1,4 +1,4 @@
-package librarian;
+package librarian.backEnd;
 
 import com.toedter.calendar.JDateChooser;
 import java.time.LocalDateTime;
@@ -7,6 +7,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import librarian.Librarian;
 import static main.Utilities.userManager;
 import member.Member;
 import static main.Utilities.lengthChecker;

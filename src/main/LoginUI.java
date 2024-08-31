@@ -4,6 +4,8 @@
  */
 package main;
 
+import member.UI.MemberUI;
+import librarian.UI.LibrarianUI;
 import com.toedter.calendar.JDateChooser;
 import member.*;
 import librarian.*;

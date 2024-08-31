@@ -1,10 +1,10 @@
-package librarian;
+package librarian.UI;
 
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
-import static librarian.History.*;
+import static librarian.backEnd.History.*;
 import static main.Utilities.checkQuery;
 
 /**

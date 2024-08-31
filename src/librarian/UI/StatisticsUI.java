@@ -1,10 +1,10 @@
-package librarian;
+package librarian.UI;
 
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
-import static librarian.Statistics.*;
+import static librarian.backEnd.Statistics.*;
 import static librarian.StatisticsCalculator.calcStatistics;
 import static main.Utilities.stringToArray;
 
@@ -75,7 +75,6 @@ public class StatisticsUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Statistics");
         setMinimumSize(new java.awt.Dimension(500, 450));
-        setPreferredSize(new java.awt.Dimension(342, 450));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N

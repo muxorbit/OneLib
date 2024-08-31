@@ -1,11 +1,14 @@
-package librarian;
+package librarian.UI;
 
+import librarian.UI.HistoryUI;
+import librarian.UI.StatisticsUI;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import librarian.backEnd.LibrarianBE;
 import static main.Utilities.messageSender;
 
 /**
