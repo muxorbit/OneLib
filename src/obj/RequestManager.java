@@ -201,10 +201,10 @@ public class RequestManager {
         
         // Searches for the data
         for (int i = 0; i < numberRequests; i++) {
-            String data = requestArr[i].toString();
+            String data = requestArr[i].toString().toLowerCase();
             // Checks if the query contains the forbidden char & return if so
             if (query.contains("^")) return new Request[0];
-            if (data.contains(query)) {
+            if (data.contains(query.toLowerCase())) {
                 temp[tempNumRequests] = requestArr[i];
                 tempNumRequests++;
             }

@@ -375,15 +375,4 @@ public class Utilities {
                 break;
         }
     }
-    
-    /* Replaces all of the managers with new managers so that they reload the 
-       data from the databases, so that there is no conflicting changes if one 
-       database is updated and another isn't or if a database is update outside 
-       of the manager */
-    public static void reloadManagers() {
-        bookManager = new BookManager();
-        historyManager = new HistoryManager();
-        requestManager = new RequestManager();
-        userManager = new UserManager();
-    }
 }

@@ -1,6 +1,5 @@
 package member.UI;
 
-import member.UI.MemberUI;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
@@ -36,6 +35,12 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
+        
+        /* Makes it so that when the user presses the enter button it will press
+           the search button (for convenience); The button's colour is also 
+           darkened in the UI to counteract the brightening from being the 
+           default button */
+        this.getRootPane().setDefaultButton(SearchBtn);
     }
     
     // Second constructor so that the username can be passed on
@@ -134,7 +139,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(SearchBarTxtf, gridBagConstraints);
 
-        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setBackground(new java.awt.Color(18, 18, 18));
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");

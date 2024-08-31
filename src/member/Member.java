@@ -1,7 +1,6 @@
 package member;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import obj.*;
 import static main.Utilities.*;
@@ -15,7 +14,8 @@ import static main.Utilities.*;
 public class Member {
     // Variables
     private int memberID;
-    private String fullName, username, password, IDNumber;
+    private final String IDNumber;
+    private String fullName, username, password;
     private LocalDateTime dateOfBirth;
     private char gender;
     private long[] statisticsArr;
@@ -71,54 +71,23 @@ public class Member {
 
     // Setters
     public void setMemberID(int memberID) {
-        int oldMemberID = this.memberID;
         this.memberID = memberID;
-        String changes[] = new String[1];
-        changes[0] = "MemberID=" + memberID;
-        String conditions = "WHERE MemberID=" + oldMemberID;
-        main.DatabaseManager.update("tblMembers", changes,
-                conditions);
     }
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
-        String changes[] = new String[1];
-        changes[0] = "MemberFullName=\"" + fullName + "\"";
-        String conditions = "WHERE MemberID=" + memberID;
-        main.DatabaseManager.update("tblMembers", changes,
-                conditions);
     }
 
     public void setDateOfBirth(LocalDateTime dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
-        // Formatter for access's insert format
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
-                + " hh:mm:ss a");
-        
-        String changes[] = new String[1];
-        changes[0] = "MemberDateOfBirth=#" + dtf.format(dateOfBirth) 
-                + "#";
-        String conditions = "WHERE MemberID=" + memberID;
-        main.DatabaseManager.update("tblMembers", changes,
-                conditions);
     }
 
     public void setGender(char gender) {
         this.gender = gender;
-        String changes[] = new String[1];
-        changes[0] = "MemberGender=\"" + gender + "\"";
-        String conditions = "WHERE MemberID=" + memberID;
-        main.DatabaseManager.update("tblMembers", changes,
-                conditions);
     }
 
     public void setUsername(String username) {
         this.username = username;
-        String changes[] = new String[1];
-        changes[0] = "MemberUsername=\"" + username + "\"";
-        String conditions = "WHERE MemberID=" + memberID;
-        main.DatabaseManager.update("tblMembers", changes,
-                conditions);
     }
 
     public String getPassword() {
@@ -129,8 +98,8 @@ public class Member {
         this.statisticsArr = statisticsArr;
     }
 
-    // Outputs all the variables excluding the password variable for security
-    // reasons
+    /* Outputs all the variables excluding the password variable for security
+       reasons */
     @Override
     public String toString() {
         return memberID + "^" + IDNumber + "^" + fullName + "^" + username + "^"
@@ -165,8 +134,8 @@ public class Member {
             }
         }
         
-        // Leaves the method before doing anything if the ID isn't found in the
-        // array
+        /* Leaves the method before doing anything if the ID isn't found in the
+           array */
         if (pos == -1) return;
         
         // Creates a temp array to store the smaller array
@@ -222,22 +191,18 @@ public class Member {
         return main.Hasher.verifyString(given, password);
     }
     
-    // Updates the user's password to the given password if the given old 
-    // password is correct
+    /* Updates the user's password to the given password if the given old 
+       password is correct */
     public String updatePassword(String old, String updated) {
         // Makes sure the given password is the correct password
-        if (checkPassword(old) != true) return "Incorrect"; 
-        else {
-            // Generates a new hash for the updated password
-            password = main.Hasher.hashString(updated);
-            
-            String changes[] = new String[1];
-            changes[0] = "MemberPassword=\"" + password + "\"";
-            String conditions = "WHERE MemberID=" + memberID;
-            main.DatabaseManager.update("tblMembers", changes,
-                    conditions);
-            return "Password updated";
-        }
+        if (checkPassword(old) != true) return "Incorrect";
+
+        // Generates a new hash for the updated password
+        password = main.Hasher.hashString(updated);
+        
+        // Returns that the operation was done successfully
+        return "Password updated";
+        
     }
     
     // Public facing interface to update the Member's stats using calcStatistics

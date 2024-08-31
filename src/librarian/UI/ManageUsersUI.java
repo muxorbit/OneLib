@@ -45,6 +45,12 @@ public class ManageUsersUI extends javax.swing.JFrame {
         catch (IOException exc) {
             System.out.println("Error: Logo not found!");
         }
+        
+        /* Makes it so that when the user presses the enter button it will press
+           the search button (for convenience); The button's colour is also 
+           darkened in the UI to counteract the brightening from being the 
+           default button */
+        this.getRootPane().setDefaultButton(SearchBtn);
     }
     
     /* Another constructor to be able to pass the username along to this UI
@@ -180,7 +186,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(RemoveUserBtn, gridBagConstraints);
 
-        SearchBtn.setBackground(new java.awt.Color(50, 50, 50));
+        SearchBtn.setBackground(new java.awt.Color(18, 18, 18));
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
@@ -348,6 +354,15 @@ public class ManageUsersUI extends javax.swing.JFrame {
     }//GEN-LAST:event_UsersListValueChanged
 
     private void EditUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditUserBtnActionPerformed
+        /* Checks if a user is selected, if not disables btns, leaves method &
+           tells user that it was an invalid seleciton */
+        if (UsersList.isSelectionEmpty()) {
+           usernameSelected = "";
+           updateBtns(false);
+           messageSender("Invalid Selection");
+           return;
+        }
+
         // Get type user then get pos and then recall and allow edit of its data
         if (userManager.checkUserType(usernameSelected).equals(
                 "Librarian")) { // If it is Librarian
@@ -359,6 +374,15 @@ public class ManageUsersUI extends javax.swing.JFrame {
     }//GEN-LAST:event_EditUserBtnActionPerformed
 
     private void RemoveUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveUserBtnActionPerformed
+        /* Checks if a user is selected, if not disables btns, leaves method &
+           tells user that it was an invalid seleciton */
+        if (UsersList.isSelectionEmpty()) {
+           usernameSelected = "";
+           updateBtns(false);
+           messageSender("Invalid Selection");
+           return;
+        }
+        
         // Prepares the message text for the confirmation dialog
         String message = "Are you sure you want to delete " 
                 + usernameSelected + "?";

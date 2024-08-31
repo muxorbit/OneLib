@@ -2,7 +2,7 @@ package librarian;
 
 /**
  *
- * @author Djkcool=
+ * @author Djkcool
  * OneLib
  */
 
@@ -33,22 +33,11 @@ public class Librarian {
 
     // Setters
     public void setLibrarianID(int ID) {
-        int oldLibrarianID = this.librarianID;
-        this.librarianID = ID;;
-        String changes[] = new String[1];
-        changes[0] = "LibrarianID=\"" + ID + "\"";
-        String conditions = "WHERE LibrarianID=" + oldLibrarianID;
-        main.DatabaseManager.update("tblLibrarians", changes,
-                conditions);
+        this.librarianID = ID;
     }
 
     public void setUsername(String uname) {
         this.username = uname;
-        String changes[] = new String[1];
-        changes[0] = "LibrarianUsername=\"" + uname + "\"";
-        String conditions = "WHERE LibrarianID=" + librarianID;
-        main.DatabaseManager.update("tblLibrarians", changes,
-                conditions);
     }
 
     // Outputs all the variables excluding the password variable for security
@@ -65,21 +54,17 @@ public class Librarian {
         return main.Hasher.verifyString(given, password);
     }
     
-    // Updates the user's password to the given password if the given old 
-    // password is correct
+    /* Updates the user's password to the given password if the given old 
+       password is correct */
     public String updatePassword(String old, String updated) {
         // Makes sure the given password is the correct password
-        if (checkPassword(old) != true) return "Incorrect"; 
-        else {
-            // Generates a new hash for the updated password
-            password = main.Hasher.hashString(updated);
+        if (checkPassword(old) != true) return "Incorrect";
+        
+        // Generates a new hash for the updated password
+        password = main.Hasher.hashString(updated);
             
-            String changes[] = new String[1];
-            changes[0] = "LibrarianPassword=\"" + password + "\"";
-            String conditions = "WHERE LibrarianID=" + librarianID;
-            main.DatabaseManager.update("tblLibrarians", changes,
-                    conditions);
-            return "Password updated";
-        }
+        // Returns that the operation was done successfully
+        return "Password updated";
+        
     }
 }

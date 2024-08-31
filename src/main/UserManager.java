@@ -381,10 +381,12 @@ public class UserManager {
         if (checkUserType(old).equalsIgnoreCase("Member")) {
             memberArr[findMemberUnamePos(old)].setUsername(
                     newUname);
+            saveMembers();
         } else if (checkUserType(old).equalsIgnoreCase(
                 "Librarian")) {
             librarianArr[findLibrarianUnamePos(old)].setUsername(
                     newUname);
+            saveLibrarians();
         }
         
         return "Username updated"; // Returns that the operation was successful
@@ -407,11 +409,23 @@ public class UserManager {
         
         // Checks if the user is a Member or a Librarian & updates accordingly
         if (checkUserType(username).equals("Member")) {
-            return memberArr[findMemberUnamePos(username)].updatePassword(
-                    oldPassword, newPassword);
-        } else if (checkUserType(username).equals("Librarian")) {
-            return librarianArr[findLibrarianUnamePos(username)]
+            /* Runs the method to update the Member's password and stores what
+               it returns */
+            String message = memberArr[findMemberUnamePos(username)]
                     .updatePassword(oldPassword, newPassword);
+            
+            // If the password was updated save the changes to the database
+            if (message.equals("Password updated")) saveMembers();
+            return message; // Returns what the method returned
+        } else if (checkUserType(username).equals("Librarian")) {
+            /* Runs the method to update the Member's password and stores what
+               it returns */
+            String message =  librarianArr[findLibrarianUnamePos(username)]
+                    .updatePassword(oldPassword, newPassword);
+            
+            // If the password was updated save the changes to the database
+            if (message.equals("Password updated")) saveLibrarians();
+            return message; // Returns what the method returned
         }
         
         return "Password updated"; // Returns that the operation was successful
