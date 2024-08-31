@@ -166,7 +166,11 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         ResetStatsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ResetStatsBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetStatsBtn.setText("Reset");
-        ResetStatsBtn.setActionCommand("Reset");
+        ResetStatsBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ResetStatsBtnActionPerformed(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 0;
@@ -308,6 +312,32 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
             messageSender(checkedQueryMsg, rootPane);
         }
     }//GEN-LAST:event_SearchBtnActionPerformed
+
+    private void ResetStatsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetStatsBtnActionPerformed
+        // Prepares the message text for the confirmation dialog
+        String message = "Are you sure you want to delete all of your history "
+                + "entries?\nYou will also reset your statistics!\nThis cannot "
+                + "be undone!";
+        
+        /* Shows the user the confirmation dialog message and stores what the 
+           user pressed */
+        int confirmResult = JOptionPane.showConfirmDialog(
+                rootPane, message, "Reset confirmation"
+                , JOptionPane.YES_NO_OPTION
+                , JOptionPane.WARNING_MESSAGE);
+        
+        /* If yes was selected will run the method to reset the history and send 
+           any message it returns */
+        if (confirmResult == JOptionPane.YES_OPTION) {
+            resetHistory(username); // Resets all of the history entries
+            updateHistoryListUI(); // Updates the list of history entries
+            updateStatisticsListUI(); // Update the statistics lists
+            
+            /* Displays a msg to the user to show that it was done succesfully 
+               via the global method for sending messages */
+            messageSender("Successful", rootPane);
+        }
+    }//GEN-LAST:event_ResetStatsBtnActionPerformed
 
     // Updates the lists of statistics
     private void updateStatisticsListUI() {

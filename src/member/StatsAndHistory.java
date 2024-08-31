@@ -19,6 +19,21 @@ import obj.HistoryEntry;
  */
 
 public class StatsAndHistory {
+    /* Resets the history of the Member with the given username (Keeps any 
+       entries that are checked out at the time of reset) */
+    public static void resetHistory(String username) {
+        // Gets the position of the Member with the given username
+        int pos = userManager.findMemberUnamePos(username);
+        
+        /* Gets the Member at that position (loaded and saved so change is saved
+           to database) */
+        Member currMember = userManager.getMember(pos);
+        currMember.resetHistory(); // Resets that Member's history
+        
+        // Saves the change to the manager (saves it to database)
+        userManager.setMember(currMember, username);
+    }
+    
     /* Gets the history but with '^' as separators instead of " - " and then 
        searches that history for the given query using the global searchList to
        get a string array with the entries that matched the query and that can

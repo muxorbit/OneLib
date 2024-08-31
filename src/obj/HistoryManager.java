@@ -3,6 +3,7 @@ package obj;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
+import static main.Utilities.CHECKED_OUT;
 import static main.Utilities.userManager;
 
 /**
@@ -167,7 +168,7 @@ public class HistoryManager {
            checked out saves them to the temporary array using the numEntries 
            var as position, then incs the count of entries to remain accurate */
         for (HistoryEntry historyArr1 : historyArr) {
-            if (!historyArr1.getBookStatus()) { // Checks if out
+            if (historyArr1.getBookStatus() == CHECKED_OUT) { // Checks if out
                 tempArr[numEntries] = historyArr1; // Save to temp array
                 numEntries++; // Inc num entries in temp
             }
