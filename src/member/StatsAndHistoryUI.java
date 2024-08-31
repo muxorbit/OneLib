@@ -1,17 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package member;
 
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import static main.Utilities.stringToArray;
+import static member.StatsAndHistory.*;
 
 /**
  *
- * @author djkpr
+ * @author Djkcool
  */
 public class StatsAndHistoryUI extends javax.swing.JFrame {
 
@@ -20,6 +18,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
      */
     
     private String username;
+    private String [][] statsArr;
     
     public StatsAndHistoryUI() {
         initComponents();
@@ -36,9 +35,13 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         }
     }
     
+    // Second constructor so that the username can be passed on
     public StatsAndHistoryUI(String username) {
         this();
         this.username = username;
+        
+        // Loads the statistics so that the Member can see them
+        updateStatisticsUI();
     }
 
     /**
@@ -70,6 +73,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Statistics and History");
+        setMinimumSize(new java.awt.Dimension(875, 400));
+        setPreferredSize(new java.awt.Dimension(875, 400));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -218,8 +223,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         BooksLoanedList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        BooksLoanedList.setMinimumSize(new java.awt.Dimension(100, 36));
-        BooksLoanedList.setPreferredSize(new java.awt.Dimension(100, 90));
+        BooksLoanedList.setMaximumSize(new java.awt.Dimension(200, 1000));
+        BooksLoanedList.setMinimumSize(new java.awt.Dimension(200, 500));
+        BooksLoanedList.setPreferredSize(new java.awt.Dimension(200, 500));
         BooksLoanedScrPn.setViewportView(BooksLoanedList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -235,7 +241,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         LoanLengthLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         LoanLengthLbl.setForeground(new java.awt.Color(225, 225, 225));
-        LoanLengthLbl.setText("<html>\nAve. length between loans:\n<br>\nSorted by genre (fast to slow)\n<html>");
+        LoanLengthLbl.setText("<html> Ave. length between loans: <br> Sorted by genre (slow to fast) <html>");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 7;
         gridBagConstraints.gridy = 2;
@@ -255,7 +261,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         LoanLengthList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        LoanLengthList.setPreferredSize(new java.awt.Dimension(100, 90));
+        LoanLengthList.setMaximumSize(new java.awt.Dimension(200, 500));
+        LoanLengthList.setMinimumSize(new java.awt.Dimension(200, 500));
+        LoanLengthList.setPreferredSize(new java.awt.Dimension(200, 500));
         LoanLengthScrPn.setViewportView(LoanLengthList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -290,6 +298,16 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         this.dispose(); // Perma close
     }//GEN-LAST:event_backBtnActionPerformed
 
+    // Updates the lists of statistics
+    private void updateStatisticsUI() {
+        // Gets the formatted statistics of the Member
+        this.statsArr = buildStatisticsList(username);
+        
+        // Updates the lists so that they display the statistics
+        BooksLoanedList.setListData(statsArr[0]);
+        LoanLengthList.setListData(statsArr[1]);
+    }
+    
     /**
      * @param args the command line arguments
      */

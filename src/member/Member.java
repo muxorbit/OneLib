@@ -18,7 +18,8 @@ public class Member {
     private String fullName, username, password, IDNumber;
     private LocalDateTime dateOfBirth;
     private char gender;
-    private String[] statisticsArr, historyArr;
+    private long[] statisticsArr;
+    private String[] historyArr;
     
 
     // Constructor
@@ -64,7 +65,7 @@ public class Member {
         return historyArr;
     }
 
-    public String[] getStatisticsArr() {
+    public long[] getStatisticsArr() {
         return statisticsArr;
     }
 
@@ -124,7 +125,7 @@ public class Member {
         return password;
     }
 
-    public void setStatisticsArr(String[] statisticsArr) {
+    public void setStatisticsArr(long[] statisticsArr) {
         this.statisticsArr = statisticsArr;
     }
 
@@ -226,9 +227,9 @@ public class Member {
         statisticsArr = calcStatistics(historyArr);
     }
     
-    private String [] calcStatistics(String[] hArr) {
+    private long [] calcStatistics(String[] hArr) {
         // Common variable
-        String returnArr [] = new String [50];
+        long returnArr [] = new long [50];
         
         // Variables
         int noBorrowed [] = new int[25];
@@ -247,11 +248,11 @@ public class Member {
         
         // Transfers first half into array that will be returned
         for (int i = 0; i < noBorrowed.length; i++) {
-            returnArr[i] = "" + noBorrowed[i];
+            returnArr[i] = noBorrowed[i];
         }
         
         // Calcs ave. length between loans per genre
-        String lengthBorrowed [] = calcLengths(hArr, totalTimeBorrowed
+        long lengthBorrowed [] = calcLengths(hArr, totalTimeBorrowed
                 , numBooksCheckedIn);
         
         // Moves second half into array to be returned
@@ -286,9 +287,9 @@ public class Member {
     }
     
     // Calcs ave. length between loans per genre and returns them in a str array
-    private String [] calcLengths(String hArr[], long totalTimeBorrowed []
+    private long [] calcLengths(String hArr[], long totalTimeBorrowed []
             , int numBooksCheckedIn []) {
-        String lengthBorrowed [] = new String[25];
+        long lengthBorrowed [] = new long[25];
         
         /* Goes through hArr, gets the entry & book, checks if it has been
         checked in & if so calcs how many secs it was borrowed for, adds it
@@ -324,29 +325,24 @@ public class Member {
             }
         }
         
-        /* Checks if there were any books checked in for each genre & if so,
-           gets the ave of the time it was borrowed for, & convs. it to days,
-           mins, secs, if none were checked in then sets it to 0d (inc tot.) */
+        /* Goes through each genre and checks if there were any books checked in
+           for that genre and if so gets the average time in seconds the genre 
+           was checked out for, if there weren't any books checked in, it sets 
+           the average time in seconds the genre was checked out for to 0 (does 
+           this to avoid div by 0 errors) */
         for (int i = 0; i < totalTimeBorrowed.length; i++) {
-            /* Makes sure that the genre had time that a book was checked out 
-               for (to avoid div by 0 errors) */
-            if (numBooksCheckedIn[i] != 0) {
-                long aveTotalSeconds = totalTimeBorrowed[i] / numBooksCheckedIn[i];
-                long aveTotalMinutes = aveTotalSeconds / 60;
-                long aveTotalHours = aveTotalMinutes / 60;
-                long aveTotalDays = aveTotalHours / 24;
+            long aveTotalSeconds = 0;
             
-                long aveSeconds = aveTotalSeconds % 60;
-                long aveMinutes = aveTotalMinutes % 60;
-                long aveHours = aveTotalHours % 24;
-        
-                lengthBorrowed[i] = "" + aveTotalDays + "d " + aveHours + "h " 
-                        + aveMinutes + "m " + aveSeconds + "s";
-            } else {
-                lengthBorrowed[i] = "0d";
+            // Checks if 1+ books checked in for genre
+            if (numBooksCheckedIn[i] > 0) {
+                aveTotalSeconds = totalTimeBorrowed[i] / numBooksCheckedIn[i];
             }
+            
+            lengthBorrowed[i] = aveTotalSeconds;
         }
         
-        return lengthBorrowed;
+        /* Returns the array containing the average on how long each genre was
+           checked out for in seconds */
+        return lengthBorrowed; 
     }
 }
