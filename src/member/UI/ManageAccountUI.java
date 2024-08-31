@@ -75,10 +75,13 @@ public class ManageAccountUI extends javax.swing.JFrame {
         PasswordUpdateBtn = new javax.swing.JButton();
         NewPasswordLbl = new javax.swing.JLabel();
         NewPasswordPf = new javax.swing.JPasswordField();
+        PasswordBtn = new javax.swing.JButton();
         backBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Account");
+        setMinimumSize(new java.awt.Dimension(400, 310));
+        setPreferredSize(new java.awt.Dimension(400, 310));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -389,6 +392,23 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(NewPasswordPf, gridBagConstraints);
 
+        PasswordBtn.setBackground(new java.awt.Color(50, 50, 50));
+        PasswordBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        PasswordBtn.setForeground(new java.awt.Color(225, 225, 225));
+        PasswordBtn.setText("Show");
+        PasswordBtn.setToolTipText("Shows/Hides the text in the old & new password fields");
+        PasswordBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PasswordBtnActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 14;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
+        getContentPane().add(PasswordBtn, gridBagConstraints);
+
         backBtn.setBackground(new java.awt.Color(50, 50, 50));
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
@@ -458,7 +478,9 @@ public class ManageAccountUI extends javax.swing.JFrame {
                 + "show your ID number.\n- To change your password you need to "
                 + "type your old password\ninto the textbox next to the old "
                 + "password text,\nthe new password into the textbox next to "
-                + "the new password text\nand then click the update.",
+                + "the new password text\nand then click the update.\n- Click "
+                + "the \"Show/Hide\" button to show/hide the text in the text\n"
+                + "fields next to the \"New/Old Password\" text.",
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
@@ -552,6 +574,21 @@ public class ManageAccountUI extends javax.swing.JFrame {
         messageSender(message, rootPane);
     }//GEN-LAST:event_PasswordUpdateBtnActionPerformed
 
+    private void PasswordBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordBtnActionPerformed
+        /* Checks what action the button says it will do and does it and then 
+           changes the buttons text to say that it will do the opposite the next
+           time it is pressed*/
+        if (PasswordBtn.getText().equals("Show")) {
+            OldPasswordPf.setEchoChar((char) 0);
+            NewPasswordPf.setEchoChar((char) 0);
+            PasswordBtn.setText("Hide");
+        } else {
+            OldPasswordPf.setEchoChar('*');
+            NewPasswordPf.setEchoChar('*');
+            PasswordBtn.setText("Show");
+        }
+    }//GEN-LAST:event_PasswordBtnActionPerformed
+
     // Sets the values for the fields from the Member's data
     private void setFields() {
         // Gets the user's data and saves it to the array
@@ -618,6 +655,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
     private javax.swing.JPasswordField NewPasswordPf;
     private javax.swing.JLabel OldPasswordLbl;
     private javax.swing.JPasswordField OldPasswordPf;
+    private javax.swing.JButton PasswordBtn;
     private javax.swing.JButton PasswordUpdateBtn;
     private javax.swing.JLabel TitleLbl;
     private javax.swing.JButton UsernameBtn;

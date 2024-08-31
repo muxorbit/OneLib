@@ -2,12 +2,14 @@ package librarian.UI;
 
 import com.toedter.calendar.JDateChooser;
 import java.awt.Color;
+import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
 import javax.imageio.ImageIO;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
@@ -259,11 +261,27 @@ public class ManageUsersUI extends javax.swing.JFrame {
            input the required info for a new Member */
         JTextField usernameField = new JTextField();
         JPasswordField passwordField = new JPasswordField();
+        JButton passwordBtn = new JButton("Show Password");
+        
+        // Adds what code the button will run when it is pressed
+        passwordBtn.addActionListener((ActionEvent e) -> {
+            /* Checks what action the button says it will do and does it & then 
+               changes the buttons text to say that it will do the opposite the
+               next time it is pressed*/
+            if (passwordBtn.getText().equals("Show Password")) {
+            passwordField.setEchoChar((char) 0);
+            passwordBtn.setText("Hide Password");
+        } else {
+            passwordField.setEchoChar('*');
+            passwordBtn.setText("Show Password");
+        }
+        });
         
         // Prepares the message for the first message
         Object[] message = {
         "Username", usernameField,
         "Password (min 8 characters):", passwordField,
+        passwordBtn,
         "User Type:"
         };
         
@@ -279,6 +297,13 @@ public class ManageUsersUI extends javax.swing.JFrame {
         // Stores what username and password the user entered
         String enteredUsername = usernameField.getText();
         char [] password = passwordField.getPassword();
+        
+        /* Makes sure that an option was selected (if not sends an error message
+           and returns from the method) */
+        if (userType == null) {
+            messageSender("Invalid");
+            return;
+        }
         
         /* Checks whether the user selected Librarian (option[0]) or Member 
            (option[1]) and displays messages and creates a user accordingly, 
@@ -470,15 +495,33 @@ public class ManageUsersUI extends javax.swing.JFrame {
         JTextField usernameField = new JTextField(selectedUsername);
         JPasswordField oldPasswordField = new JPasswordField();
         JPasswordField newPasswordField = new JPasswordField();
+        JButton passwordBtn = new JButton("Show Password");
+        
+        // Adds what code the button will run when it is pressed
+        passwordBtn.addActionListener((ActionEvent e) -> {
+            /* Checks what action the button says it will do and does it & then 
+               changes the buttons text to say that it will do the opposite the
+               next time it is pressed*/
+            if (passwordBtn.getText().equals("Show Password")) {
+            oldPasswordField.setEchoChar((char) 0);
+            newPasswordField.setEchoChar((char) 0);
+            passwordBtn.setText("Hide Password");
+        } else {
+            oldPasswordField.setEchoChar('*');
+            newPasswordField.setEchoChar('*');
+            passwordBtn.setText("Show Password");
+        }
+        });
         
         // Prepares the first message's layout
         Object[] message = {
-            "Leave the password fields empty to not update the password",
+            "Leave the password fields empty to not\nupdate the password",
             "Full name:", fullNameField,
             "Gender (1 character)", genderField,
             "Username:", usernameField,
             "Old Password:", oldPasswordField,
-            "New Password (min 8 characters):", newPasswordField
+            "New Password (min 8 characters):", newPasswordField,
+            passwordBtn
         };
         
         // Shows the first message
@@ -530,13 +573,31 @@ public class ManageUsersUI extends javax.swing.JFrame {
         JTextField usernameField = new JTextField(selectedUsername);
         JPasswordField oldPasswordField = new JPasswordField();
         JPasswordField newPasswordField = new JPasswordField();
+        JButton passwordBtn = new JButton("Show Password");
+        
+        // Adds what code the button will run when it is pressed
+        passwordBtn.addActionListener((ActionEvent e) -> {
+            /* Checks what action the button says it will do and does it & then 
+               changes the buttons text to say that it will do the opposite the
+               next time it is pressed*/
+            if (passwordBtn.getText().equals("Show Password")) {
+            oldPasswordField.setEchoChar((char) 0);
+            newPasswordField.setEchoChar((char) 0);
+            passwordBtn.setText("Hide Password");
+        } else {
+            oldPasswordField.setEchoChar('*');
+            newPasswordField.setEchoChar('*');
+            passwordBtn.setText("Show Password");
+        }
+        });
         
         // Prepares the message
         Object[] message = {
-            "Leave the password fields empty to not update the password",
+            "Leave the password fields empty to not\nupdate the password\n",
             "Username:", usernameField,
             "Old Password:", oldPasswordField,
-            "New Password (min 8 characters):", newPasswordField
+            "New Password (min 8 characters):", newPasswordField,
+            passwordBtn
         };
         
         // Shows the message

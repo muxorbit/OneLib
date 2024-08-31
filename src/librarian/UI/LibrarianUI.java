@@ -1,11 +1,15 @@
 package librarian.UI;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.JToggleButton;
 import librarian.backEnd.LibrarianBE;
 import static main.Utilities.messageSender;
 
@@ -365,13 +369,31 @@ public class LibrarianUI extends javax.swing.JFrame {
         JTextField usernameField = new JTextField();
         JPasswordField oldPassword = new JPasswordField();
         JPasswordField newPassword = new JPasswordField();
+        JButton passwordBtn = new JButton("Show Passwords");
+        
+        // Adds what code the button will run when it is pressed
+        passwordBtn.addActionListener((ActionEvent e) -> {
+            /* Checks what action the button says it will do and does it & then 
+               changes the buttons text to say that it will do the opposite the
+               next time it is pressed*/
+            if (passwordBtn.getText().equals("Show Passwords")) {
+            oldPassword.setEchoChar((char) 0);
+            newPassword.setEchoChar((char) 0);
+            passwordBtn.setText("Hide Passwords");
+        } else {
+            oldPassword.setEchoChar('*');
+            newPassword.setEchoChar('*');
+            passwordBtn.setText("Show Passwords");
+        }
+        });
         
         // Prepares the structure of the message
         Object[] message = {
         "Leave black to not update that field", " ",
         "Username:", usernameField,
         "Old Password:", oldPassword,
-        "New Password: (Min 8 chars)", newPassword
+        "New Password: (Min 8 chars)", newPassword,
+        passwordBtn
         };
 
         // Displays the message

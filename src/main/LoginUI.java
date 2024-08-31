@@ -54,6 +54,7 @@ public class LoginUI extends javax.swing.JFrame {
         LogoSeparatorLbl = new javax.swing.JLabel();
         UsernameLbl = new javax.swing.JLabel();
         PasswordLbl = new javax.swing.JLabel();
+        PasswordBtn = new javax.swing.JButton();
         UsernameTextFld = new javax.swing.JTextField();
         UserPasswordFld = new javax.swing.JPasswordField();
         LogInBtn = new javax.swing.JButton();
@@ -69,7 +70,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.gridwidth = 6;
+        gridBagConstraints.gridwidth = 7;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(43, 96, 0, 89);
         getContentPane().add(LogoLbl, gridBagConstraints);
@@ -100,6 +101,28 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(9, 156, 0, 0);
         getContentPane().add(PasswordLbl, gridBagConstraints);
+        PasswordLbl.getAccessibleContext().setAccessibleDescription("");
+
+        PasswordBtn.setBackground(new java.awt.Color(50, 50, 50));
+        PasswordBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        PasswordBtn.setForeground(new java.awt.Color(225, 225, 225));
+        PasswordBtn.setText("Show");
+        PasswordBtn.setToolTipText("Shows/Hides the text in the password field");
+        PasswordBtn.setMaximumSize(new java.awt.Dimension(59, 28));
+        PasswordBtn.setMinimumSize(new java.awt.Dimension(59, 28));
+        PasswordBtn.setPreferredSize(new java.awt.Dimension(59, 28));
+        PasswordBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PasswordBtnActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 5;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
+        getContentPane().add(PasswordBtn, gridBagConstraints);
 
         UsernameTextFld.setBackground(new java.awt.Color(50, 50, 50));
         UsernameTextFld.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -113,7 +136,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridwidth = 6;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.ipadx = 143;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
@@ -127,7 +150,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 5;
+        gridBagConstraints.gridwidth = 6;
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.ipadx = 143;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
@@ -182,6 +205,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 5;
         gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(HelpBtn, gridBagConstraints);
@@ -249,29 +273,33 @@ public class LoginUI extends javax.swing.JFrame {
                 + "trying to go into an already existing account press the "
                 + "\"Log in\" button.\n- If you are trying to make an new "
                 + "account click on the create account button\nand a pop up "
-                + "will appear asking you to enter any other necessary info.",
+                + "will appear asking you to enter any other necessary info.\n-"
+                + " Click the \"Show/Hide\" button to show/hide the text in the"
+                + " text field next to\nthe \"Password\" text.",
                 "OneLib - Login - Help"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
     private void LogInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogInBtnActionPerformed
-        // Call with main
-        //String[] args = new String[] {""};
-        //MemberUI.main(args);
-        //LibrarianUI.main(args);
-        
         // Attempts to log the user in
         String username = UsernameTextFld.getText();
         String loginStatus = loginUser(username
                 , String.valueOf(UserPasswordFld.getPassword()));
         accountHandler(loginStatus, username);
-        
-        //LibrarianUI librarianUI = new LibrarianUI();
-        //librarianUI.setVisible(true);
-        
-        //this.setVisible(false); // Temp close
-        //this.dispose(); // Perma close
     }//GEN-LAST:event_LogInBtnActionPerformed
+
+    private void PasswordBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PasswordBtnActionPerformed
+        /* Checks what action the button says it will do and does it and then 
+           changes the buttons text to say that it will do the opposite the next
+           time it is pressed*/
+        if (PasswordBtn.getText().equals("Show")) {
+            UserPasswordFld.setEchoChar((char) 0);
+            PasswordBtn.setText("Hide");
+        } else {
+            UserPasswordFld.setEchoChar('*');
+            PasswordBtn.setText("Show");
+        }
+    }//GEN-LAST:event_PasswordBtnActionPerformed
 
     /* Handles the output from the creation/login methods and will login or 
        emit an error message depending on the output, if it is Member or 
@@ -336,6 +364,7 @@ public class LoginUI extends javax.swing.JFrame {
     private javax.swing.JButton LogInBtn;
     private javax.swing.JLabel LogoLbl;
     private javax.swing.JLabel LogoSeparatorLbl;
+    private javax.swing.JButton PasswordBtn;
     private javax.swing.JLabel PasswordLbl;
     private javax.swing.JPasswordField UserPasswordFld;
     private javax.swing.JLabel UsernameLbl;
