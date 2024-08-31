@@ -19,6 +19,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     
     private String username;
     private String [][] statsArr;
+    private String [] historyArr;
     
     public StatsAndHistoryUI() {
         initComponents();
@@ -40,8 +41,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         this();
         this.username = username;
         
-        // Loads the statistics so that the Member can see them
-        updateStatisticsUI();
+        // Loads the statistics and history so that the Member can see them
+        updateStatisticsListUI();
+        updateHistoryListUI();
     }
 
     /**
@@ -60,7 +62,6 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         SearchBarTxtf = new javax.swing.JTextField();
         SearchBtn = new javax.swing.JButton();
         HistoryLbl = new javax.swing.JLabel();
-        ResetHistoryBtn = new javax.swing.JButton();
         ResetStatsBtn = new javax.swing.JButton();
         HistoryScrlPn = new javax.swing.JScrollPane();
         HistoryList = new javax.swing.JList<>();
@@ -145,44 +146,33 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         HistoryLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HistoryLbl.setForeground(new java.awt.Color(225, 225, 225));
-        HistoryLbl.setText("History:");
+        HistoryLbl.setText("<html>\nHistory:\n<br>\nSorted by most recent to oldest\n<html>"); // NOI18N
+        HistoryLbl.setMinimumSize(new java.awt.Dimension(200, 32));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTH;
-        gridBagConstraints.insets = new java.awt.Insets(0, 6, 6, 0);
+        gridBagConstraints.gridwidth = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 12, 0, 0);
         getContentPane().add(HistoryLbl, gridBagConstraints);
-
-        ResetHistoryBtn.setBackground(new java.awt.Color(165, 22, 11));
-        ResetHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        ResetHistoryBtn.setForeground(new java.awt.Color(225, 225, 225));
-        ResetHistoryBtn.setText("Reset History");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 2;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
-        getContentPane().add(ResetHistoryBtn, gridBagConstraints);
 
         ResetStatsBtn.setBackground(new java.awt.Color(165, 22, 11));
         ResetStatsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ResetStatsBtn.setForeground(new java.awt.Color(225, 225, 225));
-        ResetStatsBtn.setText("Reset Statistics");
+        ResetStatsBtn.setText("Reset");
+        ResetStatsBtn.setActionCommand("Reset");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(15, 6, 0, 0);
+        gridBagConstraints.gridx = 7;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 101);
         getContentPane().add(ResetStatsBtn, gridBagConstraints);
 
         HistoryList.setBackground(new java.awt.Color(50, 50, 50));
         HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HistoryList.setForeground(new java.awt.Color(225, 225, 225));
         HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book Title - Author - ISBN - Genre - Date of Loan" };
+            String[] strings = { "Book Title - Author - ISBN - Genre - Date checked out - Date Checked In" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
@@ -282,13 +272,13 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
         JOptionPane.showMessageDialog(rootPane, "- The \"Back\" "
-                + "button goes back to the member's page.\n- The \"Reset "
-                + "History\" & \"Reset Statistics\" buttons open up a"
-                + "\nconfirmation dialog box & then resets your history/stats."
-                + "\n- The \"Search\" button searches the list of history "
-                + "entries\nfor any text you entered in the textbox next to it."
-                + "\n- If you click on any item in the list of history entries "
-                + "it selects it.",
+                + "button goes back to the member's page.\n- The \"Reset\""
+                + "button open up a confirmation dialog box &\nthen resets your "
+                + "history & stats.\n- The \"Search\" button searches the list "
+                + "of history entries\nfor any text you entered in the textbox "
+                + "next to it.\n- The history list is in the format: Book title"
+                + " - Author -\nISBN - Genre - Date of check out - Date of check"
+                + " in/\ndue date - Status",
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
@@ -299,13 +289,23 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     }//GEN-LAST:event_backBtnActionPerformed
 
     // Updates the lists of statistics
-    private void updateStatisticsUI() {
+    private void updateStatisticsListUI() {
         // Gets the formatted statistics of the Member
         this.statsArr = buildStatisticsList(username);
         
         // Updates the lists so that they display the statistics
         BooksLoanedList.setListData(statsArr[0]);
         LoanLengthList.setListData(statsArr[1]);
+    }
+    
+    
+    // Updates the history list
+    private void updateHistoryListUI() {
+        // Gets the formatted history of the Member
+        this.historyArr = buildHistoryList(username);
+        
+        // Updates the history list to show the Member's history
+        HistoryList.setListData(historyArr);
     }
     
     /**
@@ -354,7 +354,6 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     private javax.swing.JLabel LoanLengthLbl;
     private javax.swing.JList<String> LoanLengthList;
     private javax.swing.JScrollPane LoanLengthScrPn;
-    private javax.swing.JButton ResetHistoryBtn;
     private javax.swing.JButton ResetStatsBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;

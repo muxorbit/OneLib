@@ -1,8 +1,14 @@
 package member;
 
-import java.util.Arrays;
+import java.time.LocalDateTime;
+import static main.Utilities.CHECKED_IN;
+import static main.Utilities.bookManager;
 import static main.Utilities.genreArr;
+import static main.Utilities.historyManager;
+import static main.Utilities.isWholeNumber;
 import static main.Utilities.userManager;
+import obj.Book;
+import obj.HistoryEntry;
 
 /**
  *
@@ -12,6 +18,40 @@ import static main.Utilities.userManager;
  */
 
 public class StatsAndHistory {
+    /* Gets the history for the Member with the given username and then returns
+       the formatted version of it so that it can be shown to the user */
+    public static String [] buildHistoryList(String username) {
+        // Gets the history of the member with the given username
+        String [] history = userManager.getMember(
+                userManager.findMemberUnamePos(username))
+                .getHistoryArr();
+        
+        // Creates an array that will store the formatted history
+        String [] formattedHistory = new String[history.length];
+        
+        // Counter variable to be used in the following for loop
+        int count = 0;
+        
+        /* Iterates through each history item and puts the formatted version of
+           it in formattedHistory; goes from last to first it the formatted 
+           array but first to last in the old array (using the count variable) 
+           so that the array is inverted so that it is in the order of most
+           recent to oldest */
+        for (int i = formattedHistory.length - 1; i >= 0 ; i--) {
+            formattedHistory[i] = buildHistoryListEntry(history[count]);
+            count++; // Increments count
+        }
+        
+        /* Checks if there are any history entries, if not returns that there is
+           no history */
+        if (formattedHistory.length == 0) {
+            formattedHistory = new String [1];
+            formattedHistory[0] = "No History";
+        }
+        
+        return formattedHistory; // Returns the array of the formatted history
+    }
+    
     /* Gets the statistics for the Member with the given username and then 
        returns the formatted version of them in a 2D array (part, statistic) */
     public static String [][] buildStatisticsList(String username) {
@@ -35,6 +75,50 @@ public class StatsAndHistory {
         
         // Returns the array with the formatted statistics
         return statisticsArr;
+    }
+    
+    /* Gets the data associated with the given historyID and formats into a
+       readable string that will eventually be seen by the user */
+    private static String buildHistoryListEntry(String historyID) {
+        // Makes sure that the ID is a valid number
+        if (!isWholeNumber(historyID)) return "";
+        
+        // Gets the history entry with the given ID
+        HistoryEntry currEntry = historyManager.getEntry(
+                historyManager.findHistoryIDPos(
+                        Integer.parseInt(historyID)));
+        
+        // Gets the data from the history entry
+        LocalDateTime dateOfCheckOut = currEntry.getCheckOutDate();
+        boolean status = currEntry.getBookStatus();
+        int bookID = currEntry.getBookID();
+        
+        // Gets the book with the given book ID
+        Book currEntryBook = bookManager.getBook(
+                bookManager.findBookIDPos(bookID));
+        
+        // Gets the data from the book
+        String title = currEntryBook.getTitle();
+        String author = currEntryBook.getAuthor();
+        String ISBN = currEntryBook.getISBN();
+        String genre = currEntryBook.getGenre();
+        
+        // Prepares the readable string with some of the formatted data
+        String historyListEntry = title + " - " + author + " - " + ISBN + " - " 
+                + genre + " - " + dateOfCheckOut + " - ";
+        
+        /* Gets whether the history entry is checked in or not, if it is then it
+           will add the date it was checked in and the fact that it is checked 
+           in to the readable string, if not it will add the due date and that 
+           it is checked out to the readable string */
+        if (status == CHECKED_IN) {
+            historyListEntry += currEntry.getCheckInDate() + " - In";
+        } else {
+            // Due date is +14d from check out date
+            historyListEntry += dateOfCheckOut.plusDays(14) + " - Out";
+        }
+        
+        return historyListEntry; // Returns the readable string with the data
     }
     
     /* Formats the books borrowed by genre part of the statistics and returns 
