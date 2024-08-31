@@ -89,14 +89,10 @@ public class StatsAndHistory {
     /* Gets the statistics for the Member with the given username and then 
        returns the formatted version of them in a 2D array (part, statistic) */
     public static String [][] buildStatisticsList(String username) {
-        // Updates the Member's statistics
-        userManager.getMember(userManager.findMemberUnamePos(username))
-                .updateStatistics();
-        
         // Gets the statistics in the raw format
         long [] rawStatistics = userManager.getMember(
                 userManager.findMemberUnamePos(username))
-                .getStatisticsArr();
+                .calcStatistics();
         
         // Creates an array that will contain the formatted statistics
         String [][] statisticsArr = new String [2][25];

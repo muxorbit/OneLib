@@ -18,7 +18,6 @@ public class Member {
     private String fullName, username, password;
     private LocalDateTime dateOfBirth;
     private char gender;
-    private long[] statisticsArr;
     private String[] historyArr;
     
 
@@ -33,7 +32,6 @@ public class Member {
         this.dateOfBirth = dob;
         this.gender = g;
         this.historyArr = hBID;
-        this.statisticsArr = calcStatistics(hBID);
     }
 
     // Getters
@@ -65,10 +63,6 @@ public class Member {
         return historyArr;
     }
 
-    public long[] getStatisticsArr() {
-        return statisticsArr;
-    }
-
     // Setters
     public void setMemberID(int memberID) {
         this.memberID = memberID;
@@ -94,10 +88,6 @@ public class Member {
         return password;
     }
 
-    public void setStatisticsArr(long[] statisticsArr) {
-        this.statisticsArr = statisticsArr;
-    }
-
     /* Outputs all the variables excluding the password variable for security
        reasons */
     @Override
@@ -121,7 +111,6 @@ public class Member {
                 , historyArr.length);
         tempArr[historyArr.length] = hE;
         historyArr = tempArr;
-        updateStatistics();
     }
     
     // Removes a specific history entry from a Member's history
@@ -152,7 +141,6 @@ public class Member {
         
         // Overrides the old array with the new smaller array
         historyArr = tempArr;
-        updateStatistics();
     }
     
     /* Deletes all the users history entries (only user facing) (keeps any that
@@ -182,8 +170,6 @@ public class Member {
            array to the main array */
         if (numEntries > 0) System.arraycopy(tempArr, 0, historyArr
                 , 0, numEntries);
-
-        updateStatistics(); // Updates the Member's stats to match the change
     }
     
     // Method to check password of user, can do outside, here for convenience
@@ -205,12 +191,7 @@ public class Member {
         
     }
     
-    // Public facing interface to update the Member's stats using calcStatistics
-    public void updateStatistics() {
-        statisticsArr = calcStatistics(historyArr);
-    }
-    
-    private long [] calcStatistics(String[] hArr) {
+    public long [] calcStatistics() {
         // Common variable
         long returnArr [] = new long [50];
         
@@ -227,7 +208,7 @@ public class Member {
         }
         
         // Number of books borrowed per genre
-        noBorrowed = calcNumBorrowed(hArr, noBorrowed);
+        noBorrowed = calcNumBorrowed(historyArr, noBorrowed);
         
         // Transfers first half into array that will be returned
         for (int i = 0; i < noBorrowed.length; i++) {
@@ -235,7 +216,7 @@ public class Member {
         }
         
         // Calcs ave. length between loans per genre
-        long lengthBorrowed [] = calcLengths(hArr, totalTimeBorrowed
+        long lengthBorrowed [] = calcLengths(historyArr, totalTimeBorrowed
                 , numBooksCheckedIn);
         
         // Moves second half into array to be returned
