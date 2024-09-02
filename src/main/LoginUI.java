@@ -67,6 +67,8 @@ public class LoginUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Login");
         setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        setMinimumSize(new java.awt.Dimension(543, 300));
+        setPreferredSize(new java.awt.Dimension(543, 300));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         LogoLbl.setIcon(new javax.swing.ImageIcon(getClass().getResource("/SmallLogoName.png"))); // NOI18N
@@ -312,11 +314,66 @@ public class LoginUI extends javax.swing.JFrame {
         switch (result) {
             case "Member" :
                 MemberUI memberUI = new MemberUI(username);
+                
+                /* The below code is repeated everywhere where a new page is
+                   loaded as because the different pages are the varaible types
+                   there is no common variable type and therefore it has to be
+                   repeated and done individually for each page (ex. class 
+                   LibrarianUI and ManageBooksUI is a different variable type to
+                   MemberUI and ManageAccountUI) */
+                
+                /* Checks if the current screen is maximised and if so sets the
+                   next screen to maximised, if not sets size and location */
+                if(this.getExtendedState() == LoginUI.MAXIMIZED_BOTH){
+                    memberUI.setExtendedState(MemberUI.MAXIMIZED_BOTH);
+                } else {
+                    /* Gets the location of the current window and then sets
+                       the location of the new window to the location of the
+                       current window */
+                    memberUI.setLocation(this.getLocation());
+                    
+                    /* Checks if the current height of the open window is bigger 
+                       than the default height of the new window, if so it will 
+                       set the height of the new window to match that of the
+                       current window */
+                    if (this.getHeight() >= memberUI.getHeight()) {
+                        memberUI.setSize(memberUI.getWidth()
+                                , this.getHeight());
+                    }
+        
+                    /* Checks if current width is bigger than the new window's
+                       default, if so sets width to current width */
+                    if (this.getWidth() >= memberUI.getWidth()) {
+                        memberUI.setSize(this.getWidth()
+                                , memberUI.getHeight());
+                    }
+                }
+                
                 memberUI.setVisible(true);
                 this.dispose();
                 break;
             case "Librarian" :
                 LibrarianUI librarianUI = new LibrarianUI(username);
+                
+                /* See accountHandler method for comments for below code (done
+                   so that there aren't a lot of repeated comments) */
+                if(this.getExtendedState() == LoginUI.MAXIMIZED_BOTH){
+                    librarianUI.setExtendedState(
+                            LibrarianUI.MAXIMIZED_BOTH);
+                } else {
+                    librarianUI.setLocation(this.getLocation());
+            
+                    if (this.getHeight() >= librarianUI.getHeight()) {
+                        librarianUI.setSize(librarianUI.getWidth()
+                                , this.getHeight());
+                    }
+            
+                    if (this.getWidth() >= librarianUI.getWidth()) {
+                        librarianUI.setSize(this.getWidth()
+                                , librarianUI.getHeight());
+                    }
+                }
+                
                 librarianUI.setVisible(true);
                 this.dispose();
                 break;

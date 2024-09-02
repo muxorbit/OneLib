@@ -243,6 +243,25 @@ public class MemberUI extends javax.swing.JFrame {
     private void ManageBooksBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageBooksBtnActionPerformed
         // Creates new page
         ManageBooksUI manageBooksUI = new ManageBooksUI(username);
+        
+        /* See main.LoginUI's accountHandler method for comments for below code
+           (done so that there aren't a lot of repeated comments) */
+        if(this.getExtendedState() == MemberUI.MAXIMIZED_BOTH){
+            manageBooksUI.setExtendedState(ManageBooksUI.MAXIMIZED_BOTH);
+        } else {
+            manageBooksUI.setLocation(this.getLocation());
+            
+            if (this.getHeight() >= manageBooksUI.getHeight()) {
+                manageBooksUI.setSize(manageBooksUI.getWidth()
+                        , this.getHeight());
+            }
+            
+            if (this.getWidth() >= manageBooksUI.getWidth()) {
+                    manageBooksUI.setSize(this.getWidth()
+                            , manageBooksUI.getHeight());
+            }
+        }
+        
         manageBooksUI.setVisible(true); // Shows new page
         this.dispose(); // Closes this apge
     }//GEN-LAST:event_ManageBooksBtnActionPerformed
@@ -265,18 +284,77 @@ public class MemberUI extends javax.swing.JFrame {
 
     private void ManageAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ManageAccountBtnActionPerformed
         ManageAccountUI manageAccountUI = new ManageAccountUI(username);
+        
+        /* See main.LoginUI's accountHandler method for comments for below code
+           (done so that there aren't a lot of repeated comments) */
+        if(this.getExtendedState() == MemberUI.MAXIMIZED_BOTH){
+            manageAccountUI.setExtendedState(
+                    ManageAccountUI.MAXIMIZED_BOTH);
+        } else {
+            manageAccountUI.setLocation(this.getLocation());
+            
+            if (this.getHeight() >= manageAccountUI.getHeight()) {
+                manageAccountUI.setSize(manageAccountUI.getWidth()
+                        , this.getHeight());
+            }
+            
+            if (this.getWidth() >= manageAccountUI.getWidth()) {
+                manageAccountUI.setSize(this.getWidth()
+                        , manageAccountUI.getHeight());
+            }
+        }
+        
         manageAccountUI.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_ManageAccountBtnActionPerformed
 
     private void StatsHistoryBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StatsHistoryBtnActionPerformed
         StatsAndHistoryUI statsAndHistoryUI = new StatsAndHistoryUI(username);
+        
+        /* See main.LoginUI's accountHandler method for comments for below code
+           (done so that there aren't a lot of repeated comments) */
+        if(this.getExtendedState() == MemberUI.MAXIMIZED_BOTH){
+            statsAndHistoryUI.setExtendedState(
+                    StatsAndHistoryUI.MAXIMIZED_BOTH);
+        } else {
+            statsAndHistoryUI.setLocation(this.getLocation());
+            
+            if (this.getHeight() >= statsAndHistoryUI.getHeight()) {
+                statsAndHistoryUI.setSize(statsAndHistoryUI.getWidth()
+                        , this.getHeight());
+            }
+            
+            if (this.getWidth() >= statsAndHistoryUI.getWidth()) {
+                statsAndHistoryUI.setSize(this.getWidth()
+                        , statsAndHistoryUI.getHeight());
+            }
+        }
+        
         statsAndHistoryUI.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_StatsHistoryBtnActionPerformed
 
     private void SignOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignOutBtnActionPerformed
         main.LoginUI loginUI = new main.LoginUI();
+        
+        /* See main.LoginUI's accountHandler method for comments for below code
+           (done so that there aren't a lot of repeated comments) */
+        if(this.getExtendedState() == MemberUI.MAXIMIZED_BOTH){
+            loginUI.setExtendedState(main.LoginUI.MAXIMIZED_BOTH);
+        } else {
+            loginUI.setLocation(this.getLocation());
+            
+            if (this.getHeight() >= loginUI.getHeight()) {
+                loginUI.setSize(loginUI.getWidth()
+                        , this.getHeight());
+            }
+            
+            if (this.getWidth() >= loginUI.getWidth()) {
+                loginUI.setSize(this.getWidth()
+                        , loginUI.getHeight());
+            }
+        }
+        
         loginUI.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_SignOutBtnActionPerformed

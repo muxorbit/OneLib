@@ -360,6 +360,25 @@ public class ManageUsersUI extends javax.swing.JFrame {
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         // Goes back to LibrarianUI
         LibrarianUI librarianUI = new LibrarianUI(username);
+        
+        /* See main.LoginUI's accountHandler method for comments for below code
+           (done so that there aren't a lot of repeated comments) */
+        if(this.getExtendedState() == ManageUsersUI.MAXIMIZED_BOTH){
+            librarianUI.setExtendedState(LibrarianUI.MAXIMIZED_BOTH);
+        } else {
+            librarianUI.setLocation(this.getLocation());
+            
+            if (this.getHeight() >= librarianUI.getHeight()) {
+                librarianUI.setSize(librarianUI.getWidth()
+                        , this.getHeight());
+            }
+            
+            if (this.getWidth() >= librarianUI.getWidth()) {
+                librarianUI.setSize(this.getWidth()
+                        , librarianUI.getHeight());
+            }
+        }
+        
         librarianUI.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed

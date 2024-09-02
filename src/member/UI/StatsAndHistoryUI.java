@@ -83,7 +83,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Statistics and History");
-        setMinimumSize(new java.awt.Dimension(875, 400));
+        setMinimumSize(new java.awt.Dimension(875, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -301,6 +301,25 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
         MemberUI memberUI = new MemberUI(username);
+        
+        /* See main.LoginUI's accountHandler method for comments for below code
+           (done so that there aren't a lot of repeated comments) */
+        if(this.getExtendedState() == ManageAccountUI.MAXIMIZED_BOTH){
+            memberUI.setExtendedState(MemberUI.MAXIMIZED_BOTH);
+        } else {
+            memberUI.setLocation(this.getLocation());
+            
+            if (this.getHeight() >= memberUI.getHeight()) {
+                memberUI.setSize(memberUI.getWidth()
+                        , this.getHeight());
+            }
+            
+            if (this.getWidth() >= memberUI.getWidth()) {
+                memberUI.setSize(this.getWidth()
+                        , memberUI.getHeight());
+            }
+        }
+        
         memberUI.setVisible(true);
         this.dispose(); // Perma close
     }//GEN-LAST:event_backBtnActionPerformed
