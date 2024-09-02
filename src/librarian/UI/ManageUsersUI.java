@@ -6,7 +6,6 @@ import java.awt.event.ActionEvent;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
 import java.util.Date;
 import javax.imageio.ImageIO;
 import javax.swing.JButton;
@@ -19,6 +18,7 @@ import static librarian.backEnd.ManageUsers.*;
 import static main.Login.createLibrarian;
 import static main.Login.createMember;
 import static main.Utilities.checkQuery;
+import static main.Utilities.localDateTimeToDate;
 import static main.Utilities.userManager;
 import member.Member;
 
@@ -536,8 +536,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
            zone and converting that to a Instant and from that to a Date */
         LocalDateTime dobLdt = selectedMember.getDateOfBirth() ;
         Date dobDate;
-        dobDate = Date.from(dobLdt.atZone(ZoneId.systemDefault())
-                .toInstant());
+        dobDate = localDateTimeToDate(dobLdt);
         
         // Sets the date picker's default selection to the date of birth
         dobPicker.setDate(dobDate);

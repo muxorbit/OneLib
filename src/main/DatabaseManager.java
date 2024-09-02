@@ -6,7 +6,10 @@ import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
+import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
+import java.sql.Timestamp;
+import static main.Utilities.outputFormatter;
 
 /**
  *
@@ -155,7 +158,11 @@ public class DatabaseManager {
         return returnStr;
     }
     
-    /* Example of how to use the insert method:
+    /* Inserts values into the given table in the database with the given 
+       columns, values, values' types, and conditions; The values are added 
+       separately to the prepared statement to avoid SQL injection
+    
+    Example of how to use the insert method:
     LocalDateTime ldt = LocalDateTime.now();
     DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MM/dd/yyyy"
             + " hh:mm:ss a");
@@ -170,7 +177,7 @@ public class DatabaseManager {
     DatabaseManager.insert("tblMembers", columns, values, "");
     */
     public static void insert(String tbl, String [] columns, String [] values,
-            String conditions) {
+            String valueTypes [], String conditions) {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
@@ -204,7 +211,7 @@ public class DatabaseManager {
             String tempV = "";
             
             for (int i = 0; i < values.length; i++) {
-                tempV += values[i] + ", ";
+                tempV += "?, ";
             }
             
             if (tempV.contains(",")) {
@@ -218,6 +225,9 @@ public class DatabaseManager {
             
             // Execute the SQL command
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
+            
+            sqlStmt = addValuesToStatement(sqlStmt, values, valueTypes);
+            
             sqlStmt.executeUpdate();
             
             sqlStmt.close();
@@ -232,7 +242,8 @@ public class DatabaseManager {
     change[0] = "MemberUsername=\"JDxUpdated\"";
     DatabaseManager.update("tblMembers", change, "WHERE MemberID=1");
     */
-    public static void update(String tbl, String change [], String conditions) {
+    public static void update(String tbl, String change []
+            , String changeTypes [], String conditions) {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
@@ -245,7 +256,7 @@ public class DatabaseManager {
             
             // Adds each change in the array to the statement
             for (int i = 0; i < change.length; i++) {
-                sql += change[i] + ", ";
+                sql += "?, ";
             }
             
             if (sql.contains(",")) {
@@ -259,6 +270,10 @@ public class DatabaseManager {
             
             // Execute the SQL command
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
+            
+            sqlStmt = addValuesToStatement(sqlStmt, change
+                    , changeTypes);
+            
             sqlStmt.executeUpdate();
             
             sqlStmt.close();
@@ -366,11 +381,63 @@ public class DatabaseManager {
         return returnInt;
     }
     
+    /* Gets each value and its associated type and then adds it to the prepared
+       statement according to it's data type */
+    private static PreparedStatement addValuesToStatement(
+            PreparedStatement sqlStmt, String values [], String valueTypes[]) {
+        try {
+            // Iterates through each variable and adds it to the statement
+            for (int i = 0; i < values.length; i++) {
+                switch (valueTypes[i]) {
+                    case "String":
+                        sqlStmt.setString(i + 1, values[i]);
+                        break;
+                    case "int":
+                        sqlStmt.setInt(i + 1, Integer.parseInt(values[i]));
+                        break;
+                    case "boolean":
+                        sqlStmt.setBoolean(i + 1
+                                , Boolean.parseBoolean(values[i]));
+                        break;
+                    case "Date":
+                        /* Makes sure the date exists and if not it sets the 
+                           date in the database to null */
+                        if (values[i] == null) {
+                            sqlStmt.setNull(i + 1, java.sql.Types.TIMESTAMP);
+                            break;
+                        }
+                        
+                        /* Parses the LocalDateTime from a string (string so all
+                           var types can be passed) */
+                        LocalDateTime ldt = LocalDateTime.parse(values[i]
+                                , outputFormatter);
+                        
+                        /* Converts the ldt to a timestamp so that it can be 
+                           added to the database and then adds it to the 
+                           statement */
+                        sqlStmt.setTimestamp(i + 1
+                                , Timestamp.valueOf(ldt));
+                        break;
+                    default:
+                        /* If it is not one of the known data types it will just
+                           enter nothing into the database as it can't enter it
+                           if it doesn't know what data type it is */
+                        sqlStmt.setNull(i + 1, java.sql.Types.NULL);
+                        break;
+                 }
+            } 
+        } catch (SQLException ex) {
+            displayDatabaseError(ex);
+        }
+        
+        return sqlStmt;
+    }
+    
     /* Displays a message to the user telling them that there is something wrong
        with the database (ex. if they delete the database it will tell them the
        database is missing) and then exits the program as it cannot function 
        properly without the databse functioning */
-    public static void displayDatabaseError(SQLException ex) {
+    private static void displayDatabaseError(SQLException ex) {
         JOptionPane.showMessageDialog(null
                 , "Error! There is a problem with the database!"
                         + "\nError code: " + ex 

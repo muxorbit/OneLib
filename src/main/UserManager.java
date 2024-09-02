@@ -1,7 +1,6 @@
 package main;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import member.*;
 import librarian.*;
@@ -499,18 +498,21 @@ public class UserManager {
             // Values to be inserted
             String values [] = new String [8];
             values[0] = "" + memberArr[i].getMemberID();
-            values[1] = "\"" + memberArr[i].getFullName() + "\"";
-            values[2] = "#" + toAccessFormatter.format(
-                    memberArr[i].getDateOfBirth()) + "#"; 
-            values[3] = "\"" + memberArr[i].getGender() + "\"";
-            values[4] = "" + memberArr[i].getIDNumber();
-            values[5] = "\"" + memberArr[i].getUsername() + "\"";
-            values[6] = "\"" + memberArr[i].getPassword() + "\"";
-            values[7] = "\"" + Arrays.toString(memberArr[i].getHistoryArr()) + "\"";
+            values[1] = memberArr[i].getFullName();
+            values[2] = outputFormatter.format(
+                    memberArr[i].getDateOfBirth()); 
+            values[3] = "" + memberArr[i].getGender();
+            values[4] = memberArr[i].getIDNumber();
+            values[5] = memberArr[i].getUsername();
+            values[6] = memberArr[i].getPassword();
+            values[7] = Arrays.toString(memberArr[i].getHistoryArr());
+            
+            String valueTypes [] = {"int", "String", "Date", "String", "String"
+                    , "String", "String", "String"};
             
             // Inserts data into database
             main.DatabaseManager.insert("tblMembers", columns, values
-                    , "");
+                    , valueTypes, "");
         }
     }
     
@@ -528,12 +530,14 @@ public class UserManager {
             // Values to be inserted
             String values [] = new String [3];
             values[0] = "" + librarianArr[i].getLibrarianID();
-            values[1] = "\"" + librarianArr[i].getUsername() + "\"";
-            values[2] = "\"" + librarianArr[i].getPassword() + "\"";
+            values[1] = librarianArr[i].getUsername();
+            values[2] = librarianArr[i].getPassword();
+            
+            String valueTypes [] = {"int", "String", "String"};
             
             // Inserts
             main.DatabaseManager.insert("tblLibrarians", columns, values
-                    , "");
+                    , valueTypes, "");
         }
     }
 }

@@ -1,7 +1,9 @@
 package main;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.Scanner;
 import javax.swing.JOptionPane;
 import javax.swing.JRootPane;
@@ -33,10 +35,6 @@ public class Utilities {
     // Loading from access formatter
     public static final DateTimeFormatter fromAccessFormatter = 
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS");
-    
-    // Saving to access formatter
-    public static final DateTimeFormatter toAccessFormatter =
-            DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm:ss a");
     
     // Output format
     public static final DateTimeFormatter outputFormatter = 
@@ -95,17 +93,14 @@ public class Utilities {
     }
     
     /* Checks whether the given string violates any set rules (data validation),
-       to prevent things like SQL injection */
+       so that strings are more readable for people managing them (ex. 
+       Librarians) */
     public static boolean violationChecker(String str) {
         // Prepares variables for the validation checking
         str = str.toLowerCase();
         boolean valid = true;
         String violations [] = {"(", ")", "{", "}", "[", "]", "\""
-                , "_", ";", "<", ">", "\\", "|", "+", "-", "=", "`", "~"
-                , "select", "insert", "delete", "update", "drop", " tbl", "*"
-                , "^", "where", "order by", "group by", " count", " top "
-                , " distinct ", " from ", "having ", " into", "values ", "set "
-                , " avg"};
+                , ";", "<", ">", "\\", "|", "+", "=", "~", "*", "^"};
         
         /* Loops through every possible violation & checks if any match, if so
            it sets the boolean to show that the string is invalid & stops 
@@ -210,6 +205,14 @@ public class Utilities {
         }
         
         return returnArr; // Returns the entries found
+    }
+    
+    /* Converts the given LocalDateTime to a Date by converting the 
+       LocalDateTime to a ZonedDateTime which is then converted to an instant 
+       and from there is converted to a date which is returned */
+    public static Date localDateTimeToDate(LocalDateTime ldt) {
+        return Date.from(ldt.atZone(ZoneId.systemDefault())
+                .toInstant());
     }
     
     /* Converts the given array of strings separated by the given oldSeparator 

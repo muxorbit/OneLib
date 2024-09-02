@@ -298,13 +298,15 @@ public class RequestManager {
             // Values to be inserted
             String values [] = new String [4];
             values[0] = "" + requestArr[i].getRequestID();
-            values[1] = "" + requestArr[i].getISBN();
+            values[1] = requestArr[i].getISBN();
             values[2] = "" + requestArr[i].getRequestOwned();
             values[3] = "" + requestArr[i].getRequestAmount();
             
+            String valueTypes [] = {"int", "String", "boolean", "int"};
+            
             // Inserts data into database
             main.DatabaseManager.insert("tblRequests", columns, values
-                    , "");
+                    , valueTypes, "");
         }
     }
 }

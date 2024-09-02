@@ -8,6 +8,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import member.Member;
 import static main.Utilities.lengthChecker;
+import static main.Utilities.localDateTimeToDate;
 import static main.Utilities.userManager;
 import static main.Utilities.violationChecker;
 
@@ -179,7 +180,6 @@ public class ManageAccount {
                 .getDateOfBirth();
         
         // Converts LocalTimeDate to date and returns it
-        return Date.from(dobLdt.atZone(ZoneId.systemDefault())
-                .toInstant());
+        return localDateTimeToDate(dobLdt);
     }
 }

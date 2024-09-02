@@ -91,10 +91,20 @@ public class BookManager {
         if (!lengthChecker(title, 250, 1) 
                 || !lengthChecker(author, 250, 1)) return "Length";
         
-        // Makes sure the title and author don't violate any rules
-        if (!violationChecker(title) || !violationChecker(author)) {
+        // Makes sure the author doesn't violate any rules
+        if (!violationChecker(author)) {
             return "Violation";
         }
+        
+        /* Not checking title as many book titles contain things that would 
+           violate the rules like () or "" or + or = etc. and so by checking
+           book titles for violations many books with these characters in their
+           titles would be blocked; This should not cause any problems as books
+           can only be added by Librarians (who are trusted to be disciplined 
+           and shouldn't try to violate any rules) and even if they tried to do
+           anything because the program uses prepared statements there should be
+           no issues relating to SQL injection and so the symbols can be 
+           accepted */
         
         /* Checks the ISBN and genre with their own specific checkers for 
            violations and whether they are in the correct format (ISBN) or are
@@ -127,9 +137,13 @@ public class BookManager {
                 || !lengthChecker(author, 250, 1)) return "Length";
         
         // Makes sure the title and author don't violate any rules
-        if (!violationChecker(title) || !violationChecker(author)) {
+        if (!violationChecker(author)) {
             return "Violation";
         }
+        
+        /* Not checking title as there are many book titles that would cause
+           violations - for more info see comment about this in the insert 
+           method above */
         
         /* Checks the ISBN and genre with their own specific checkers for 
            violations and whether they are in the correct format (ISBN) or are
@@ -515,16 +529,19 @@ public class BookManager {
             // Values to be inserted
             String values [] = new String [7];
             values[0] = "" + bookArr1.getBookID();
-            values[1] = "\"" + bookArr1.getISBN() + "\"";
-            values[2] = "\"" + bookArr1.getTitle() + "\"";
-            values[3] = "\"" + bookArr1.getAuthor() + "\"";
+            values[1] = bookArr1.getISBN();
+            values[2] = bookArr1.getTitle();
+            values[3] = bookArr1.getAuthor();
             values[4] = "" + bookArr1.getStatus();
             values[5] = "" + bookArr1.getCheckOutTimes();
-            values[6] = "\"" + bookArr1.getGenre() + "\"";
+            values[6] = bookArr1.getGenre();
+            
+            String valueTypes[] = {"int", "String", "String", "String"
+                    , "boolean", "int", "String"};
             
             // Inserts data into database
             main.DatabaseManager.insert("tblBooks", columns, values
-                    , "");
+                    , valueTypes, "");
         }
     }
 }

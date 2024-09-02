@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.Arrays;
 import static main.Utilities.CHECKED_OUT;
 import static main.Utilities.fromAccessFormatter;
-import static main.Utilities.toAccessFormatter;
+import static main.Utilities.outputFormatter;
 import static main.Utilities.userManager;
 
 /**
@@ -298,20 +298,24 @@ public class HistoryManager {
             values[0] = "" + historyArr1.getHistoryID();
             values[1] = "" + historyArr1.getBookID();
             values[2] = "" + historyArr1.getBookStatus();
-            values[3] = "#" + toAccessFormatter.format(
-                    historyArr1.getCheckOutDate()) + "#";
+            values[3] = outputFormatter.format(
+                    historyArr1.getCheckOutDate());
             LocalDateTime checkInDate = historyArr1.getCheckInDate();
+            
             /* Checks if the book has a check in date, if not it resets to the
             default value */
             if (checkInDate == null) {
                 values[4] = null;
             } else {
-                values[4] = "#" + toAccessFormatter.format(checkInDate)
-                        + "#";
+                values[4] = outputFormatter.format(checkInDate);
             }
+            
             values[5] = "" + historyArr1.getMemberID();
+            
+            String valueTypes [] = {"int", "int", "boolean", "Date", "Date"
+                    , "int"};
             main.DatabaseManager.insert("tblHistory", columns, values
-                    , "");
+                    , valueTypes, "");
         }
     }
 }
