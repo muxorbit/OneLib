@@ -123,6 +123,9 @@ public class Utilities {
     
     // Converts a given string to a string array
     public static String[] stringToArray(String arrStr) {        
+        // Makes sure that the string isn't empty (if it is returns nothing)
+        if (arrStr.isBlank()) return new String [0];
+        
         // Prepares the variables to be used
         arrStr = arrStr.substring(1, arrStr.length() - 1);
         int numberElements = 0;

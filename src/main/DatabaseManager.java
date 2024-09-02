@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -17,7 +18,12 @@ public class DatabaseManager {
     // Variables
     private static Connection conn;
     public static final String DATABASEPATH = "jdbc:ucanaccess://res/OneLib.acc"
-            + "db";
+            + "db;jackcessOpener=main.CryptCodecOpener";
+    
+    /* Variable to access database, char array and different name so that it 
+       cannot be grabbed from memory */
+    private static final char [] openSesame = {'v', 'X', '7', '3', 'v', '&', '1'
+            , '2', 'T', 'U', 'n', '6', '7', '!', '8', 'T', 'H', '&', '!', 'g'};
     
     /* Runs a select command on the DB with all given parameters
     Example of how to use the select method:
@@ -34,12 +40,12 @@ public class DatabaseManager {
     public static String [][] select(String tbl, String fields[], int top,
             boolean distinct, String group[], String having, String order[],
             String conditions) {
-        
         // Placeholder string array to be replaced with actual returned values
         String[][] returnStr = new String[0][0];
         
         try {
-            conn = DriverManager.getConnection(DATABASEPATH);
+            conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
+                    , String.valueOf(openSesame));
             String sql = "SELECT ";
             
             // Adds the TOP part of the statement if there is
@@ -144,7 +150,7 @@ public class DatabaseManager {
             // Closes the database connection as done with it
             conn.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            displayDatabaseError(ex);
         }
         return returnStr;
     }
@@ -167,7 +173,8 @@ public class DatabaseManager {
             String conditions) {
         try {
             // Variables
-            conn = DriverManager.getConnection(DATABASEPATH);
+            conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
+                    , String.valueOf(openSesame));
             String sql = "INSERT INTO ";
             
             sql += tbl;
@@ -213,9 +220,10 @@ public class DatabaseManager {
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
             sqlStmt.executeUpdate();
             
+            sqlStmt.close();
             conn.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            displayDatabaseError(ex);
         }
     }
     
@@ -227,7 +235,8 @@ public class DatabaseManager {
     public static void update(String tbl, String change [], String conditions) {
         try {
             // Variables
-            conn = DriverManager.getConnection(DATABASEPATH);
+            conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
+                    , String.valueOf(openSesame));
             String sql = "UPDATE ";
             
             // No need for check for whether the change array is empty as this
@@ -252,9 +261,10 @@ public class DatabaseManager {
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
             sqlStmt.executeUpdate();
             
+            sqlStmt.close();
             conn.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            displayDatabaseError(ex);
         }
     }
     
@@ -263,7 +273,8 @@ public class DatabaseManager {
     public static void delete(String tbl, String conditions) {
         try {
             // Variables
-            conn = DriverManager.getConnection(DATABASEPATH);
+            conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
+                    , String.valueOf(openSesame));
             String sql = "DELETE FROM ";
             
             sql += tbl;
@@ -275,9 +286,10 @@ public class DatabaseManager {
             int rows = 0;
             sqlStmt.executeUpdate();
             
+            sqlStmt.close();
             conn.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            displayDatabaseError(ex);
         }
     }
     
@@ -291,7 +303,8 @@ public class DatabaseManager {
         String returnStr = "";
         try {
             // Variables
-            conn = DriverManager.getConnection(DATABASEPATH);
+            conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
+                    , String.valueOf(openSesame));
             String sql = "SELECT AVG(";
             
             // Adds the column & table to get the average from
@@ -309,9 +322,10 @@ public class DatabaseManager {
                 returnStr = rs.getString(1);
             }
             
+            sqlStmt.close();
             conn.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            displayDatabaseError(ex);
         }
         return returnStr;
     }
@@ -327,7 +341,8 @@ public class DatabaseManager {
         int returnInt = -1;
         try {
             // Variables
-            conn = DriverManager.getConnection(DATABASEPATH);
+            conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
+                    , String.valueOf(openSesame));
             String sql = "SELECT COUNT(";
             
             // Adds the column & table to get the average from
@@ -343,10 +358,24 @@ public class DatabaseManager {
                 returnInt = rs.getInt(1);
             }
             
+            sqlStmt.close();
             conn.close();
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            displayDatabaseError(ex);
         }
         return returnInt;
+    }
+    
+    /* Displays a message to the user telling them that there is something wrong
+       with the database (ex. if they delete the database it will tell them the
+       database is missing) and then exits the program as it cannot function 
+       properly without the databse functioning */
+    public static void displayDatabaseError(SQLException ex) {
+        JOptionPane.showMessageDialog(null
+                , "Error! There is a problem with the database!"
+                        + "\nError code: " + ex 
+                        + "\nPlease reinstall the program!"
+                , "Database Error!", JOptionPane.ERROR_MESSAGE);
+        System.exit(0);
     }
 }

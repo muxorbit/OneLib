@@ -179,7 +179,12 @@ public class StatisticsCalculator {
                 , fields, 3, false, group, ""
                 , order, "");
         
+        // Outputs a smaller amount of genres if there is less than 3 being used
         if (DB.length == 0) return "";
+        if (DB.length == 1) return "[" + DB[0][0] + " - " + DB[0][1] + "]";
+        if (DB.length == 2) return "[" + DB[0][0] + " - " + DB[0][1] + ", "
+                + DB[1][0] + " - " + DB[1][1] + "]";
+        
         return "[" + DB[0][0] + " - " + DB[0][1] + ", " + DB[1][0] + " - " 
                 + DB[1][1] + ", " + DB[2][0] + " - " + DB[2][1] + "]";
     }
@@ -191,7 +196,13 @@ public class StatisticsCalculator {
         String DBBooks[][] = main.DatabaseManager.select("tblBooks"
                 , fieldsBooks, 3, true, EMPTY, ""
                 , orderBooks, "");
+        
+        // Outputs a smaller amount of books if there are less than 3
         if (DBBooks.length == 0) return "";
+        if (DBBooks.length == 1) return "[" + DBBooks[0][0] + "]";
+        if (DBBooks.length == 2) return "[" + DBBooks[0][0] + ", " 
+                + DBBooks[1][0] + "]";
+        
         return "[" + DBBooks[0][0] + ", " + DBBooks[1][0] + ", "
                 + DBBooks[2][0] + "]";
     }
