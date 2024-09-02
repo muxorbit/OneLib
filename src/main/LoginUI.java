@@ -9,6 +9,7 @@ import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import static main.Login.*;
+import static main.Utilities.messageSender;
 
 /**
  *
@@ -30,7 +31,9 @@ public class LoginUI extends javax.swing.JFrame {
                     "res/Cropped400x400Logo.png")));
             }
         catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
+            /* If the icon isn't found it sends a message to the user telling 
+               them that the icon is missing and how to fix it */
+            messageSender("Icon missing", rootPane);
         }
         
         /* Makes it so that when the user presses the enter button it does the

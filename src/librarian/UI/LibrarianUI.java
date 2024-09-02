@@ -1,7 +1,6 @@
 package librarian.UI;
 
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
@@ -9,7 +8,6 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
-import javax.swing.JToggleButton;
 import librarian.backEnd.LibrarianBE;
 import static main.Utilities.messageSender;
 
@@ -35,7 +33,9 @@ public class LibrarianUI extends javax.swing.JFrame {
                     "res/Cropped400x400Logo.png")));
             }
         catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
+            /* If the icon isn't found it sends a message to the user telling 
+               them that the icon is missing and how to fix it */
+            messageSender("Icon missing", rootPane);
         }
     }
     

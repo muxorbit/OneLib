@@ -6,6 +6,7 @@ import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import static librarian.backEnd.Statistics.*;
 import static librarian.StatisticsCalculator.calcStatistics;
+import static main.Utilities.messageSender;
 import static main.Utilities.stringToArray;
 
 /**
@@ -31,7 +32,9 @@ public class StatisticsUI extends javax.swing.JFrame {
                     + "Logo.png")));
             }
         catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
+            /* If the icon isn't found it sends a message to the user telling 
+               them that the icon is missing and how to fix it */
+            messageSender("Icon missing", rootPane);
         }
     }
     

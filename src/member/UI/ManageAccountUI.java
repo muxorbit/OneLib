@@ -32,7 +32,9 @@ public class ManageAccountUI extends javax.swing.JFrame {
                     + "Logo.png")));
             }
         catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
+            /* If the icon isn't found it sends a message to the user telling 
+               them that the icon is missing and how to fix it */
+            messageSender("Icon missing", rootPane);
         }
     }
     

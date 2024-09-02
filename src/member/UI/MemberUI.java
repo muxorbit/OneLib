@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import static main.Utilities.messageSender;
 import static member.backEnd.MemberBE.updateNotifications;
 
 /**
@@ -29,7 +30,9 @@ public class MemberUI extends javax.swing.JFrame {
                     + "Logo.png")));
             }
         catch (IOException exc) {
-            System.out.println("Error: Logo not found!");
+            /* If the icon isn't found it sends a message to the user telling 
+               them that the icon is missing and how to fix it */
+            messageSender("Icon missing", rootPane);
         }
     }
     

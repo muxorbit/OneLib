@@ -388,6 +388,11 @@ public class Utilities {
                         , "Error: Limit reached"
                         , errorMessageType);
                 break;
+            case "Icon missing":
+                JOptionPane.showMessageDialog(rootPane
+                        , "Error: Icon not found!\nTo fix please restore icon "
+                                + "or reinstall program!"
+                        , "Error: Icon missing", errorMessageType);
         }
     }
 }
