@@ -5,7 +5,6 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.Scanner;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JRootPane;
 import obj.*;
@@ -152,57 +151,45 @@ public class Utilities {
         return returnArr; // Returns the proper array
     }
     
-    /* Searches the given string array (that should be separated by '^') for the
-       given query and returns what is found in a string array, if nothing is 
-       found or the method need to return it returns the given fallback */
-    public static String [] searchList(String query, String [] allEntries
-            , String fallBack) {
-        // Checks if the query contains the forbidden char & return if so
-        if (query.contains("^")) {
-            String returnStr [] = {fallBack};
-            return returnStr;
-        }
+    /* Searches the given 2D string array for the given query and returns what 
+       is found in a 2D string array ready to be put in a table */
+    public static String [][] searchTable(String query
+            , String [][] allEntries) {
+        /* Makes sure that there are entries to search, if not returns that
+           nothing was found */
+        if (allEntries.length <= 0) return new String [0][0];
         
-        // Prepares array for the string data to be loaded into
-        String foundEntries [] = new String[allEntries.length];
+        // Prepares 2D array for the entry data to be loaded into
+        String foundEntries [][] = new String[allEntries.length]
+                [allEntries[0].length];
         int numFound = 0;
         
         /* Iterates through all of the entries and their data and checks
            the data for the query and if it is found it copies the entry
            and its data to the array of entries found that will be returned */
-        for (String entry : allEntries) {
-            // Scanner used to remove the seperators in the entry's data
-            Scanner sc = new Scanner(entry).useDelimiter("^");
-            
-            while (sc.hasNext()) {
-                // Gets part of the entry's data
-                String data = sc.next().toLowerCase(); 
-                
-                // Checks if the data contains the query
-                if (data.contains(query.toLowerCase())) {
+        for (String [] entry : allEntries) {
+            // Iterates through each entry's fields
+            for (String entry1 : entry) {
+                if (entry1.toLowerCase().contains(query.toLowerCase())) {
                     foundEntries[numFound] = entry;
                     numFound++;
+                    
+                    /* Breaks out of entry field for loop as no longer need to
+                       keep search that entry as match was found */
+                    break;
                 }
             }
         }
         
         // Sets up an array of the correct size that will be returned
-        String returnArr [] = new String [numFound];
+        String returnArr[][] = new String [0][0];
         
-        /* If there are no entries it will change the array so that it will 
-           display that there are no entries to the user, if there are it will 
-           move that over to an array of the proper size, and convert it so that
-           it displays in the correct format to the user */
-        if (returnArr.length == 0) {
-            returnArr = new String [1];
-            returnArr[0] = fallBack;
-        } else {
+        /* Checks if there were any entries found, if so copies any found 
+           entries to the return array, if not it will be left empty */
+        if (numFound > 0) {
+            returnArr = new String [numFound][foundEntries[0].length];
             System.arraycopy(foundEntries, 0, returnArr, 0
-                    , numFound); // Moves to properly sized array
-            
-            // Corrects the format; \\ as ^ is a special symbol
-            returnArr = convertSeparators("\\^", " - "
-                    , returnArr);
+                        , numFound); // Moves to properly sized array
         }
         
         return returnArr; // Returns the entries found

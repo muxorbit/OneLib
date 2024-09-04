@@ -4,7 +4,6 @@ import com.toedter.calendar.JDateChooser;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.Scanner;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import librarian.Librarian;
@@ -151,151 +150,155 @@ public class ManageUsers {
         return returnStr;
     }
     
-    /* Find the username in the given string and returns it so that it can be 
-       used to do opertaions on that user */
-    public static String getSelectedUsername(String selected) {
-        // Makes sure the string isn't empty
-        if (selected == null) return "";
-        if (selected.isBlank()) return "";
+    /* Gets all the users and their data and puts it in a 2D string array so 
+       that it can be used to display a table of all the users to the user */
+    public static String [][] updateUserTable() {
+        // Prepares a 2D array to store all the users for the table
+        String userList [][] = new String [userManager.getNumberLibrarians() 
+                + userManager.getNumberMembers()][6];
         
-        // Scans the selected given string
-        Scanner sc = new Scanner(selected).useDelimiter(" - ");
-        
-        // Gets the first part of the displayed string (username) and stores it
-        String username = sc.next();
-        
-        sc.close(); // Closes the scanner as it is no longer needed
-        
-        /* Checks to make sure that the string exists, if it doesn't it returns
-           an empty string (to signal that the username wasn't found/gotten) */
-        if (username == null) return "";
-        return username; // Returns the 1st part of the disp. string (username)
-    }
-    
-    /* Gets all the users and their data and puts it in a string array so that
-       it can be used to display a list of all the users to the user */
-    public static String [] updateUserList() {
-        String userList [] = new String[userManager.getNumberLibrarians() 
-                + userManager.getNumberMembers()];
-        
-        /* Iterates through all the librarians in the database, gets their data 
+        /* Iterates through all the Librarians in the database, gets their data 
            & formats it, then puts it in the array to be returned */
         for (int i = 0; i < userManager.getNumberLibrarians(); i++) {
             // Gets the Librarian at the curr pos (i)
             Librarian currLibrarian = userManager.getLibrarian(i);
             
-            /* Converts & stores that Librarian in the array as a string (just
-               stores username and a piece of text that says "Librarian" to 
-               make it clear to the user that users with that text are 
-               libraians) */
-            userList[i] = currLibrarian.getUsername() + " - Librarian";
+            // Converts and stores that Librarian in the array
+            userList[i] = buildLibrarianTableEntry(currLibrarian);
         }
         
         /* Iterates through all the Members, gets their data, formats it, then
-           puts it in the array to be returned*/
+           puts it in the array to be returned */
         for (int i = 0; i < userManager.getNumberMembers(); i++) {
             // Gets the Member at the current position (i)
             Member currMember = userManager.getMember(i);
+            
             // Converts and stores that Member in the array
             userList[i + userManager.getNumberLibrarians()] 
-                    = buildMemberListEntry(currMember);
+                    = buildMemberTableEntry(currMember);
         }
         
-        return userList; // Returns the list of users
+        return userList; // Returns the 2D array for the table
     }
     
     /* Searches all the users for the given string query, searches Librarians &
-       then Members, copies all that were found and their data to 1 array that 
-       is returned that contains all of the users, regardless of type */
-    public static String [] searchUsers(String query) {
+       then Members, copies all that were found and their data to a 2D array 
+       that is returned that contains all of the users, regardless of type */
+    public static String [][] searchUsers(String query) {
         /* Searches for the query in the Librarians and then in the Members and
-           stores what was found in string arrays */
-        String librariansFound [] = searchLibrarians(query);
-        String membersFound [] = searchMembers(query);
+           stores what was found in 2D string arrays */
+        String librariansFound [][] = searchLibrarians(query);
+        String membersFound [][] = searchMembers(query);
         
         // Prepares a string array to store both in the same array to return it
-        String userList [] = new String[librariansFound.length 
-                + membersFound.length];
+        String userList [][] = new String[librariansFound.length 
+                + membersFound.length][6];
         
         /* Checks if the arrays have anything in them and if so copies the 
-           arrays over into the 1 array that will be returned, if not then it 
-           will update the array that will be returned so that it returns that 
-           no users were found */
+           arrays over into the 1 array that will be returned */
         if (librariansFound.length > 0) {
             System.arraycopy(librariansFound, 0, userList, 0
                     , librariansFound.length);
         } if (membersFound.length > 0) {
             System.arraycopy(membersFound, 0, userList
                     , librariansFound.length, membersFound.length);
-        } if (librariansFound.length <= 0 && membersFound.length <= 0) {
-            userList = new String [1];
-            userList[0] = "No users";
-        }
+        } 
         
-        
-        return userList; // Returns the array with the list of users found
+        return userList; // Returns the array with the table of users found
     }
     
     /* Searches all the Members for the given string query, converts all the 
-        Members found from Members to strings in an array using their data */
-    private static String [] searchMembers(String query) {
+        Members found from Members to string arrays in an array using their data
+    */
+    private static String [][] searchMembers(String query) {
         // Searches for query and loads into array
         Member membersFound [] = userManager.searchMembers(query);
         
+        // Allows user to search user type
+        if ("Members".contains(query)) {
+            membersFound = userManager.getMemberArr();
+        }
+        
         // Prepares array for the string data to be loaded into
-        String memberList [] = new String[membersFound.length];
+        String memberList [][] = new String[membersFound.length][6];
         
         /* Iterates through all the Members that were found, gets their data &
            formats it then puts it in the array to be returned */
         for (int i = 0; i < memberList.length; i++) {
             Member currMember = membersFound[i];
-            memberList[i] = buildMemberListEntry(currMember);
+            memberList[i] = buildMemberTableEntry(currMember);
         }
         
         return memberList; // Returns the list of Members found
     }
     
     /* Searches all the Librarians for the given string query, converts all the
-       Librarians found from Librarians to strings in an array using their 
+       Librarians found from Librarians to string arrays in an array using their 
        data */
-    private static String [] searchLibrarians(String query) {
+    private static String [][] searchLibrarians(String query) {
         // Searches for query and loads into array
         Librarian librariansFound [] = userManager.searchLibrarians(query);
         
+        // Allows user to search user type
+        if ("Librarians".contains(query)) {
+            librariansFound = userManager.getLibrarianArr();
+        }
+        
         // Prepares array for the string data to be loaded into
-        String librarianList [] = new String[librariansFound.length];
+        String librarianList [][] = new String[librariansFound.length][6];
         
         /* Iterates through all the Members that were found, gets their data &
            formats it then puts it in the array to be returned */
         for (int i = 0; i < librarianList.length; i++) {
             Librarian currLibrarian = librariansFound[i];
-            librarianList[i] = currLibrarian.getUsername() + " - Librarian";
+            librarianList[i] = buildLibrarianTableEntry(currLibrarian);
         }
         
         return librarianList; // Returns the list of Members found
     }
     
-    /* Gets the data from the given Member and formats it into a readable string
-       that can be returned to the user later on */
-    private static String buildMemberListEntry(Member currMember) {
-        // Prepares string that data will be returned in
-        String memberListEntry;
+    /* Gets the data from the given Member and formats it into a string array
+       that can be returned to the user in a table later on */
+    private static String [] buildMemberTableEntry(Member currMember) {
+        // Prepares string array that data will be returned in
+        String [] memberTableEntry = new String [6];
+        
+        // Saves user type
+        memberTableEntry[0] = "Member";
         
         // Gets the data from the Member and stores it
-        String username = currMember.getUsername();
-        String fullName = currMember.getFullName();
+        memberTableEntry[1] = currMember.getUsername();
+        memberTableEntry[2] = currMember.getFullName();
         LocalDateTime dateOfBirthDate = currMember.getDateOfBirth();
-        String gender = "" + currMember.getGender();
-        String numOfLoans = "" + currMember.getHistoryArr().length;
+        memberTableEntry[4] = "" + currMember.getGender();
+        memberTableEntry[5] = "" + currMember.getHistoryArr().length;
         
-        // Converts the date to the user's local date format
+        // Converts the date to the user's local date format and stores it
         DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE;
-        String dateOfBirth = formatter.format(dateOfBirthDate);
+        memberTableEntry[3] = formatter.format(dateOfBirthDate);
         
-        // Formats that data into a readable string
-        memberListEntry = username + " - " + fullName + " - " + dateOfBirth 
-                + " - " + gender + " - " + numOfLoans;
-        
-        return memberListEntry; // Returns said string
+        return memberTableEntry; // Returns said string array
     }
+    
+    /* Gets the data from the given Librarian and formats it into a string array
+       that can be returned to the user in a table later on (Only user type and
+       username, all other fields are empty) */
+    private static String [] buildLibrarianTableEntry(Librarian currLibrarian) {
+        // Prepares string array that data will be returned in
+        String [] librarianTableEntry = new String [6];
+        
+        /* Converts & stores that Librarian in the array as a string array 
+           (just stores user type and username, all other fields are left
+           empty) */
+        librarianTableEntry[0] = "Librarian";
+        librarianTableEntry[1] = currLibrarian.getUsername();
+            
+        // Sets the rest of the field to empty as only Members use them
+        for (int j = 2; j < librarianTableEntry.length; j++) {
+            librarianTableEntry[j] = "";
+        }
+            
+        return librarianTableEntry; // Returns string array with data
+    }
+    
 }

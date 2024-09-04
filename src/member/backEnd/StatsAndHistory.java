@@ -1,14 +1,12 @@
 package member.backEnd;
 
-import java.time.LocalDateTime;
 import member.Member;
-import static main.Utilities.CHECKED_IN;
 import static main.Utilities.bookManager;
 import static main.Utilities.genreArr;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
 import static main.Utilities.outputFormatter;
-import static main.Utilities.searchList;
+import static main.Utilities.searchTable;
 import static main.Utilities.userManager;
 import obj.Book;
 import obj.HistoryEntry;
@@ -36,31 +34,30 @@ public class StatsAndHistory {
         userManager.setMember(currMember, username);
     }
     
-    /* Gets the history but with '^' as separators instead of " - " and then 
-       searches that history for the given query using the global searchList to
-       get a string array with the entries that matched the query and that can
-       be displayed as a list to the user */
-    public static String [] searchHistory(String query, String username) {
-        /* Loads all the history entries data into a string that to be searched
-           separated by the special char '^' so that there is no interference 
-           if the normal " - " separator comes up anywhere in the data */
-        String allEntries [] = buildHistoryList(username,"^");
+    /* Gets the history array and then searches that array for the given query
+       using the global searchTable method to get a 2D string array with the
+       entries that matched the query and that can be displayed as a table to
+       the user */
+    public static String [][] searchHistory(String query
+            , String username) {
+        /* Loads all the history entries data into a 2D string array that can be
+           searched */
+        String allEntries [][] = buildHistoryTable(username);
         
-        // Runs the global list searcher and returns what it returns
-        return searchList(query, allEntries, "No History Entries");
+        // Runs the global table searcher and returns what it returns
+        return searchTable(query, allEntries);
     }
     
     /* Gets the history for the Member with the given username and then returns
        the formatted version of it so that it can be shown to the user */
-    public static String [] buildHistoryList(String username
-            , String separator) {
+    public static String [][] buildHistoryTable(String username) {
         // Gets the history of the member with the given username
         String [] history = userManager.getMember(
                 userManager.findMemberUnamePos(username))
                 .getHistoryArr();
         
         // Creates an array that will store the formatted history
-        String [] formattedHistory = new String[history.length];
+        String [][] formattedHistory = new String[history.length][7];
         
         // Counter variable to be used in the following for loop
         int count = 0;
@@ -71,16 +68,8 @@ public class StatsAndHistory {
            so that the array is inverted so that it is in the order of most
            recent to oldest */
         for (int i = formattedHistory.length - 1; i >= 0 ; i--) {
-            formattedHistory[i] = buildHistoryListEntry(history[count]
-                    , separator);
+            formattedHistory[i] = buildHistoryTableEntry(history[count]);
             count++; // Increments count
-        }
-        
-        /* Checks if there are any history entries, if not returns that there is
-           no history */
-        if (formattedHistory.length == 0) {
-            formattedHistory = new String [1];
-            formattedHistory[0] = "No History Entries";
         }
         
         return formattedHistory; // Returns the array of the formatted history
@@ -107,52 +96,56 @@ public class StatsAndHistory {
         return statisticsArr;
     }
     
-    /* Gets the data associated with the given historyID and formats into a
-       readable string that will eventually be seen by the user */
-    private static String buildHistoryListEntry(String historyID
-            , String separator) {
+    /* Gets the data from the given HistoryEntry and formats it into a string 
+       array of the correct format for the history table so that can be shown to
+       the user */
+    public static String [] buildHistoryTableEntry(String historyID) {
         // Makes sure that the ID is a valid number
-        if (!isWholeNumber(historyID)) return "";
+        if (!isWholeNumber(historyID)) return new String [0];
         
         // Gets the history entry with the given ID
-        HistoryEntry currEntry = historyManager.getEntry(
+        HistoryEntry currHistoryEntry = historyManager.getEntry(
                 historyManager.findHistoryIDPos(
                         Integer.parseInt(historyID)));
         
-        // Gets the data from the history entry
-        LocalDateTime dateOfCheckOut = currEntry.getCheckOutDate();
-        boolean status = currEntry.getBookStatus();
-        int bookID = currEntry.getBookID();
+        // Prepares string array that data will be returned in
+        String [] historyTableEntry = new String [7];
         
-        // Gets the book with the given book ID
-        Book currEntryBook = bookManager.getBook(
-                bookManager.findBookIDPos(bookID));
+        // Finds which book the history entry refers to
+        int bookIDInt = currHistoryEntry.getBookID();
         
-        // Gets the data from the book
-        String title = currEntryBook.getTitle();
-        String author = currEntryBook.getAuthor();
-        String ISBN = currEntryBook.getISBN();
-        String genre = currEntryBook.getGenre();
+        // Gets the book that the history entry refers to and stores it
+        Book bookOfEntry = bookManager.getBook(bookManager.findBookIDPos(
+                bookIDInt));
         
-        // Prepares the readable string with some of the formatted data
-        String historyListEntry = title + separator + author + separator + ISBN
-                + separator + genre + separator 
-                + dateOfCheckOut.format(outputFormatter) + separator;
+        // Gets the data from the book of the entry and stores it
+        historyTableEntry[0] = bookOfEntry.getTitle();
+        historyTableEntry[1] = bookOfEntry.getAuthor();
+        historyTableEntry[2] = "" + bookIDInt;
+        historyTableEntry[3] = bookOfEntry.getISBN();
         
-        /* Gets whether the history entry is checked in or not, if it is then it
-           will add the date it was checked in and the fact that it is checked 
-           in to the readable string, if not it will add the due date and that 
-           it is checked out to the readable string */
-        if (status == CHECKED_IN) {
-            historyListEntry += currEntry.getCheckInDate()
-                    .format(outputFormatter) + separator + "In";
+        // Gets the data from the history entry and stores it
+        historyTableEntry[4] = currHistoryEntry.getCheckOutDate()
+                .format(outputFormatter);
+        
+        /* Checks whether the book has been checked back in and outputs the
+           returned/due date accordingly */
+        if (currHistoryEntry.getCheckInDate() != null) {
+            historyTableEntry[5] = currHistoryEntry.getCheckInDate()
+                    .format(outputFormatter);
         } else {
-            // Due date is +14d from check out date
-            historyListEntry += dateOfCheckOut.plusDays(14)
-                    .format(outputFormatter) + separator + "Out";
+            /* Due date is 14 days after check out date so adds that to the 
+               check out date */
+            historyTableEntry[5] = currHistoryEntry.getCheckOutDate()
+                    .plusDays(14).format(outputFormatter);
         }
+            
+        /* Converts the history entry's book's status from true/false to In/Out 
+           & adds it to the string array that will be returned */
+        if (currHistoryEntry.getBookStatus()) historyTableEntry [6] = "In";
+        else historyTableEntry[6] = "Out";
         
-        return historyListEntry; // Returns the readable string with the data
+        return historyTableEntry; // Returns said string array
     }
     
     /* Formats the books borrowed by genre part of the statistics and returns 

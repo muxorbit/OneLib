@@ -1,12 +1,11 @@
 package librarian.backEnd;
 
-import java.util.Scanner;
 import javax.swing.JCheckBox;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import static main.Utilities.*;
 import obj.Book;
-import static obj.BookManager.buildBookListEntry;
+import static obj.BookManager.buildBookTableEntry;
 
 /**
  *
@@ -16,7 +15,7 @@ import static obj.BookManager.buildBookListEntry;
 
 public class ManageBooks {
     
-    /* Adds a book with the given information to the database of books after 
+    /* Adds a book with the given information to the database of Books after 
        running some conversions and checks on the given data */
     public static String addBook(JTextField titleField, JTextField authorField
             , JTextField ISBNField, Object genreObj) {
@@ -38,60 +37,24 @@ public class ManageBooks {
                 , 0, genre);
     }
     
-    /* Gets all the books and their data and puts it in a string array so that
-       it can be used to display a list of all the books to the user */
-    public static String [] updateBookList() {
-        String bookList [] = new String[bookManager.getNumberBooks()];
+    /* Gets all the Books and their data in string arrays and puts those arrays
+       in a 2D string array so that it can be used to display a table of all the
+       books to the user */
+    public static String [][] updateBookTable() {
+        // Prepares an array of the required length to be returned 
+        String bookTable [][] = new String[bookManager.getNumberBooks()][7];
         
         /* Iterates through all the books in the database, gets their data &
            formats it then puts it in the array to be returned */
-        for (int i = 0; i < bookList.length; i++) {
+        for (int i = 0; i < bookTable.length; i++) {
             Book currBook = bookManager.getBook(i);
-            bookList[i] = buildBookListEntry(currBook, -1);
+            bookTable[i] = buildBookTableEntry(currBook, -1);
         }
         
-        /* If there are no books it will change the array so that it will 
-           display that there are no books to the user */
-        if (bookList.length == 0) {
-            bookList = new String [1];
-            bookList[0] = "No books";
-        }
-        
-        return bookList; // Returns the list of books
+        return bookTable; // Returns the array of book data
     }
     
-    /* Finds the ID in the given string and returns it so that it can be used to
-       do operations on the book */
-    public static int getSelectedID(String selected) {
-        // Makes sure the string isn't empty
-        if (selected == null) return -1;
-        if (selected.isBlank()) return -1;
-        
-        // Scans the selected given string
-        Scanner sc = new Scanner(selected).useDelimiter(" - ");
-        
-        /* Checks that there is the correct information infront of the ID and 
-           if there is it discards it, if there isn't it returns that the ID 
-           wasn't found as the given string is in the incorrect format */
-        for (int i = 0; i < 2; i++) {
-            if (sc.hasNext()) {
-                sc.next();
-            } else return -1;
-        }
-        
-        // Declares the ID var outside of the if so that it can be used later
-        int ID = -1; 
-        
-        /* Checks if the ID is there and is a valid number, if it is it will get
-           the ID from the string, if not it will return that the ID wasn't 
-           found */
-        if (sc.hasNextInt()) ID = sc.nextInt(); 
-        
-        sc.close(); // Closes the scanner as it is no longer needed
-        return ID; // Returns said ID
-    }
-    
-    // Updates the given book with the given information
+    // Updates the given Book with the given information
     public static String updateBook(JTextField titleField
             , JTextField authorField, JTextField ISBNField
             , JSpinner checkOutTimesField, JCheckBox statusBox, Object genreObj
@@ -126,7 +89,7 @@ public class ManageBooks {
                 , status, checkOutTimes, genre);
     }
     
-    // Runs some checks and if passed deletes the book with the given ID
+    // Runs some checks and if passed deletes the Book with the given ID
     public static String deleteBook(int IDSelected) {
         // Makes sure it is a valid ID, if not returns
         if (IDSelected < 0) return "Invalid Selection";
@@ -137,30 +100,23 @@ public class ManageBooks {
         return "Successful"; // Returns that the book was deleted successfully
     }
     
-    /* Searches for the given query, formats the books that 
+    /* Searches for the given query in all of the Books, formats the Books that 
        were found into a string array that can be displayed as a list to the 
        user */
-    public static String [] searchBooks(String query) {
+    public static String [][] searchBooks(String query) {
         // Searches for query and loads into array
         Book booksFound [] = bookManager.searchBook(query, -1);
         
         // Prepares array for the string data to be loaded into
-        String bookList [] = new String[booksFound.length];
+        String bookTable [][] = new String[booksFound.length][7];
         
         /* Iterates through all the books that were found, gets their data &
            formats it then puts it in the array to be returned */
-        for (int i = 0; i < bookList.length; i++) {
+        for (int i = 0; i < bookTable.length; i++) {
             Book currBook = booksFound[i];
-            bookList[i] = buildBookListEntry(currBook, -1);
+            bookTable[i] = buildBookTableEntry(currBook, -1);
         }
         
-        /* If there are no books it will change the array so that it will 
-           display to the user that there are no books */
-        if (bookList.length == 0) {
-            bookList = new String [1];
-            bookList[0] = "No books";
-        }
-        
-        return bookList; // Returns the list of books found
+        return bookTable; // Returns the list of books found
     }
 }

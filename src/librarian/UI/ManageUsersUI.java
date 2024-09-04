@@ -12,6 +12,9 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.table.DefaultTableModel;
 import librarian.Librarian;
 import librarian.backEnd.LibrarianBE;
 import static librarian.backEnd.ManageUsers.*;
@@ -29,8 +32,9 @@ import member.Member;
 public class ManageUsersUI extends javax.swing.JFrame {
 
     private String username;
-    private String [] userList;
+    private String [][] userTable;
     private String usernameSelected;
+    private DefaultTableModel table;
     
     /**
      * Creates new form ManageMembersUI
@@ -62,7 +66,13 @@ public class ManageUsersUI extends javax.swing.JFrame {
     public ManageUsersUI(String username) {
         this();
         this.username = username;
-        updateUserListUI(); // Updates the list of users
+        
+        // Enables the addition of new rows to the table by getting its model
+        table = (DefaultTableModel) UsersTable.getModel();
+        
+        // Makes sure the table fills up all the space available to it
+        UsersTable.setFillsViewportHeight(true);
+        updateUserTableUI(); // Updates the table of users
     }
 
     /**
@@ -84,10 +94,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         UsersScrPn = new javax.swing.JScrollPane();
-        UsersList = new javax.swing.JList<>();
+        UsersTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Users");
+        setPreferredSize(new java.awt.Dimension(464, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -224,23 +235,40 @@ public class ManageUsersUI extends javax.swing.JFrame {
 
         UsersScrPn.setBackground(new java.awt.Color(50, 50, 50));
         UsersScrPn.setForeground(new java.awt.Color(225, 225, 225));
+        UsersScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        UsersList.setBackground(new java.awt.Color(50, 50, 50));
-        UsersList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsersList.setForeground(new java.awt.Color(225, 225, 225));
-        UsersList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "User Full Name - Date of Birth - Gender - Username - No. Loans" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        UsersList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        UsersList.setToolTipText("List of members at the library - select one to either edit or remove them");
-        UsersList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
-            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
-                UsersListValueChanged(evt);
+        UsersTable.setBackground(new java.awt.Color(50, 50, 50));
+        UsersTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsersTable.setForeground(new java.awt.Color(225, 225, 225));
+        UsersTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "User type", "Username", "Full name", "Date of birth", "Gender", "No. loans"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
-        UsersScrPn.setViewportView(UsersList);
+        UsersTable.setToolTipText("Table of users at the library - select a row to either edit or remove them");
+        UsersTable.setPreferredSize(new java.awt.Dimension(350, 0));
+        UsersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        UsersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        UsersTable.getTableHeader().setReorderingAllowed(false);
+        UsersScrPn.setViewportView(UsersTable);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -383,26 +411,10 @@ public class ManageUsersUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
 
-    private void UsersListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_UsersListValueChanged
-        // Gets the username of the selected user
-        String selected = UsersList.getSelectedValue();
-        usernameSelected = getSelectedUsername(selected);
-        
-        /* Checks if the username was gotten successfully and makes sure that it
-           isn't the current user, if both checks pass it enables the btns, 
-           otherwise it disables the buttons */
-        if (!usernameSelected.isBlank() 
-                && !usernameSelected.equals(username)) {
-            updateBtns(true);
-        } else {
-            updateBtns(false);
-        }
-    }//GEN-LAST:event_UsersListValueChanged
-
     private void EditUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditUserBtnActionPerformed
         /* Checks if a user is selected, if not disables btns, leaves method &
            tells user that it was an invalid seleciton */
-        if (UsersList.isSelectionEmpty()) {
+        if (UsersTable.getSelectedRow() < 0) {
            usernameSelected = "";
            updateBtns(false);
            messageSender("Invalid Selection");
@@ -416,13 +428,13 @@ public class ManageUsersUI extends javax.swing.JFrame {
         } else { // If not (will be Member)
             editMember();
         }
-        updateUserListUI();
+        updateUserTableUI();
     }//GEN-LAST:event_EditUserBtnActionPerformed
 
     private void RemoveUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveUserBtnActionPerformed
         /* Checks if a user is selected, if not disables btns, leaves method &
            tells user that it was an invalid seleciton */
-        if (UsersList.isSelectionEmpty()) {
+        if (UsersTable.getSelectedRow() < 0) {
            usernameSelected = "";
            updateBtns(false);
            messageSender("Invalid Selection");
@@ -469,8 +481,8 @@ public class ManageUsersUI extends javax.swing.JFrame {
         /* Checks whether it was a valid query, if so searches for it & updates
            the ui, if not sends a message saying why */
         if (checkedQueryMsg.equals("Valid")) {
-            this.userList = searchUsers(query); // Searches
-            UsersList.setListData(userList); // Updates the UI to show it
+            this.userTable = searchUsers(query); // Searches
+            setUserTableUI(); // Updates the UI to show it
             updateBtns(false); // Disables buttons
         } else {
             messageSender(checkedQueryMsg);
@@ -490,11 +502,11 @@ public class ManageUsersUI extends javax.swing.JFrame {
                 + " next to the \"Search\" button) and then\nclick the \"Search"
                 + "\" button to search the list of users for that text.\n- "
                 + "Click any line in the list of users to select that user, so "
-                + "that it can be\nedited or removed "
-                + "using those buttons.\n- The list of users is listed in the "
-                + "format:\n-- Librarian's first in the format: Username - "
-                + "Librarian\n-- Member's following in the format: Username - "
-                + "Full name - Date of\nbirth - Gender - Number of loans"
+                + "that it can be\nedited or removed using those buttons.\n- "
+                + "The table of users shows all of the users (1 row each) and "
+                + "their data\nin the resepctive columns (resizable); "
+                + "Librarians only have data in the\nuser type and username "
+                + "columns as that's the only data they have."
                 , "OneLib - Help - Manage Users page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
@@ -659,7 +671,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
            a if statement */
         switch (result) {
             case "Member", "Librarian", "Password updated", "Username updated" 
-                    -> updateUserListUI();
+                    -> updateUserTableUI();
         }
         
         /* Uses the global message sender to send a message relating to the 
@@ -667,11 +679,58 @@ public class ManageUsersUI extends javax.swing.JFrame {
         main.Utilities.messageSender(result, rootPane);
     }
     
-    // Gets & updates the list of users
-    private void updateUserListUI() {
-        this.userList = updateUserList(); // Gets the new list
-        UsersList.setListData(userList); // Updates the UI to show it
+    // What to do when there is a change in selection in the table
+    private void usersTableSelectionChanged() {
+        // Gets which row was selected
+        int selectedRow = UsersTable.getSelectedRow();
+        
+        // Makes sure that it is a valid selection
+        if (selectedRow >= 0) {
+            // Gets the username of the selected user
+            usernameSelected = userTable[selectedRow][1];
+            
+            /* Checks if the username was gotten successfully and makes sure 
+               that it isn't the current user, if both checks pass it enables
+               the btns, otherwise it disables the buttons */
+            if (!usernameSelected.isBlank() 
+                    && !usernameSelected.equals(username)) {
+                updateBtns(true);
+            } else {
+                updateBtns(false);
+            }
+        }
+    }
+    
+    /* Gets the table of users, sets the userTable array to that and then 
+       displays that to the user */
+    private void updateUserTableUI() {
+        this.userTable = updateUserTable(); // Gets the table
+        usernameSelected = ""; // Sets it so that nothing is selected
+        setUserTableUI(); // Shows the table to the user
         updateBtns(false); // Disables btns as update deselects selection
+    }
+    
+    // Sets the list of users to the userTable array
+    private void setUserTableUI() {
+        // Deletes any pre-exisiting rows in the table
+        table.setRowCount(0);
+        
+        // Goes through each row (user) in the data and adds it to the table
+        for (String[] user : userTable) {
+            table.addRow(user);
+        }
+        
+        /* Adds a listener for when something is selected in the table
+           and then sets it so that when the something is selected the
+           usersTalbeSelectionChanged method runs */
+        ListSelectionModel cellSelectionModel = UsersTable.getSelectionModel();
+        cellSelectionModel.setSelectionMode(
+                ListSelectionModel.SINGLE_SELECTION);
+        
+        // Sets what does when a selection is done
+        cellSelectionModel.addListSelectionListener((ListSelectionEvent e) -> {
+            usersTableSelectionChanged();
+        });
     }
     
     /* Updates the edit and remove buttons (enables & disables them and sets 
@@ -738,8 +797,8 @@ public class ManageUsersUI extends javax.swing.JFrame {
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
-    private javax.swing.JList<String> UsersList;
     private javax.swing.JScrollPane UsersScrPn;
+    private javax.swing.JTable UsersTable;
     private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }

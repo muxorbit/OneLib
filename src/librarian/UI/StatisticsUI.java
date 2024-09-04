@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import static librarian.backEnd.Statistics.*;
 import static librarian.StatisticsCalculator.calcStatistics;
 import static main.Utilities.messageSender;
@@ -17,6 +18,7 @@ public class StatisticsUI extends javax.swing.JFrame {
 
     private String username;
     private String [] statsArr;
+    private DefaultTableModel table;
     
     /**
      * Creates new form ViewStatisticsUI
@@ -43,6 +45,13 @@ public class StatisticsUI extends javax.swing.JFrame {
     public StatisticsUI(String username) {
         this();
         this.username = username;
+        
+        // Enables the addition of new rows to the table by getting its model
+        table = (DefaultTableModel) TopBooksTable.getModel();
+        
+        // Makes sure the table fills up all the space available to it
+        TopBooksTable.setFillsViewportHeight(true);
+        
         updateStatisticsUI(); // Updates the lists of statistics
     }
 
@@ -67,17 +76,18 @@ public class StatisticsUI extends javax.swing.JFrame {
         ResetBtn = new javax.swing.JButton();
         TopGenreScrPn = new javax.swing.JScrollPane();
         TopGenreList = new javax.swing.JList<>();
-        TopBookSrPn = new javax.swing.JScrollPane();
-        TopBookList = new javax.swing.JList<>();
         AveLoanScrPn = new javax.swing.JScrollPane();
         AveLoanList = new javax.swing.JList<>();
         TopHourScrPn = new javax.swing.JScrollPane();
         TopHourList = new javax.swing.JList<>();
         backBtn = new javax.swing.JButton();
+        TopBooksScrPn = new javax.swing.JScrollPane();
+        TopBooksTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Statistics");
-        setMinimumSize(new java.awt.Dimension(500, 450));
+        setMinimumSize(new java.awt.Dimension(350, 450));
+        setPreferredSize(new java.awt.Dimension(350, 305));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -210,6 +220,7 @@ public class StatisticsUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         TopGenreList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        TopGenreList.setToolTipText("List of the top 3 genres at the library");
         TopGenreScrPn.setViewportView(TopGenreList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -223,30 +234,6 @@ public class StatisticsUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TopGenreScrPn, gridBagConstraints);
 
-        TopBookSrPn.setPreferredSize(new java.awt.Dimension(204, 70));
-
-        TopBookList.setBackground(new java.awt.Color(50, 50, 50));
-        TopBookList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        TopBookList.setForeground(new java.awt.Color(225, 225, 225));
-        TopBookList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book 1 Title - Author - ISBN - Genre", "Book 2 Title - Author - ISBN - Genre", "Book 3 Title - Author - ISBN - Genre" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        TopBookList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        TopBookSrPn.setViewportView(TopBookList);
-
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 9;
-        gridBagConstraints.gridwidth = 4;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
-        getContentPane().add(TopBookSrPn, gridBagConstraints);
-
         AveLoanList.setBackground(new java.awt.Color(50, 50, 50));
         AveLoanList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         AveLoanList.setForeground(new java.awt.Color(225, 225, 225));
@@ -256,6 +243,7 @@ public class StatisticsUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         AveLoanList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        AveLoanList.setToolTipText("List of how many book loans happen per day of the week");
         AveLoanScrPn.setViewportView(AveLoanList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -281,6 +269,7 @@ public class StatisticsUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         TopHourList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        TopHourList.setToolTipText("List containing the top 3 loan & return hours and how many happened in that hour");
         TopHourScrPn.setViewportView(TopHourList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -309,6 +298,55 @@ public class StatisticsUI extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 6, 0, 41);
         getContentPane().add(backBtn, gridBagConstraints);
+
+        TopBooksScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        TopBooksScrPn.setForeground(new java.awt.Color(225, 225, 225));
+        TopBooksScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        TopBooksScrPn.setPreferredSize(new java.awt.Dimension(452, 90));
+
+        TopBooksTable.setBackground(new java.awt.Color(50, 50, 50));
+        TopBooksTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        TopBooksTable.setForeground(new java.awt.Color(225, 225, 225));
+        TopBooksTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Title", "Author", "Book ID", "ISBN", "Genre", "Times checked out", "Status"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        TopBooksTable.setToolTipText("Table containing the top 3 books at the library and their data");
+        TopBooksTable.setPreferredSize(new java.awt.Dimension(350, 60));
+        TopBooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        TopBooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        TopBooksTable.getTableHeader().setReorderingAllowed(false);
+        TopBooksScrPn.setViewportView(TopBooksTable);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
+        getContentPane().add(TopBooksScrPn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -358,10 +396,10 @@ public class StatisticsUI extends javax.swing.JFrame {
                         + "underneath \"Top 3 loan & return hours:\" contains "
                         + "the 3 hours with the most\ncheck in/outs (on average)"
                         + " and the number of times a book was checked in or "
-                        + "out in that hour.\n- The block underneath \"Top 3 "
-                        + "books:\" shows the top 3 books and their data in the"
-                        + " format:\nTitle - Author - Book ID - ISBN - Genre - "
-                        + "Number of times checked out - Status"
+                        + "out in that hour.\n- The table underneath \"Top 3 "
+                        + "books:\" shows the top 3 books (1 row each) and "
+                        + "their data in\ntheir respective columns (which can "
+                        + "be resized)"
                 , "OneLib - Help - View Statistics page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
@@ -397,7 +435,21 @@ public class StatisticsUI extends javax.swing.JFrame {
         AveLoanList.setListData(stringToArray(statsArr[1]));
         TopGenreList.setListData(stringToArray(statsArr[2]));
         TopHourList.setListData(stringToArray(statsArr[3]));
-        TopBookList.setListData(getBookListData(statsArr[4]));
+        setTopBooksTableUI();
+    }
+    
+    // Sets the list of entries to the historyTable array
+    private void setTopBooksTableUI() {
+        // Gets the top books from the stats calculator
+        String [][] historyTable = getBookTableData(statsArr[4]);
+        
+        // Deletes any pre-existing rows in the table
+        table.setRowCount(0);
+        
+        // Goes through each row in the data and adds it to the table
+        for (String[] historyTable1 : historyTable) {
+            table.addRow(historyTable1);
+        }
     }
     
     /**
@@ -448,8 +500,8 @@ public class StatisticsUI extends javax.swing.JFrame {
     private javax.swing.JLabel MostPopHoursLbl;
     private javax.swing.JButton ResetBtn;
     private javax.swing.JLabel TitleLbl;
-    private javax.swing.JList<String> TopBookList;
-    private javax.swing.JScrollPane TopBookSrPn;
+    private javax.swing.JScrollPane TopBooksScrPn;
+    private javax.swing.JTable TopBooksTable;
     private javax.swing.JList<String> TopGenreList;
     private javax.swing.JScrollPane TopGenreScrPn;
     private javax.swing.JList<String> TopHourList;

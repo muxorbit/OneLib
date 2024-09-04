@@ -385,44 +385,38 @@ public class BookManager {
         return bookArr[pos].getStatus(); // Get status and returns it
     }
     
-    /* Gets the data from the given book and formats it into a readable string
-       that can be returned to the user later on */
-    public static String buildBookListEntry(Book currBook, int memberID) {
+    /* Gets the data from the given Book and formats it into a string of the
+       correct format for the book table so that can be shown to the user */
+    public static String [] buildBookTableEntry(Book currBook, int memberID) {
+        // Prepares the array to hold the data for the Book
+        String [] tableArr = new String [7];
+        
         // Gets the data from the book and stores it
-        String title = currBook.getTitle();
-        String author = currBook.getAuthor();
+        tableArr[0] = currBook.getTitle();
+        tableArr[1] = currBook.getAuthor();
         String bookID = "" + currBook.getBookID();
-        String ISBN = currBook.getISBN();
-        String genre = currBook.getGenre();
-        String checkOutTimes = "" + currBook.getCheckOutTimes();
+        tableArr[2] = bookID;
+        tableArr[3] = currBook.getISBN();
+        tableArr[4] = currBook.getGenre();
         
-        // Formats that data into a readable string
-        String bookListEntry = title + " - " + author + " - " + bookID + " - " 
-                + ISBN + " - " + genre + " - ";
-        
-        /* Checks whether it is building the list for a member (by checking if 
-           the ID is a valid memberID), if not it will build the list for 
+        /* Checks whether it is building the table for a member (by checking if 
+           the ID is a valid memberID), if not it will build the table for 
            librarians to see (with the number of times the book was checked out)
            , if it is a member then it will add the due date of the book if the
            user checked the book out */
         if (userManager.findMemberIDPos(memberID) == -1) {
-            bookListEntry += checkOutTimes + " - ";
+            tableArr[5] = "" + currBook.getCheckOutTimes();
         } else {
-            // Gets the due date of the book
-            String dueDate = getDueDate(Integer.parseInt(bookID)
+            tableArr[5] = getDueDate(Integer.parseInt(bookID)
                     , memberID);
-            
-            // Checks if a due date was returned, if so adds it to the entry
-            if (!dueDate.isBlank()) bookListEntry += dueDate + " - ";
         }
         
-            
         /* Converts the books status from true/false to In/Out & adds it to the
-           string that will be returned */
-        if (currBook.getStatus()) bookListEntry += "In";
-        else bookListEntry += "Out";
+           string array that will be returned */
+        if (currBook.getStatus()) tableArr[6] = "In";
+        else tableArr[6] = "Out";
         
-        return bookListEntry; // Returns said string
+        return tableArr; // Returns the array with the Book's data
     }
     
     /* Checks whether the given string is a valid genre (In the program's list

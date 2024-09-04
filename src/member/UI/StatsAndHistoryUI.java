@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import static main.Utilities.checkQuery;
 import static main.Utilities.messageSender;
 import static member.backEnd.StatsAndHistory.*;
@@ -20,7 +21,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     
     private String username;
     private String [][] statsList;
-    private String [] historyList;
+    private String [][] historyTable;
+    private DefaultTableModel table;
     
     public StatsAndHistoryUI() {
         initComponents();
@@ -52,7 +54,13 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         
         // Loads the statistics and history so that the Member can see them
         updateStatisticsListUI();
-        updateHistoryListUI();
+        
+        // Enables the addition of new rows to the table by getting its model
+        table = (DefaultTableModel) HistoryTable.getModel();
+        
+        // Makes sure the table fills up all the space available to it
+        HistoryTable.setFillsViewportHeight(true);
+        updateHistoryTableUI();
     }
 
     /**
@@ -72,8 +80,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         HistoryLbl = new javax.swing.JLabel();
         ResetStatsBtn = new javax.swing.JButton();
-        HistoryScrlPn = new javax.swing.JScrollPane();
-        HistoryList = new javax.swing.JList<>();
+        HistoryScrPn = new javax.swing.JScrollPane();
+        HistoryTable = new javax.swing.JTable();
         BooksLoanedLbl = new javax.swing.JLabel();
         BooksLoanedScrPn = new javax.swing.JScrollPane();
         BooksLoanedList = new javax.swing.JList<>();
@@ -83,7 +91,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Statistics and History");
-        setMinimumSize(new java.awt.Dimension(875, 350));
+        setMinimumSize(new java.awt.Dimension(550, 350));
+        setPreferredSize(new java.awt.Dimension(822, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -185,16 +194,43 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 101);
         getContentPane().add(ResetStatsBtn, gridBagConstraints);
 
-        HistoryList.setBackground(new java.awt.Color(50, 50, 50));
-        HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HistoryList.setForeground(new java.awt.Color(225, 225, 225));
-        HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book Title - Author - ISBN - Genre - Date checked out - Date Checked In" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
+        HistoryScrPn.setBackground(new java.awt.Color(50, 50, 50));
+        HistoryScrPn.setForeground(new java.awt.Color(225, 225, 225));
+        HistoryScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+
+        HistoryTable.setBackground(new java.awt.Color(50, 50, 50));
+        HistoryTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HistoryTable.setForeground(new java.awt.Color(225, 225, 225));
+        HistoryTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Title", "Author", "Book ID", "ISBN", "Date of loan", "Due/return date", "Status"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
-        HistoryList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryScrlPn.setViewportView(HistoryList);
+        HistoryTable.setToolTipText("Table containing your history and each entry's data");
+        HistoryTable.setMinimumSize(new java.awt.Dimension(200, 0));
+        HistoryTable.setPreferredSize(new java.awt.Dimension(300, 250));
+        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTable.getTableHeader().setReorderingAllowed(false);
+        HistoryScrPn.setViewportView(HistoryTable);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -205,7 +241,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 0);
-        getContentPane().add(HistoryScrlPn, gridBagConstraints);
+        getContentPane().add(HistoryScrPn, gridBagConstraints);
 
         BooksLoanedLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         BooksLoanedLbl.setForeground(new java.awt.Color(225, 225, 225));
@@ -293,9 +329,9 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
                 + "button open up a confirmation dialog box &\nthen resets your "
                 + "history & stats.\n- The \"Search\" button searches the list "
                 + "of history entries\nfor any text you entered in the textbox "
-                + "next to it.\n- The history list is in the format: Book title"
-                + " - Author -\nISBN - Genre - Date of check out - Date of check"
-                + " in/\ndue date - Status",
+                + "next to it.\n- The history table shows all the entries (1 "
+                + "row each) &\ntheir data in their respective columns ("
+                + "resizable)",
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
@@ -332,8 +368,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         /* Checks whether it was a valid query, if so searches for it & updates
            the ui, if not sends a message saying why */
         if (checkedQueryMsg.equals("Valid")) {
-            this.historyList = searchHistory(query, username); // Searches
-            HistoryList.setListData(historyList); // Updates the UI to show it
+            this.historyTable = searchHistory(query, username); // Searches
+            setHistoryTableUI(); // Update the UI to show it
         } else {
             messageSender(checkedQueryMsg, rootPane);
         }
@@ -356,7 +392,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
            any message it returns */
         if (confirmResult == JOptionPane.YES_OPTION) {
             resetHistory(username); // Resets all of the history entries
-            updateHistoryListUI(); // Updates the list of history entries
+            updateHistoryTableUI(); // Updates the list of history entries
             updateStatisticsListUI(); // Update the statistics lists
             
             /* Displays a msg to the user to show that it was done succesfully 
@@ -375,14 +411,22 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         LoanLengthList.setListData(statsList[1]);
     }
     
+    /* Gets the table of entries, sets the historyTable array to that and then 
+       displays that to the user */
+    private void updateHistoryTableUI() {
+        this.historyTable = buildHistoryTable(username); // Gets the table
+        setHistoryTableUI(); // Shows the table to the user
+    }
     
-    // Updates the history list
-    private void updateHistoryListUI() {
-        // Gets the formatted history of the Member
-        this.historyList = buildHistoryList(username, " - ");
+    // Sets the taable of entries to the historyTable array
+    private void setHistoryTableUI() {
+        // Deletes any pre-existing rows in the table
+        table.setRowCount(0);
         
-        // Updates the history list to show the Member's history
-        HistoryList.setListData(historyList);
+        // Goes through each row in the data and adds it to the table
+        for (String[] historyTable1 : historyTable) {
+            table.addRow(historyTable1);
+        }
     }
     
     /**
@@ -426,8 +470,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     private javax.swing.JScrollPane BooksLoanedScrPn;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JLabel HistoryLbl;
-    private javax.swing.JList<String> HistoryList;
-    private javax.swing.JScrollPane HistoryScrlPn;
+    private javax.swing.JScrollPane HistoryScrPn;
+    private javax.swing.JTable HistoryTable;
     private javax.swing.JLabel LoanLengthLbl;
     private javax.swing.JList<String> LoanLengthList;
     private javax.swing.JScrollPane LoanLengthScrPn;

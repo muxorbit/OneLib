@@ -7,8 +7,11 @@ import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.table.DefaultTableModel;
 import static librarian.backEnd.Requests.*;
 import static main.Utilities.checkQuery;
 import static main.Utilities.requestManager;
@@ -22,7 +25,9 @@ public class RequestsUI extends javax.swing.JFrame {
 
     private String username;
     private String [] requestList;
+    private String [][] requestTable;
     private String ISBNSelected = "";
+    private DefaultTableModel table;
     
     /**
      * Creates new form ViewRequestsUI
@@ -53,7 +58,13 @@ public class RequestsUI extends javax.swing.JFrame {
     public RequestsUI(String username) {
         this();
         this.username = username;
-        updateRequestListUI();
+        
+        // Enables the addition of new rows to the table by getting its model
+        table = (DefaultTableModel) RequestsTable.getModel();
+        
+        // Makes sure the table fills up all the space available to it
+        RequestsTable.setFillsViewportHeight(true);
+        updateRequestTableUI();
     }
 
     /**
@@ -76,10 +87,11 @@ public class RequestsUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         RequestsScrPn = new javax.swing.JScrollPane();
-        RequestsList = new javax.swing.JList<>();
+        RequestsTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Requests");
+        setPreferredSize(new java.awt.Dimension(464, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -234,23 +246,40 @@ public class RequestsUI extends javax.swing.JFrame {
 
         RequestsScrPn.setBackground(new java.awt.Color(50, 50, 50));
         RequestsScrPn.setForeground(new java.awt.Color(225, 225, 225));
+        RequestsScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        RequestsList.setBackground(new java.awt.Color(50, 50, 50));
-        RequestsList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        RequestsList.setForeground(new java.awt.Color(225, 225, 225));
-        RequestsList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book ISBN - Number of Requests - Owned Status" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        RequestsList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        RequestsList.setToolTipText("List of requests at the library - select one to either add, edit or remove it");
-        RequestsList.addListSelectionListener(new javax.swing.event.ListSelectionListener() {
-            public void valueChanged(javax.swing.event.ListSelectionEvent evt) {
-                RequestsListValueChanged(evt);
+        RequestsTable.setBackground(new java.awt.Color(50, 50, 50));
+        RequestsTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RequestsTable.setForeground(new java.awt.Color(225, 225, 225));
+        RequestsTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ISBN", "No. requests", "Owned status"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
-        RequestsScrPn.setViewportView(RequestsList);
+        RequestsTable.setToolTipText("Table of all the books requested at the library and their data.");
+        RequestsTable.setPreferredSize(new java.awt.Dimension(350, 0));
+        RequestsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        RequestsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        RequestsTable.getTableHeader().setReorderingAllowed(false);
+        RequestsScrPn.setViewportView(RequestsTable);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -307,22 +336,12 @@ public class RequestsUI extends javax.swing.JFrame {
                 + "\nand then click the \"Search\" button to search the list "
                 + "of requests\nfor that text.\n- Click any line in the list of"
                 + " requests to select that request, so\nthat it can be edited "
-                + "or removed using those buttons.\n- The list of requests is "
-                + "listed in the format: ISBN - No. of\nrequests - Whether it "
-                + "is owned or not"
+                + "or removed using those buttons.\n- The table of requests "
+                + "shows all the requests (1 row each)\nand their data in their "
+                + "respective columns (resizable)."
                 , "OneLib - Help - View Requests page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
-
-    private void RequestsListValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_RequestsListValueChanged
-         // Gets which Request was selected (it's ISBN)
-        String selected = RequestsList.getSelectedValue();
-        ISBNSelected = getSelectedISBN(selected);
-        
-        /* Checks if a Request was indeed selected by seeing if the ISBNSelected
-           variable isn't black & if so enables the req btns */
-        if (!ISBNSelected.isBlank()) updateBtns(true);
-    }//GEN-LAST:event_RequestsListValueChanged
 
     private void AddRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddRequestBtnActionPerformed
         // Prepares fields for the message
@@ -363,7 +382,6 @@ public class RequestsUI extends javax.swing.JFrame {
            and displays a message to say that it was done successfully */
         if (confirmResult == JOptionPane.YES_OPTION) {
             requestManager.resetRequests(); // Deletes all of the Requests
-            updateRequestListUI(); // Updates the list of Requests
             
             /* Displays a msg to the user to show that it was done succesfully 
                via the global method for sending messages */
@@ -379,10 +397,10 @@ public class RequestsUI extends javax.swing.JFrame {
         /* Checks whether it was a valid query, if so searches for it & updates
            the ui, if not sends a message saying why */
         if (checkedQueryMsg.equals("Valid")) {
-            this.requestList = searchRequests(query); // Searches
+            this.requestTable = searchRequests(query); // Searches
             
             // Updates the UI to show what Requests were found
-            RequestsList.setListData(requestList); 
+            setRequestsTableUI();
             updateBtns(false); // Disables buttons
         } else {
             messageSender(checkedQueryMsg);
@@ -392,7 +410,7 @@ public class RequestsUI extends javax.swing.JFrame {
     private void EditRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditRequestBtnActionPerformed
         /* Checks if a Request is selected, if not disables btns, leaves method
            & tells user that it was an invalid seleciton */
-        if (RequestsList.isSelectionEmpty()) {
+        if (RequestsTable.getSelectedRow() < 0) {
            ISBNSelected = "";
            updateBtns(false);
            messageSender("Invalid Selection");
@@ -401,6 +419,8 @@ public class RequestsUI extends javax.swing.JFrame {
         
         // Gets the position in the database arrray of the selected Request
         int pos = requestManager.findRequestISBNPos(ISBNSelected);
+        System.out.println(ISBNSelected);
+        System.out.println(pos);
         
         // Gets the Request at that position to get its information
         Request selectedRequest = requestManager.getRequest(pos);
@@ -432,7 +452,7 @@ public class RequestsUI extends javax.swing.JFrame {
     private void RemoveRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveRequestBtnActionPerformed
         /* Checks if a Request is selected, if not disables btns, leaves method
            & tells user that it was an invalid seleciton */
-        if (RequestsList.isSelectionEmpty()) {
+        if (RequestsTable.getSelectedRow() < 0) {
            ISBNSelected = "";
            updateBtns(false);
            messageSender("Invalid Selection");
@@ -457,29 +477,65 @@ public class RequestsUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_RemoveRequestBtnActionPerformed
     
+    // What to do when there is a change in selection in the table
+    private void requestsTableSelectionChanged() {
+        // Gets which row was selected
+        int selectedRow = RequestsTable.getSelectedRow();
+        
+        // Makes sure that it is a valid selection
+        if (selectedRow >= 0) {
+            // Gets the ID of the book selected
+            ISBNSelected = requestTable[selectedRow][0];
+            
+            /* Checks if a Request was indeed selected by seeing if the 
+               ISBNSelected variable isn't black & if so enables the req btns */
+            if (!ISBNSelected.isBlank()) updateBtns(true);
+        }
+    }
+    
     /* Front end method to send a message to the user explaining what happened 
        after interacting with a dialog message; in the front end as interacts 
        with the user */
     private void messageSender(String message) {
         /* Checks if the message returned was that the operation was done 
            successfully so that it can update the list to reflect the changes */
-        if (message.equals("Successful")) updateRequestListUI();
+        if (message.equals("Successful")) updateRequestTableUI();
         
         /* Uses the global message sender to send a message relating to the 
            message returned by the methods */
         main.Utilities.messageSender(message, rootPane);
     }
     
-    // Getse & updates the list of Requests
-    private void updateRequestListUI() {
-        this.requestList = updateRequestList(); // Gets the new list
-        RequestsList.setListData(requestList); // Updates UI to show it
+    /* Gets the table of users, sets the userTable array to that and then 
+       displays that to the user */
+    private void updateRequestTableUI() {
+        this.requestTable = updateRequestTable(); // Gets the table
+        ISBNSelected = ""; // Sets it so that nothing is selected
+        setRequestsTableUI(); // Shows the table to the user
+        updateBtns(false); // Disables btns as update deselects selection
+    }
+    
+    // Sets the list of books to the bookTable array
+    private void setRequestsTableUI() {
+        // Deletes any pre-exisiting rows in the table
+        table.setRowCount(0);
         
-        // Disables buttons (cause list updated will have been deselected)
-        updateBtns(false); 
+        // Goes through each row (Request) in the data and adds it to the table
+        for (String[] request : requestTable) {
+            table.addRow(request);
+        }
         
-        // Resets the selected ISBN variable to show that not ISBN is selected
-        ISBNSelected = ""; 
+        /* Adds a listener for when something is selected in the table
+           and then sets it so that when the something is selected the
+           requestsTalbeSelectionChanged method runs */
+        ListSelectionModel cellSelectionModel = RequestsTable.getSelectionModel();
+        cellSelectionModel.setSelectionMode(
+                ListSelectionModel.SINGLE_SELECTION);
+        
+        // Sets what does when a selection is done
+        cellSelectionModel.addListSelectionListener((ListSelectionEvent e) -> {
+            requestsTableSelectionChanged();
+        });
     }
     
     /* Updates the edit and remove buttons (enables & disables them and sets 
@@ -541,8 +597,8 @@ public class RequestsUI extends javax.swing.JFrame {
     private javax.swing.JButton EditRequestBtn;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JButton RemoveRequestBtn;
-    private javax.swing.JList<String> RequestsList;
     private javax.swing.JScrollPane RequestsScrPn;
+    private javax.swing.JTable RequestsTable;
     private javax.swing.JButton ResetRequestsBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;

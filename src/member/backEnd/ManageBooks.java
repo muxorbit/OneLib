@@ -1,104 +1,60 @@
 package member.backEnd;
 
 import java.time.LocalDateTime;
-import java.util.Scanner;
 import javax.swing.JTextField;
-import static main.Utilities.bookManager;
 import static main.Utilities.historyManager;
 import static main.Utilities.userManager;
 import static main.Utilities.CHECKED_IN;
 import static main.Utilities.CHECKED_OUT;
+import static main.Utilities.bookManager;
 import static main.Utilities.requestManager;
 import obj.Book;
 import static obj.BookManager.ISBNChecker;
-import static obj.BookManager.buildBookListEntry;
+import static obj.BookManager.buildBookTableEntry;
 
 /**
  *
- * @author Damian Kluza
+ * @author Djkcool
  * OneLib
  * Back-end of ManageBooksUI (Member package)
  */
 
 public class ManageBooks {
-    /* Gets all the books and their data and puts it in a string array so that
-       it can be used to display a list of all the books to the user */
-    public static String [] updateBookList(String username) {
-        String bookList [] = new String[bookManager.getNumberBooks()];
+    /* Gets all the Books and their data in string arrays and puts those arrays
+       in a 2D string array so that it can be used to display a table of all the
+       books to the user */
+    public static String [][] updateBookTable(String username) {
+        // Prepares an array of the required length to be returned 
+        String bookTable [][] = new String[bookManager.getNumberBooks()][7];
         
         /* Iterates through all the books in the database, gets their data &
            formats it then puts it in the array to be returned */
-        for (int i = 0; i < bookList.length; i++) {
+        for (int i = 0; i < bookTable.length; i++) {
             Book currBook = bookManager.getBook(i);
-            bookList[i] = buildBookListEntry(currBook
+            bookTable[i] = buildBookTableEntry(currBook
                     , userManager.findMemberUsernameID(username));
         }
         
-        /* If there are no books it will change the array so that it will 
-           display that there are no books to the user */
-        if (bookList.length == 0) {
-            bookList = new String [1];
-            bookList[0] = "No books";
-        }
-        
-        return bookList; // Returns the list of books
+        return bookTable; // Returns the array of book data
     }
     
-    /* Finds the ID in the given string and returns it so that it can be used to
-       do operations on the book */
-    public static int getSelectedID(String selected) {
-        // Makes sure the string isn't empty
-        if (selected == null) return -1;
-        if (selected.isBlank()) return -1;
-        
-        // Scans the selected given string
-        Scanner sc = new Scanner(selected).useDelimiter(" - ");
-        
-        /* Checks that there is the correct information infront of the ID and 
-           if there is it discards it, if there isn't it returns that the ID 
-           wasn't found as the given string is in the incorrect format */
-        for (int i = 0; i < 2; i++) {
-            if (sc.hasNext()) {
-                sc.next();
-            } else return -1;
-        }
-        
-        // Declares the ID var outside of the if so that it can be used later
-        int ID = -1; 
-        
-        /* Checks if the ID is there and is a valid number, if it is it will get
-           the ID from the string, if not it will return that the ID wasn't 
-           found */
-        if (sc.hasNextInt()) ID = sc.nextInt(); 
-        
-        sc.close(); // Closes the scanner as it is no longer needed
-        return ID; // Returns said ID
-    }
-    
-     /* Searches for the given query, formats the books that were found into a
-        string array that can be displayed as a list to the user */
-    public static String [] searchBooks(String query, String username) {
+    /* Searches for the given query, formats the books that were found into a
+        2D string array that can be displayed as a table to the user */
+    public static String [][] searchBooks(String query, String username) {
         // Gets the memberID of the given username
         int memberID = userManager.findMemberUsernameID(username);
         
         // Searches for query and loads into array
         Book booksFound [] = bookManager.searchBook(query, memberID);
         
-        // Prepares array for the string data to be loaded into
-        String bookList [] = new String[booksFound.length];
+        // Prepares array for the data as string arrays to be loaded into
+        String bookList [][] = new String[booksFound.length][7];
         
         /* Iterates through all the books that were found, gets their data &
            formats it then puts it in the array to be returned */
         for (int i = 0; i < bookList.length; i++) {
             Book currBook = booksFound[i];
-            bookList[i] = buildBookListEntry(currBook, memberID);
-        }
-        
-        /* If there are no books it will change the array so that it will 
-           display to the user that there are no books */
-        if (bookList.length == 0) {
-            bookList = new String [1];
-            bookList[0] = "No books";
+            bookList[i] = buildBookTableEntry(currBook, memberID);
         }
         
         return bookList; // Returns the list of books found

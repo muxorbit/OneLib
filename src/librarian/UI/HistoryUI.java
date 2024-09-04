@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 import static librarian.backEnd.History.*;
 import static main.Utilities.checkQuery;
 
@@ -14,7 +15,8 @@ import static main.Utilities.checkQuery;
 public class HistoryUI extends javax.swing.JFrame {
 
     private String username;
-    private String [] historyList;
+    private String [][] historyTable;
+    private DefaultTableModel table;
     
     /**
      * Creates new form ViewHistoryUI
@@ -47,7 +49,13 @@ public class HistoryUI extends javax.swing.JFrame {
     public HistoryUI(String username) {
         this();
         this.username = username;
-        updateHistoryListUI(); // Updates the list of history entries
+        
+        // Enables the addition of new rows to the table by getting its model
+        table = (DefaultTableModel) HistoryTable.getModel();
+        
+        // Makes sure the table fills up all the space available to it
+        HistoryTable.setFillsViewportHeight(true);
+        updateHistoryTableUI(); // Updates the table with the history
     }
 
     /**
@@ -67,10 +75,11 @@ public class HistoryUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         HistoryScrPn = new javax.swing.JScrollPane();
-        HistoryList = new javax.swing.JList<>();
+        HistoryTable = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - History");
+        setPreferredSize(new java.awt.Dimension(464, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         TitleLbl.setFont(new java.awt.Font("Segoe UI Variable", 1, 18)); // NOI18N
@@ -167,23 +176,46 @@ public class HistoryUI extends javax.swing.JFrame {
 
         HistoryScrPn.setBackground(new java.awt.Color(50, 50, 50));
         HistoryScrPn.setForeground(new java.awt.Color(225, 225, 225));
+        HistoryScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        HistoryList.setBackground(new java.awt.Color(50, 50, 50));
-        HistoryList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HistoryList.setForeground(new java.awt.Color(225, 225, 225));
-        HistoryList.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Book Title - Author - Book ID - ISBN - Date of Loan - Status - Borrowing Member - Due date/date of return" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
+        HistoryTable.setBackground(new java.awt.Color(50, 50, 50));
+        HistoryTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HistoryTable.setForeground(new java.awt.Color(225, 225, 225));
+        HistoryTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Title", "Author", "Book ID", "ISBN", "Date of loan", "Borrowing Member ID", "Due/return date", "Status"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
-        HistoryList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryList.setToolTipText("List of all the loans that have happened at the library (history entries)");
-        HistoryScrPn.setViewportView(HistoryList);
+        HistoryTable.setToolTipText("Table containing the library's history and each entry's data");
+        HistoryTable.setPreferredSize(new java.awt.Dimension(350, 0));
+        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTable.getTableHeader().setReorderingAllowed(false);
+        HistoryScrPn.setViewportView(HistoryTable);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 4;
         gridBagConstraints.gridwidth = 4;
+        gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.weightx = 1.0;
@@ -228,10 +260,9 @@ public class HistoryUI extends javax.swing.JFrame {
                 + " reset any statistics\nrelating to them.\n- Type text into "
                 + "the search bar (bar next to the \"Search\" button) & then "
                 + "click the \"Search\"\nbutton to search the list of history "
-                + "entries.\n- The history entries in the list are displayed in"
-                + " the format: Book ID - Book title - Author -\nISBN - Date of "
-                + " loan - Borrowing Member ID - Due date/date of return - "
-                + "Status"
+                + "entries.\n- The table of history entries shows all the "
+                + "entries (1 row each) and their data in their\nrespective "
+                + "columns (resizable)."
                 , "OneLib - Help - View History page"
                 , JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_HelpBtnActionPerformed
@@ -252,7 +283,6 @@ public class HistoryUI extends javax.swing.JFrame {
            any message it returns */
         if (confirmResult == JOptionPane.YES_OPTION) {
             resetHistory(); // Resets all of the history entries
-            updateHistoryListUI(); // Updates the list of history entries
             
             /* Displays a msg to the user to show that it was done succesfully 
                via the global method for sending messages */
@@ -268,8 +298,8 @@ public class HistoryUI extends javax.swing.JFrame {
         /* Checks whether it was a valid query, if so searches for it & updates
            the UI, if not sends a message saying why */
         if (checkedQueryMsg.equals("Valid")) {
-            this.historyList = searchHistory(query); // Searches
-            HistoryList.setListData(historyList); // Updates UI to show
+            this.historyTable = searchHistory(query); // Searches
+            setHistoryTableUI(); // Updates UI to show
         } else {
             messageSender(checkedQueryMsg);
         }
@@ -281,17 +311,29 @@ public class HistoryUI extends javax.swing.JFrame {
     private void messageSender(String message) {
         /* Checks if the message returned was that the operation was done 
            successfully so that it can update the list to reflect the changes */
-        if (message.equals("Successful")) updateHistoryListUI();
+        if (message.equals("Successful")) updateHistoryTableUI();
         
         /* Uses the global message sender to send a message relating to the 
            message returned by the methods */
         main.Utilities.messageSender(message, rootPane);
     }
     
-    // Updates the list of history entries to match the data in the database
-    private void updateHistoryListUI() {
-        this.historyList = updateHistoryList();
-        HistoryList.setListData(historyList);
+    /* Gets the table of entries, sets the historyTable array to that and then 
+       displays that to the user */
+    private void updateHistoryTableUI() {
+        this.historyTable = updateHistoryTable(); // Gets the table
+        setHistoryTableUI(); // Shows the table to the user
+    }
+    
+    // Sets the table of entries to the historyTable array
+    private void setHistoryTableUI() {
+        // Deletes any pre-existing rows in the table
+        table.setRowCount(0);
+        
+        // Goes through each row in the data and adds it to the table
+        for (String[] historyTable1 : historyTable) {
+            table.addRow(historyTable1);
+        }
     }
     
     /**
@@ -332,8 +374,8 @@ public class HistoryUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton HelpBtn;
-    private javax.swing.JList<String> HistoryList;
     private javax.swing.JScrollPane HistoryScrPn;
+    private javax.swing.JTable HistoryTable;
     private javax.swing.JButton ResetBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
