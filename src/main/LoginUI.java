@@ -133,11 +133,6 @@ public class LoginUI extends javax.swing.JFrame {
         UsernameTextFld.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         UsernameTextFld.setForeground(new java.awt.Color(225, 225, 225));
         UsernameTextFld.setToolTipText("Enter username here");
-        UsernameTextFld.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                UsernameTextFldActionPerformed(evt);
-            }
-        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -218,10 +213,6 @@ public class LoginUI extends javax.swing.JFrame {
         setSize(new java.awt.Dimension(559, 348));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
-
-    private void UsernameTextFldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsernameTextFldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_UsernameTextFldActionPerformed
 
     private void CreateAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccountBtnActionPerformed
         // Stores the common data

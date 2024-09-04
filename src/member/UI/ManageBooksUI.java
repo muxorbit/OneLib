@@ -20,7 +20,6 @@ import static member.backEnd.ManageBooks.*;
 public class ManageBooksUI extends javax.swing.JFrame {
 
     private String username;
-    private String [] bookList;
     private DefaultTableModel table;
     private String [][] bookTable;
     private int IDSelected = -1;

@@ -62,8 +62,8 @@ public class DatabaseManager {
             }
             
             // Adds each field in the array to the statement
-            for (int i = 0; i < fields.length; i++) {
-                sql += fields[i] + ", ";
+            for (String field : fields) {
+                sql += field + ", ";
             }
             
             // Removes the extra ',' & if there isn't then that means there 
@@ -88,8 +88,8 @@ public class DatabaseManager {
             // influence from the rest of the program
             String tempG = "";
             
-            for (int i = 0; i < group.length; i++) {
-                tempG += group[i] + ", ";
+            for (String group1 : group) {
+                tempG += group1 + ", ";
             }
             
             if (tempG.contains(",")) {
@@ -111,8 +111,8 @@ public class DatabaseManager {
             
             String tempO = "";
             
-            for (int i = 0; i < order.length; i++) {
-                tempO += order[i] + ", ";
+            for (String order1 : order) {
+                tempO += order1 + ", ";
             }
             
             if (tempO.contains(",")) {
@@ -141,13 +141,11 @@ public class DatabaseManager {
                 numRows++;
             }
             
-            // Saves data in a new array with the now known amount of rows
+            // Copies data to a new array with the now known amount of rows
             returnStr = new String[numRows][rsmd.getColumnCount()];
             for (int i = 0; i < numRows; i++) {
-                for (int j = 0; j < rsmd.getColumnCount(); j++) {
-                    returnStr[i][j] = tempArray[i][j];
-                }
-                
+                System.arraycopy(tempArray[i], 0, returnStr[i], 0
+                        , rsmd.getColumnCount());
             }
             
             // Closes the database connection as done with it
@@ -191,8 +189,8 @@ public class DatabaseManager {
             }
             
             // Adds each column in the array to the statement
-            for (int i = 0; i < columns.length; i++) {
-                sql += columns[i] + ", ";
+            for (String column : columns) {
+                sql += column + ", ";
             }
             
             if (sql.contains(",")) {
@@ -210,7 +208,7 @@ public class DatabaseManager {
             // influence from the rest of the program
             String tempV = "";
             
-            for (int i = 0; i < values.length; i++) {
+            for (String value : values) {
                 tempV += "?, ";
             }
             
@@ -255,7 +253,7 @@ public class DatabaseManager {
             sql += tbl + "\nSET ";
             
             // Adds each change in the array to the statement
-            for (int i = 0; i < change.length; i++) {
+            for (String change1 : change) {
                 sql += "?, ";
             }
             
@@ -298,7 +296,6 @@ public class DatabaseManager {
             
             // Execute the SQL command
             PreparedStatement sqlStmt = conn.prepareStatement(sql);
-            int rows = 0;
             sqlStmt.executeUpdate();
             
             sqlStmt.close();

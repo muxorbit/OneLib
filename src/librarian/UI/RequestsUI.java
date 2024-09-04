@@ -24,7 +24,6 @@ import obj.Request;
 public class RequestsUI extends javax.swing.JFrame {
 
     private String username;
-    private String [] requestList;
     private String [][] requestTable;
     private String ISBNSelected = "";
     private DefaultTableModel table;

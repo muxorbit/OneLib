@@ -1,7 +1,5 @@
 package obj;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import main.DatabaseManager;
 import static main.Utilities.genreArr;

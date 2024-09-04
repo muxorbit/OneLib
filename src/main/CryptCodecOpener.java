@@ -15,6 +15,7 @@ import com.healthmarketscience.jackcess.DatabaseBuilder;
 
 public class CryptCodecOpener implements JackcessOpenerInterface   {
 
+    @Override
     public Database open(File fl, String pwd) throws IOException {
         DatabaseBuilder dbd = new DatabaseBuilder(fl);
         dbd.setAutoSync(false);
