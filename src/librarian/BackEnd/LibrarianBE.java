@@ -46,7 +46,7 @@ public class LibrarianBE {
                 returnStr[1] = userManager.updatePassword(oldPword
                     , newPword, oldUsername);
             } else if (oldPword.length() != 0 || newPword.length() != 0) {
-                returnStr[1] = "Length";
+                returnStr[1] = "Length; Password";
             }
         
         // Same as above but just for the username
@@ -55,9 +55,9 @@ public class LibrarianBE {
             returnStr[0] = userManager.updateUsername(oldUsername
                     , uname);
         } else if (uname.length() != 0) {
-            returnStr[0] = "Length";
+            returnStr[0] = "Length; Username";
         } else if (!violationChecker(uname)) {
-            returnStr[0] = "Violation";
+            returnStr[0] = "Violation; Username";
         }
         
         return returnStr; // Returns the result of these operations

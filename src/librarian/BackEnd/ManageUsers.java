@@ -54,22 +54,27 @@ public class ManageUsers {
         String oldUsername = member.getUsername();
 
         // Runs checks on the given data
-        if (!lengthChecker(username, 250, 1) 
-                || !lengthChecker(fullName, 250, 1) 
-                || !lengthChecker(gender, 1, 1)) return "Length";
+        if (!lengthChecker(username, 250, 1)) {
+            return "Length; Username";
+        }
+        if (!lengthChecker(fullName, 250, 1)) {
+            return "Length; Full name";
+        } 
+        if (!lengthChecker(gender, 1, 1)) return "Length; Gender";
         
-        if (!violationChecker(fullName) || !violationChecker(username) 
-                || !violationChecker(gender)) return "Violation";
+        if (!violationChecker(fullName)) return "Violation; Full name";
+        if (!violationChecker(username)) return "Violation; Username";
+        if (!violationChecker(gender)) return "Violation; Gender";
         
-        if (dobPicker.getDate() == null) return "Invalid Date";
+        if (dobPicker.getDate() == null) return "Invalid; Date entered";
         
         // Converts the date chooser to a LocalDateTime that can be used
         LocalDateTime dob = dobPicker.getDate().toInstant().atZone(
                 ZoneId.systemDefault()).toLocalDateTime();
         
         // Makes sure the date of birth isn't in the future/is possible
-        if (dob.isAfter(LocalDateTime.now())) return "Invalid "
-                + "Date";
+        if (dob.isAfter(LocalDateTime.now())) return "Invalid; Date "
+                + "entered";
         
         /* Checks if both old and new password match the length requirements and
            if so it will run the method to update the user's password and 
@@ -90,7 +95,7 @@ public class ManageUsers {
                     return methodReturned;
                 }
         } else if (oldPassword.length() != 0 || newPassword.length() != 0) {
-                return "Length";
+                return "Length; Password";
         }
         
         /* Checks to make sure that the username was edited and if so runs the 

@@ -123,7 +123,7 @@ public class ManageBooks {
         String ISBN = ISBNField.getText();
         
         // Makes sure it is a valid ISBN
-        if (!ISBNChecker(ISBN)) return "ISBN";
+        if (!ISBNChecker(ISBN)) return "Invalid; ISBN";
         
         /* Runs the method to add a request to the database (using first
            available requestID, given ISBN, and then it will add 1 request) then

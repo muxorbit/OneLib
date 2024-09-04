@@ -392,7 +392,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         if (BooksTable.getSelectedRow() < 0) {
            IDSelected = -1;
            updateBtns(false);
-           messageSender("Invalid Selection");
+           messageSender("Invalid; The selection in the table");
            return;
         }
 
@@ -448,7 +448,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         if (BooksTable.getSelectedRow() < 0) {
            IDSelected = -1;
            updateBtns(false);
-           messageSender("Invalid Selection");
+           messageSender("Invalid; The selection in the table");
            return;
         }
         

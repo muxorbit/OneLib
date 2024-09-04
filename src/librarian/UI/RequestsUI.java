@@ -413,7 +413,7 @@ public class RequestsUI extends javax.swing.JFrame {
         if (RequestsTable.getSelectedRow() < 0) {
            ISBNSelected = "";
            updateBtns(false);
-           messageSender("Invalid Selection");
+           messageSender("Invalid; The selection in the table");
            return;
         }
         
@@ -455,7 +455,7 @@ public class RequestsUI extends javax.swing.JFrame {
         if (RequestsTable.getSelectedRow() < 0) {
            ISBNSelected = "";
            updateBtns(false);
-           messageSender("Invalid Selection");
+           messageSender("Invalid; The selection in the table");
            return;
         }
         

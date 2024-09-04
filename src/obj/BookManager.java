@@ -88,13 +88,11 @@ public class BookManager {
                 , numberBooks);
         
         // Makes sure that the title and author aren't too long to be stored
-        if (!lengthChecker(title, 250, 1) 
-                || !lengthChecker(author, 250, 1)) return "Length";
+        if (!lengthChecker(title, 250, 1)) return "Length; Title";
+        if (!lengthChecker(author, 250, 1)) return "Length; Author";
         
         // Makes sure the author doesn't violate any rules
-        if (!violationChecker(author)) {
-            return "Violation";
-        }
+        if (!violationChecker(author)) return "Violation; Author";
         
         /* Not checking title as many book titles contain things that would 
            violate the rules like () or "" or + or = etc. and so by checking
@@ -109,8 +107,8 @@ public class BookManager {
         /* Checks the ISBN and genre with their own specific checkers for 
            violations and whether they are in the correct format (ISBN) or are
            approved (genre) */
-        if (!obj.BookManager.ISBNChecker(ISBN)) return "ISBN";
-        if (!obj.BookManager.genreChecker(genre)) return "Genre";
+        if (!obj.BookManager.ISBNChecker(ISBN)) return "Invalid; ISBN";
+        if (!obj.BookManager.genreChecker(genre)) return "Invalid; Genre";
         
         /* Checks if there are is a request with the ISBN of the book being 
            added, if there is then it will set the request's ownership status 
@@ -133,13 +131,11 @@ public class BookManager {
         int pos = findBookIDPos(ID);
         Book currBook = bookArr[pos];
         // Makes sure that the title and author aren't too long to be stored
-        if (!lengthChecker(title, 250, 1) 
-                || !lengthChecker(author, 250, 1)) return "Length";
+        if (!lengthChecker(title, 250, 1)) return "Length; Title";
+        if (!lengthChecker(author, 250, 1)) return "Length; Author";
         
         // Makes sure the title and author don't violate any rules
-        if (!violationChecker(author)) {
-            return "Violation";
-        }
+        if (!violationChecker(author)) return "Violation; Author";
         
         /* Not checking title as there are many book titles that would cause
            violations - for more info see comment about this in the insert 
@@ -148,11 +144,11 @@ public class BookManager {
         /* Checks the ISBN and genre with their own specific checkers for 
            violations and whether they are in the correct format (ISBN) or are
            approved (genre) */
-        if (!ISBNChecker(ISBN)) return "ISBN";
-        if (!genreChecker(genre)) return "Genre";
+        if (!ISBNChecker(ISBN)) return "Invalid; ISBN";
+        if (!genreChecker(genre)) return "Invalid; Genre";
         
         // Checks whether checkOutTimes is in the correct range
-        if (checkOutTimes < 0) return "CheckOutTimes";
+        if (checkOutTimes < 0) return "Invalid; No. of check out times";
         
         // Checks if the title was updated and if so updates it in the book
         if (!currBook.getTitle().equals(title)) currBook.setTitle(title);

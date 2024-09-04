@@ -71,7 +71,7 @@ public class RequestManager {
     public String addRequest(int ID, String ISBN, int requestAmount) {
         /* Checks if the given ISBN is a valid ISBN, if not returns that it 
            isn't valid */
-        if (!BookManager.ISBNChecker(ISBN)) return "Invalid";
+        if (!BookManager.ISBNChecker(ISBN)) return "Invalid; ISBN";
         
         /* Checks if the Request has already been requested, if so increments 
            the request amount of that request */
@@ -83,7 +83,7 @@ public class RequestManager {
         }
         
         // If the ID already exists it doesn't add it
-        if (findRequestIDPos(ID) != -1) return "Invalid";
+        if (findRequestIDPos(ID) != -1) return "Invalid; Request ID";
         
         // Creates temp bigger array (so can add another entry to the array)
         Request temp [] = new Request[numberRequests + 1];
@@ -108,21 +108,23 @@ public class RequestManager {
         String returnStr = "No updates";
         /* Checks if the given ISBN is a valid ISBN, if not returns that it 
            isn't valid */
-        if (!BookManager.ISBNChecker(ISBN)) return "ISBN";
+        if (!BookManager.ISBNChecker(ISBN)) return "Invalid; ISBN";
         
         /* Checks if the given ISNB is not used in another request */
         if (findRequestISBNPos(ISBN) != -1 && findRequestISBNPos(ISBN) != pos) {
-            return "ISBN";
+            return "Invalid; ISBN";
         }
         
         /* Checks if the given position is a valid position in the array, if not
            returns that it isn't a valid position in the array and therefore an
            invalid selection */
-        if (pos < 0 || pos >= numberRequests) return "Invalid Selection";
+        if (pos < 0 || pos >= numberRequests) {
+            return "Invalid; The selection in the table";
+        }
         
         /* Checks if the request amount is a valid amount, if not returns that
            it isn't */
-        if (requestAmount < 1) return "Invalid";
+        if (requestAmount < 1) return "Invalid; Request amount";
         
         /* Checks if the ISBN has been edited and if so will update the Request
            at the given position in the array's ISBN, and update the return

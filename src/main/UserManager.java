@@ -372,7 +372,7 @@ public class UserManager {
         /* Makes sure the new username doesn't violate any rules for usernames
            including the specific rule that it can't have spaces */
         if (!violationChecker(newUname) || newUname
-                .contains(" ")) return "Violation";
+                .contains(" ")) return "Violation; Username";
         
         // Checks if the user is a Member or a Librarian & updates accordingly
         if (checkUserType(old).equalsIgnoreCase("Member")) {
@@ -400,7 +400,7 @@ public class UserManager {
            many special characters that should be used in password and it is
            not needed as the password is hashed before being saved to the DB */
         if (newPassword.contains(" ") || oldPassword.contains(" ")) {
-            return "Violation";
+            return "Violation; Password";
         }
         if (oldPassword.equals(newPassword)) return "Same";
         

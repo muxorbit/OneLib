@@ -76,14 +76,14 @@ public class Requests {
         /* Checks if the given ISBN is a valid ISBN, if not returns that it 
            isn't valid */
         if (!BookManager.ISBNChecker(ISBNSelected)) {
-            return "Invalid Selection";
+            return "Invalid; The selection in the table";
         }
         
         // Gets the position in the array of the given ISBN
         int pos = requestManager.findRequestISBNPos(ISBNSelected);
         
         // Checks if the pos is a valid pos and if not returns that it isn't
-        if (pos == -1) return "Invalid Selection";
+        if (pos == -1) return "Invalid; The selection in the table";
         
         // Deletes the request with the given position in the array
         requestManager.removeRequest(pos);

@@ -70,13 +70,13 @@ public class Utilities {
        it is common to everywhere where the user can search) */
     public static String checkQuery(String query) {
         // Checks if the string exisits, returns if not
-        if (query == null) return "Length";
+        if (query == null) return "Length; Query";
         
         // Checks if the string is within length bounds, returns if so
-        if (!lengthChecker(query, 250, 0)) return "Length";
+        if (!lengthChecker(query, 250, 0)) return "Length; Query";
         
         // Checks whether the string violates any rules, returns if so
-        if (!violationChecker(query)) return "Violation";
+        if (!violationChecker(query)) return "Violation; Query";
         
         return "Valid"; // Returns that it is valid if got this far
     }
@@ -277,6 +277,27 @@ public class Utilities {
        had to be put into a central method to avoid signifigant duplication, 
        though this will mean that messages may be a little vauge */
     public static void messageSender(String result, JRootPane rootPane) {
+        /* Sets the extra information string to a fallback incase to extra info
+           is passed when there should have been */
+        String detail = "a detail";
+        
+        /* Detects if extra info was passed on (; added after message) and if so
+           gets the extra information and stores it in a string and strips out 
+           the original message from the given string */
+        if (result.contains(";")) {
+            // Gets the position of the ;
+            int semiColonPos = result.indexOf(";");
+            
+            // Gets the extra information
+            detail = result.substring(semiColonPos + 2
+                    , result.length());
+            
+            /* Removes "; " and query from the string so that it shows the error
+               message successfully, but leaves a space so that it runs the 
+               varient of the message with the extra information in it */
+            result = result.substring(0, semiColonPos);
+        }
+        
         // Stores the message type that most of the messages use
         int errorMessageType = JOptionPane.ERROR_MESSAGE;
         
@@ -291,83 +312,46 @@ public class Utilities {
                 break;
             case "Length" :
                 JOptionPane.showMessageDialog(rootPane
-                        , "Error: 1+ detail(s) were too long/were empty! Try "
-                                + "again"
-                        , "Error: Invalid Details"
+                        , "Error: " + detail + " was either too long, empty or"
+                                + "\nthe incorrect length! Try again!"
+                        , "Error: Invalid Detail"
                         , errorMessageType);
                 break;
+            // Space at the end to indicate that a detail was sent with
             case "Violation" :
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ detail(s) violated the rules for details! Try "
-                            + "again"
-                    , "Error: Invalid Details"
+                    , "Error: " + detail + " violated the rules for details! "
+                            + "Try again!"
+                    , "Error: Invalid Detail"
                     , errorMessageType);
                 break;
-            case "Same":
+            case "Same" :
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: Passwords were the same! Try Again"
+                    , "Error: Passwords were the same! Try Again!"
                     , "Error: Invalid Password"
                     , errorMessageType);
                 break;
             case "Incorrect" :
                 JOptionPane.showMessageDialog(rootPane
                         , "Error: Incorrect username or password! Try "
-                                + "again"
+                                + "again!"
                         , "Error: Invalid Credentials"
                         , errorMessageType);
                 break;
             case "Invalid" :
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: 1+ detail(s) were invalid! Try Again"
-                    , "Error: Invalid Details"
+                    , "Error: " + detail + " was invalid! Try Again!"
+                    , "Error: Invalid Detail"
                     , errorMessageType);
                 break;
-            case "Invalid Date":
-                JOptionPane.showMessageDialog(rootPane
-                    , "Error: Date entered was invalid! Try Again"
-                    , "Error: Invalid Date"
-                    , errorMessageType);
-                break;
-            case "Used":
+            case "Used" :
                 JOptionPane.showMessageDialog(rootPane
                     , "Error: Entered username is already used! Try Again"
+                            + "!"
                     , "Error: Invalid Username"
                     , errorMessageType);
                 break;
-            case "ISBN":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: ISBN was invalid! Try again"
-                        , "Error: Invalid ISBN"
-                        , errorMessageType);
-                break;
-            case "Genre":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Genre was invalid! Try again"
-                        , "Error: Invalid Genre"
-                        , errorMessageType);
-                break;
-            case "CheckOutTimes":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: The number of times checked out was invalid! "
-                                + "Try again"
-                        , "Error: Invalid number of check out times"
-                        , errorMessageType);
-                break;
-            case "Status":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: Checked in status was invalid! Try again"
-                                + "again"
-                        , "Error: Invalid Status"
-                        , errorMessageType);
-                break;
-            case "Invalid Selection":
-                JOptionPane.showMessageDialog(rootPane
-                        , "Error: The selection in the list was invalid! Try "
-                                + "again"
-                        , "Error: Invalid Selection"
-                        , errorMessageType);
-                break;
-            case "Limit reached":
+            case "Limit reached" :
                 JOptionPane.showMessageDialog(rootPane
                         , "Error: You have reached the maximum number of "
                                 + "books that one user can\nhave checked out at"
@@ -376,11 +360,12 @@ public class Utilities {
                         , "Error: Limit reached"
                         , errorMessageType);
                 break;
-            case "Icon missing":
+            case "Icon missing" :
                 JOptionPane.showMessageDialog(rootPane
                         , "Error: Icon not found!\nTo fix please restore icon "
                                 + "or reinstall program!"
-                        , "Error: Icon missing", errorMessageType);
+                        , "Error: Icon missing"
+                        , errorMessageType);
         }
     }
 }

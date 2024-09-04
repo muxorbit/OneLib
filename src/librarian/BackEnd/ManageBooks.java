@@ -23,7 +23,7 @@ public class ManageBooks {
         String title = titleField.getText();
         String author = authorField.getText();
         String ISBN = ISBNField.getText();
-        if (genreObj == null) return "Genre";
+        if (genreObj == null) return "Invalid; Genre";
         String genre = genreObj.toString();
         
         /* Finds the first available book id and stores it to create the new 
@@ -63,22 +63,24 @@ public class ManageBooks {
         String title = titleField.getText();
         String author = authorField.getText();
         String ISBN = ISBNField.getText();
-        if (genreObj == null) return "Genre";
+        if (genreObj == null) return "Invalid; Genre";
         String genre = genreObj.toString();
         
         /* Makes sure checkOutTimes is an int and if so converts it to one, if 
            not cancels the update */
         Object checkOutTimesObj = checkOutTimesField.getValue();
-        if (checkOutTimesObj == null) return "CheckOutTimes";
+        if (checkOutTimesObj == null) return "Invalid; No. of check out times";
         String cOTStr = checkOutTimesObj.toString();
         
         /* Makes sure that checkOutTimes is an int, if so converts, if not 
            it will returns (cancels the update) */
-        if (!isWholeNumber(cOTStr)) return "CheckOutTimes";
+        if (!isWholeNumber(cOTStr)) {
+            return "Invalid; No. of check out times";
+        }
         int checkOutTimes = Integer.parseInt(cOTStr);
         
         // Makes sure the status isn't null
-        if (statusBox == null) return "Status";
+        if (statusBox == null) return "Invalid; Checked in status";
         boolean status = statusBox.isSelected();
         
         // Removes any - in the ISBN before saving (for easier operations)
@@ -92,7 +94,7 @@ public class ManageBooks {
     // Runs some checks and if passed deletes the Book with the given ID
     public static String deleteBook(int IDSelected) {
         // Makes sure it is a valid ID, if not returns
-        if (IDSelected < 0) return "Invalid Selection";
+        if (IDSelected < 0) return "Invalid; The selection in the table";
         
         // Deletes the book after finding its position in the database
         bookManager.removeBook(bookManager.findBookIDPos(IDSelected));

@@ -331,7 +331,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         /* Makes sure that an option was selected (if not sends an error message
            and returns from the method) */
         if (userType == null) {
-            messageSender("Invalid");
+            messageSender("Invalid; User type");
             return;
         }
         
@@ -417,7 +417,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         if (UsersTable.getSelectedRow() < 0) {
            usernameSelected = "";
            updateBtns(false);
-           messageSender("Invalid Selection");
+           messageSender("Invalid; The selection in the table");
            return;
         }
 
@@ -437,7 +437,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         if (UsersTable.getSelectedRow() < 0) {
            usernameSelected = "";
            updateBtns(false);
-           messageSender("Invalid Selection");
+           messageSender("Invalid; The selection in the table");
            return;
         }
         

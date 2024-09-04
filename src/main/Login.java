@@ -36,8 +36,10 @@ public class Login {
         /* Data validation (makes sure strings are right length and don't 
            violate any rules (ex. SQL commands), if they do it won't create
            the member but rather return why it didn't */
-        if (!lengthChecker(username, 250, 1)) return "Length";
-        if (!violationChecker(username)) return "Violation";
+        if (!lengthChecker(username, 250, 1)) {
+            return "Length; Username";
+        }
+        if (!violationChecker(username)) return "Violation; Username";
         
         // Converts the char array to a string and then hashes it for security
         String pword = String.valueOf(password);
@@ -69,16 +71,24 @@ public class Login {
         
         /* Data validation (see above comment), also makes sure date is valid &
            makes sure the ID is a number */
-        if (!lengthChecker(fN, 250, 1) || !lengthChecker(IDN, 13
-                , 13) || !lengthChecker(username, 250, 1)
-                || !lengthChecker(g, 1, 1) 
-                || !lengthChecker(pword, 250, 8)) return "Length";
-        if (!violationChecker(fN) || !violationChecker(IDN) 
-                || !violationChecker(username) 
-                || !violationChecker(g) 
-                || !violationChecker(pword)) return "Violation";
-        if (jd.getDate() == null) return "Invalid";
-        if (!isWholeNumber(IDN)) return "Invalid";
+        // Checks lengths
+        if (!lengthChecker(fN, 250, 1)) return "Length; Full name";
+        if (!lengthChecker(IDN, 13, 13)) return "Length; ID number";
+        if (!lengthChecker(username, 250, 1)) 
+            return "Length; Username";
+        if (!lengthChecker(g, 1, 1)) return "Length; Gender";
+        if (!lengthChecker(pword, 250, 8)) return "Length; Password";
+        
+        // Checks for violations
+        if (!violationChecker(fN)) return "Violation; Full name";
+        if (!violationChecker(IDN)) return "Violation; ID number";
+        if (!violationChecker(username)) return "Violation; Username";
+        if (!violationChecker(g))  return "Violation; Gender";
+        if (!violationChecker(pword)) return "Violation; Password";
+        
+        // Checks others
+        if (jd.getDate() == null) return "Invalid; Date entered";
+        if (!isWholeNumber(IDN)) return "Invalid; ID number";
         
         // Generates necessary arrays for the creation of a new member
         int mID = userManager.findAvailableMemberID();
@@ -87,8 +97,11 @@ public class Login {
         // Converts the date chooser to a LocalDateTime that can be used
         LocalDateTime dob = jd.getDate().toInstant().atZone(
                 ZoneId.systemDefault()).toLocalDateTime();
+        
         // Makes sure the date of birth isn't in the future/is possible
-        if (dob.isAfter(LocalDateTime.now())) return "Invalid Date";
+        if (dob.isAfter(LocalDateTime.now())) {
+            return "Invalid; Date entered";
+        }
         
         pword = Hasher.hashString(pword);
         

@@ -47,8 +47,9 @@ public class ManageAccount {
         String fullName = fullNameField.getText();
         
         // Makes sure that the full name is valid (returns error if not)
-        if (!violationChecker(fullName)) return "Violation";
-        if (!lengthChecker(fullName, 250, 1)) return "Length";
+        if (!violationChecker(fullName)) return "Violation; Full name";
+        if (!lengthChecker(fullName, 250, 1)) 
+            return "Length; Full name";
         
         // Gets the current Member from the manager
         Member member = userManager.getMember(
@@ -73,8 +74,8 @@ public class ManageAccount {
         String genderStr = genderField.getText();
         
         // Makes sure that the string is valid (returns error if not)
-        if (!lengthChecker(genderStr, 1, 1)) return "Length";
-        if (!violationChecker(genderStr)) return "Violation";
+        if (!lengthChecker(genderStr, 1, 1)) return "Length; Gender";
+        if (!violationChecker(genderStr)) return "Violation; Gender";
         
         // Converts the string to a char
         char gender = genderStr.toUpperCase().charAt(0);
@@ -103,8 +104,9 @@ public class ManageAccount {
         String newUsername = usernameField.getText();
         
         // Makes sure that the string is valid (returns error if not)
-        if (!lengthChecker(newUsername, 250, 1)) return "Length";
-        if (!violationChecker(newUsername)) return "Violation";
+        if (!lengthChecker(newUsername, 250, 1)) 
+            return "Length; Username";
+        if (!violationChecker(newUsername)) return "Violation; Username";
         
         /* Runs the method to update the username of the user with the given
            username to the given new username and returns what the method
@@ -135,7 +137,7 @@ public class ManageAccount {
                 return userManager.updatePassword(oldPassword
                         , newPassword, username);
         } else if (oldPassword.length() != 0 || newPassword.length() != 0) {
-                return "Length";
+                return "Length; Password";
         }
         
         // If got this far no changes would have been made so returns that
@@ -147,14 +149,16 @@ public class ManageAccount {
     public static String updateDateOfBirth(JDateChooser dobPicker
             , String username) {
         // Makes sure that there is a date in the date picker
-        if (dobPicker.getDate() == null) return "Invalid";
+        if (dobPicker.getDate() == null) return "Invalid; Date entered";
         
         // Converts the date chooser to a LocalDateTime that can be used
         LocalDateTime dob = dobPicker.getDate().toInstant().atZone(
                 ZoneId.systemDefault()).toLocalDateTime();
         
         // Makes sure the date of birth isn't in the future/is possible
-        if (dob.isAfter(LocalDateTime.now())) return "Invalid Date";
+        if (dob.isAfter(LocalDateTime.now())) {
+            return "Invalid; Date entered";
+        }
         
         // Gets the current Member from the manager
         Member member = userManager.getMember(
