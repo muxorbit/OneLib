@@ -98,6 +98,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Users");
+        setMinimumSize(new java.awt.Dimension(281, 200));
         setPreferredSize(new java.awt.Dimension(464, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 

@@ -4,7 +4,7 @@ import static main.Utilities.userManager;
 
 /**
  *
- * @author Damian Kluza
+ * @author Djkcool
  * OneLib
  * Back-end class of MemberUI
  */

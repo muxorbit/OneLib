@@ -79,6 +79,7 @@ public class HistoryUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - History");
+        setMinimumSize(new java.awt.Dimension(250, 200));
         setPreferredSize(new java.awt.Dimension(464, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 

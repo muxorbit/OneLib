@@ -93,7 +93,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
-        setMinimumSize(new java.awt.Dimension(350, 119));
+        setMinimumSize(new java.awt.Dimension(350, 200));
         setPreferredSize(new java.awt.Dimension(600, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 

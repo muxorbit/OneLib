@@ -91,6 +91,7 @@ public class RequestsUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Requests");
+        setMinimumSize(new java.awt.Dimension(415, 200));
         setPreferredSize(new java.awt.Dimension(464, 350));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 

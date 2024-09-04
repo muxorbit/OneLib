@@ -14,7 +14,7 @@ import static main.Utilities.violationChecker;
 
 /**
  *
- * @author Damian Kluza
+ * @author Djkcool
  * OneLib
  * Back end of ManageUsersUI
  */
