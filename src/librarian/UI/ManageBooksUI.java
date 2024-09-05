@@ -406,8 +406,9 @@ public class ManageBooksUI extends javax.swing.JFrame {
         JTextField title = new JTextField(selectedBook.getTitle());
         JTextField author = new JTextField(selectedBook.getAuthor());
         JTextField ISBN = new JTextField(selectedBook.getISBN());
-        SpinnerModel checkOutTimesModel = new SpinnerNumberModel(selectedBook
-                .getCheckOutTimes(), 0, 2147483647, 1);
+        SpinnerModel checkOutTimesModel = new SpinnerNumberModel(
+                selectedBook.getCheckOutTimes(), 0, 2147483647
+                , 1);
         JSpinner checkOutTimes = new JSpinner(checkOutTimesModel);
         JCheckBox status = new JCheckBox("Book Checked In: "
                 , selectedBook.getStatus());
@@ -434,7 +435,8 @@ public class ManageBooksUI extends javax.swing.JFrame {
                 , "Choose a genre"
                 , "Update the selected book - Genres"
                 , JOptionPane.PLAIN_MESSAGE, null
-                , options, selectedBook.getGenre());
+                , options, 
+                selectedBook.getGenre());
         
         // Updates a book using the info from the user's input & selection
         messageSender(updateBook(title, author
@@ -480,7 +482,6 @@ public class ManageBooksUI extends javax.swing.JFrame {
         if (checkedQueryMsg.equals("Valid")) {
             this.bookTable = searchBooks(query); // Searches
             setBookTableUI(); // Updates the UI to show it
-            updateBtns(false); // Disables buttons
         } else {
             messageSender(checkedQueryMsg);
         }
@@ -544,6 +545,9 @@ public class ManageBooksUI extends javax.swing.JFrame {
     
     // Sets the table of books to the bookTable array
     private void setBookTableUI() {
+        // Makes sure that the buttons are disabled
+        updateBtns(false);
+        
         // Deletes any pre-exisiting rows in the table
         table.setRowCount(0);
         

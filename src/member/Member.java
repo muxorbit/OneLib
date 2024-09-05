@@ -143,6 +143,37 @@ public class Member {
         historyArr = tempArr;
     }
     
+    /* Deletes all the users history entries with the given bookID (only user
+       facing) */
+    public void removeBookHistory(int bookID) {
+        /* Preps a temp array to store the history entries that don't have the
+           given bookID */
+        String tempArr[] = new String[historyArr.length];
+        int numEntries = 0;
+        
+        /* Iterates through each of the entries in the array and if they don't 
+           have the given bookID saves them to the temporary array using the 
+           numEntries var as position, then incs the count of entries to remain
+           accurate */
+        for (String historyArr1 : historyArr) {
+            int pos = historyManager.findHistoryIDPos(
+                    Integer.parseInt(historyArr1));
+            
+            if (pos != -1 && historyManager.getEntry(pos).getBookID() != bookID) {
+                tempArr[numEntries] = historyArr1;
+                numEntries++;
+            }
+        }
+        
+        // Sets the arrays to the new size and overwrites any old data
+        historyArr = new String[numEntries];
+        
+        /* Checks if there are still any entries left and if so moves the temp 
+           array to the main array */
+        if (numEntries > 0) System.arraycopy(tempArr, 0, historyArr
+                , 0, numEntries);
+    }
+    
     /* Deletes all the users history entries (only user facing) (keeps any that
        are checked out) */
     public void resetHistory() {
@@ -237,6 +268,10 @@ public class Member {
             int pos = Integer.parseInt(hArr1);
             HistoryEntry histEnt = historyManager.getEntry(pos); // Get entry
             Book book = bookManager.getBook(histEnt.getBookID()); // Get book
+            
+            // Makes sure that the book exists
+            if (book == null) break;
+            
             noBorrowed[0]++; // Inc "All" counter
             
             // Goes through each genre
@@ -263,6 +298,9 @@ public class Member {
             int pos = Integer.parseInt(hArr1);
             HistoryEntry histEnt = historyManager.getEntry(pos);
             Book book = bookManager.getBook(histEnt.getBookID());
+            
+            // Makes sure that the book exists
+            if (book == null) break;
             
             /* Checks if the history entry has been checked back in & if so it
                calculates how much time it was out for and adds it to the 

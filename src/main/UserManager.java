@@ -217,6 +217,18 @@ public class UserManager {
         saveMembers(); // Saves the changes
     }
     
+    /* Deletes the bookID from the history of all the members in the array and 
+       then saves the changes to the database */
+    public void removeBookHistory(int bookID) {
+        // Iterates through each member in the array
+        for (Member memberArr1 : memberArr) {
+            // Removes the bookID from the Member's history if it contains it
+            memberArr1.removeBookHistory(bookID);
+        }
+        
+        saveMembers(); // Saves the changes to the database
+    }
+    
     /* Resets the history for all the members in the array and then saves it to
        the database */
     public void resetHistoryAll() {

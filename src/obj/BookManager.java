@@ -236,6 +236,7 @@ public class BookManager {
         
         // Gets the ISBN of the book being removed
         String ISBN = bookArr[pos].getISBN();
+        int bookID = bookArr[pos].getBookID();
         
         /* Checks if there are no other books with the removed book's ISBN & if
            there is a request with the ISBN of the book being removed, if there 
@@ -244,6 +245,11 @@ public class BookManager {
         if (findBookISBNPos(ISBN) == -1) {
             requestManager.updateOwnership(ISBN, false);
         }
+        
+        /* Deletes any history entries with this book in the library's history
+           and in each Member's history */
+        historyManager.removeBookHistory(bookID);
+        userManager.removeBookHistory(bookID);
         
         numberBooks--; // Update to reflect removal
         // Creates a temporary array to store a smaller version of the array

@@ -57,6 +57,9 @@ public class History {
         Book bookOfEntry = bookManager.getBook(bookManager.findBookIDPos(
                 bookIDInt));
         
+        // Makes sure that the book exists
+        if (bookOfEntry == null) return historyTableEntry;
+        
         // Gets the data from the book of the entry and stores it
         historyTableEntry[0] = bookOfEntry.getTitle();
         historyTableEntry[1] = bookOfEntry.getAuthor();
