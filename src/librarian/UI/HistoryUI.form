@@ -197,7 +197,7 @@
                 <Column editable="false" title="Book ID" type="java.lang.String"/>
                 <Column editable="false" title="ISBN" type="java.lang.String"/>
                 <Column editable="false" title="Date of loan" type="java.lang.String"/>
-                <Column editable="false" title="Borrowing Member ID" type="java.lang.String"/>
+                <Column editable="false" title="Borrowing Member" type="java.lang.String"/>
                 <Column editable="false" title="Due/return date" type="java.lang.String"/>
                 <Column editable="false" title="Status" type="java.lang.String"/>
               </Table>

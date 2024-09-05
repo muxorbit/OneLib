@@ -156,6 +156,36 @@ public class HistoryManager {
         saveHistory();
     }
     
+    /* Deletes all of the history entries with the given memberID and saves the
+       changes to the database */
+    public void removeMemberHistory(int memberID) {
+        /* Prepares a temporary array to store all the entries except for the
+           ones with the given bookID */
+        HistoryEntry[] tempArr = new HistoryEntry [historyArr.length];
+        int numEntries = 0;
+        
+        /* Iterates through each of the entries in the array and if they don't 
+           have the given bookID saves them to the temporary array using the 
+           numEntries var as position, then incs the count of entries to remain
+           accurate */
+        for (HistoryEntry historyArr1 : historyArr) {
+            if (historyArr1.getMemberID() != memberID) { // Checks if has given ID
+                tempArr[numEntries] = historyArr1; // Save to temp array
+                numEntries++; // Inc num entries in temp
+            }
+        }
+        
+        // Sets the arrays to the new size and overwrites any old data
+        historyArr = new HistoryEntry[numEntries];
+        numberEntries = numEntries;
+        
+        /* Checks if there are still any entries left and if so moves the temp 
+           array to the main array */
+        if (numEntries > 0) System.arraycopy(tempArr, 0, historyArr
+                , 0, numEntries);
+        saveHistory(); // Saves the changes to the database
+    }
+    
     /* Deletes all of the history entries with the given bookID and saves the
        changes to the database */
     public void removeBookHistory(int bookID) {

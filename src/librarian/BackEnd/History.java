@@ -5,6 +5,7 @@ import static main.Utilities.historyManager;
 import static main.Utilities.outputFormatter;
 import static main.Utilities.userManager;
 import static main.Utilities.searchTable;
+import member.Member;
 import obj.Book;
 import obj.HistoryEntry;
 
@@ -69,7 +70,12 @@ public class History {
         // Gets the data from the history entry and stores it
         historyTableEntry[4] = currHistoryEntry.getCheckOutDate()
                 .format(outputFormatter);
-        historyTableEntry[5] = "" + currHistoryEntry.getMemberID();
+        
+        // Gets the username of the Member that took out the entry and stores it
+        int pos = userManager.findMemberIDPos(
+                currHistoryEntry.getMemberID());
+        Member currMember = userManager.getMember(pos);
+        historyTableEntry[5] = currMember.getUsername();
         
         /* Checks whether the book has been checked back in and outputs the
            returned/due date accordingly */

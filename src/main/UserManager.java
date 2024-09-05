@@ -173,6 +173,9 @@ public class UserManager {
             return;
         }
         
+        // Removes any history entries that reference this MEMBER
+        historyManager.removeMemberHistory(memberArr[pos].getMemberID());
+        
         numberMembers--; // Update to reflect removal
         // Creates a temporary array to store a smaller version of the array
         Member memberArrTemp[] = new Member[numberMembers];

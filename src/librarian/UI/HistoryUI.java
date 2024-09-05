@@ -187,7 +187,7 @@ public class HistoryUI extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Title", "Author", "Book ID", "ISBN", "Date of loan", "Borrowing Member ID", "Due/return date", "Status"
+                "Title", "Author", "Book ID", "ISBN", "Date of loan", "Borrowing Member", "Due/return date", "Status"
             }
         ) {
             Class[] types = new Class [] {
