@@ -3,7 +3,7 @@ package librarian;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import static main.Utilities.fromAccessFormatter;
+import static main.Utilities.FROMACCESSFORMATTER;
 
 /**
  *
@@ -12,9 +12,12 @@ import static main.Utilities.fromAccessFormatter;
  */
 
 public class StatisticsCalculator {
+    // Constants
     public static final int NUMBERSTATISTICS = 5;
     public static final String[] EMPTY = {};
     
+    /* Calculates all of the statitics for the library and returns them in a 
+       string array that can then be used to display them to the user */
     public static String [] calcStatistics() {
         /* Statistic order: Ave Loan Length; Ave. loans per day; Top 3 Genres;
            Top 3 Loan & Return hours; Top 3 Books */
@@ -41,7 +44,7 @@ public class StatisticsCalculator {
             // Loans per hour
             // Converts strings into proper dates
             LocalDateTime checkOutDate = LocalDateTime.parse(DBLoan[0]
-                    , fromAccessFormatter);
+                    , FROMACCESSFORMATTER);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkOutDate.getHour() == j) {
@@ -60,7 +63,7 @@ public class StatisticsCalculator {
         for (String[] DBReturn : DBReturns) {
             // Returns per hour
             LocalDateTime checkInDate = LocalDateTime.parse(DBReturn[0]
-                    , fromAccessFormatter);
+                    , FROMACCESSFORMATTER);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkInDate.getHour() == j) {
@@ -98,9 +101,9 @@ public class StatisticsCalculator {
         
         // Converts strings into proper dates
         LocalDateTime checkOutDateAve = LocalDateTime.parse(
-                checkOutDateAveStr, fromAccessFormatter);
+                checkOutDateAveStr, FROMACCESSFORMATTER);
         LocalDateTime checkInDateAve = LocalDateTime.parse(
-                checkInDateAveStr, fromAccessFormatter);
+                checkInDateAveStr, FROMACCESSFORMATTER);
         
         // Gets the difference between the dates
         long secondsDiff = ChronoUnit.SECONDS.between(

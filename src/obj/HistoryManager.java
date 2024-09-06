@@ -3,8 +3,8 @@ package obj;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 import static main.Utilities.CHECKED_OUT;
-import static main.Utilities.fromAccessFormatter;
-import static main.Utilities.outputFormatter;
+import static main.Utilities.FROMACCESSFORMATTER;
+import static main.Utilities.OUTPUTFORMATTER;
 import static main.Utilities.userManager;
 
 /**
@@ -38,7 +38,7 @@ public class HistoryManager {
             int memberID = Integer.parseInt(DB[i][5]);
             boolean bookStatus = Boolean.parseBoolean(DB[i][2]);
             LocalDateTime checkOutDate = LocalDateTime.parse(DB[i][3]
-                    , fromAccessFormatter);
+                    , FROMACCESSFORMATTER);
             
             /* Checks if the book was checked back in (if was checkInDate 
                wouldn't be null, and if so creates a HistoryEntry with that
@@ -46,7 +46,7 @@ public class HistoryManager {
             if (DB[i][4] != null) {
                 LocalDateTime checkInDate = 
                         LocalDateTime.parse(DB[i][4]
-                                , fromAccessFormatter);
+                                , FROMACCESSFORMATTER);
             
                 historyArr[i] = new HistoryEntry(historyID, bookID
                         , bookStatus, checkOutDate, checkInDate
@@ -302,7 +302,7 @@ public class HistoryManager {
     }
     
     // Find the first available historyID
-    public int findAvailablehistoryID() {
+    public int findAvailableHistoryID() {
         // No worry of not finding one as there are infinite IDs
         int availableID = 0; // Starts at lowest possible num
         // Checks if the current ID is used, if so checks the next
@@ -358,7 +358,7 @@ public class HistoryManager {
             values[0] = "" + historyArr1.getHistoryID();
             values[1] = "" + historyArr1.getBookID();
             values[2] = "" + historyArr1.getBookStatus();
-            values[3] = outputFormatter.format(
+            values[3] = OUTPUTFORMATTER.format(
                     historyArr1.getCheckOutDate());
             LocalDateTime checkInDate = historyArr1.getCheckInDate();
             
@@ -367,7 +367,7 @@ public class HistoryManager {
             if (checkInDate == null) {
                 values[4] = null;
             } else {
-                values[4] = outputFormatter.format(checkInDate);
+                values[4] = OUTPUTFORMATTER.format(checkInDate);
             }
             
             values[5] = "" + historyArr1.getMemberID();

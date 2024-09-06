@@ -220,8 +220,31 @@ public class RequestManager {
         return returnArr;
     }
     
-    // Searches for the first ID that isn't used, this is to allow an easy way
-    // to get an ID to use when creating a new Request
+    
+    // Find the pos of the given ISBN in requestArr; -1 means not found
+    public int findRequestISBNPos(String ISBN) {
+        // Makes sure that ISBN isn't empty
+        if (ISBN == null) return -1;
+        if (ISBN.isBlank()) return -1;
+        
+        // Checks whether a Request has used it (Iterates through each Request)
+        for (int i = 0; i < numberRequests; i++) {
+            // Gets current Request's ISBN to compare
+            String data = requestArr[i].getISBN();
+            
+            /* Checks if it equals to the given ISBN and if so returns this 
+               Request's position */
+            if (data.equalsIgnoreCase(ISBN)) {
+                return i;
+            }
+        }
+        
+        // If no Requests were found with the matching ISBN returns -1
+        return -1;
+    }
+    
+    /* Searches for the first ID that isn't used, this is to allow an easy way
+       to get an ID to use when creating a new Request */
     public int findAvailableRequestID() {
         int availableID = 0; // Starts at lowest possible number
         // Checks if the current ID is being used, if so checks the next ID
@@ -257,28 +280,6 @@ public class RequestManager {
                 , empty, "WHERE BookISBN=" + ISBN);
         
         return DB.length > 0; // Returns whether it was found (> 0/true) or not
-    }
-    
-    // Find the pos of the given ISBN in requestArr; -1 means not found
-    public int findRequestISBNPos(String ISBN) {
-        // Makes sure that ISBN isn't empty
-        if (ISBN == null) return -1;
-        if (ISBN.isBlank()) return -1;
-        
-        // Checks whether a Request has used it (Iterates through each Request)
-        for (int i = 0; i < numberRequests; i++) {
-            // Gets current Request's ISBN to compare
-            String data = requestArr[i].getISBN();
-            
-            /* Checks if it equals to the given ISBN and if so returns this 
-               Request's position */
-            if (data.equalsIgnoreCase(ISBN)) {
-                return i;
-            }
-        }
-        
-        // If no Requests were found with the matching ISBN returns -1
-        return -1;
     }
     
     // Save the array to the database

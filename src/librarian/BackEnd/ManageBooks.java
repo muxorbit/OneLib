@@ -54,7 +54,8 @@ public class ManageBooks {
         return bookTable; // Returns the array of book data
     }
     
-    // Updates the given Book with the given information
+    /* Updates the given Book with the given information, returns any errors or 
+       if it was successful */
     public static String updateBook(JTextField titleField
             , JTextField authorField, JTextField ISBNField
             , JSpinner checkOutTimesField, JCheckBox statusBox, Object genreObj
@@ -91,7 +92,8 @@ public class ManageBooks {
                 , status, checkOutTimes, genre);
     }
     
-    // Runs some checks and if passed deletes the Book with the given ID
+    /* Runs some checks and if passed deletes the Book with the given ID returns
+       any errors or if it was successful */
     public static String deleteBook(int IDSelected) {
         // Makes sure it is a valid ID, if not returns
         if (IDSelected < 0) return "Invalid; The selection in the table";

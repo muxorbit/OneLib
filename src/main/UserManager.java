@@ -34,7 +34,7 @@ public class UserManager {
             int memberID = Integer.parseInt(DB[i][0]);
             String fN = DB[i][1];
             LocalDateTime dob = LocalDateTime.parse(DB[i][2]
-                    , fromAccessFormatter);
+                    , FROMACCESSFORMATTER);
             char g = DB[i][3].charAt(0);
             String IDN = DB[i][4];
             String memberUsername = DB[i][5];
@@ -209,8 +209,8 @@ public class UserManager {
         saveLibrarians();
     }
     
-    /* Adds the given history of a history entry to the member with the given
-       memberID's array of history entries */
+    /* Adds the given historyID to the member with the given memberID's array of
+       history entries */
     public void addHistoryEntryToMember(int historyID, int memberID) {
         // Gets the member's position in the array
         int pos = findMemberIDPos(memberID);
@@ -514,7 +514,7 @@ public class UserManager {
             String values [] = new String [8];
             values[0] = "" + memberArr[i].getMemberID();
             values[1] = memberArr[i].getFullName();
-            values[2] = outputFormatter.format(
+            values[2] = OUTPUTFORMATTER.format(
                     memberArr[i].getDateOfBirth()); 
             values[3] = "" + memberArr[i].getGender();
             values[4] = memberArr[i].getIDNumber();

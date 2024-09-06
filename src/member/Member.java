@@ -14,7 +14,7 @@ import static main.Utilities.*;
 public class Member {
     // Variables
     private int memberID;
-    private final String IDNumber;
+    private String IDNumber;
     private String fullName, username, password;
     private LocalDateTime dateOfBirth;
     private char gender;
@@ -59,6 +59,10 @@ public class Member {
         return username;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
     public String[] getHistoryArr() {
         return historyArr;
     }
@@ -82,10 +86,6 @@ public class Member {
 
     public void setUsername(String username) {
         this.username = username;
-    }
-
-    public String getPassword() {
-        return password;
     }
 
     /* Outputs all the variables excluding the password variable for security
@@ -276,7 +276,7 @@ public class Member {
             
             // Goes through each genre
             for (int j = 1; j < noBorrowed.length; j++) {
-                if (book.getGenre().equalsIgnoreCase(genreArr[j - 1])) {
+                if (book.getGenre().equalsIgnoreCase(GENREARR[j - 1])) {
                     noBorrowed[j]++; // Inc genre counter
                 }
             }
@@ -285,7 +285,7 @@ public class Member {
         return noBorrowed; // Returns no. books borrowed per genre
     }
     
-    // Calcs ave. length between loans per genre and returns them in a str array
+    // Calcs ave. length between loans per genre and returns them in an array
     private long [] calcLengths(String hArr[], long totalTimeBorrowed []
             , int numBooksCheckedIn []) {
         long lengthBorrowed [] = new long[25];
@@ -317,7 +317,7 @@ public class Member {
                 /* Goes through each genre till matches genre and adds to that 
                    genre's counters */
                 for (int j = 1; j < totalTimeBorrowed.length; j++) {
-                    if (book.getGenre().equals(genreArr[j - 1])) {
+                    if (book.getGenre().equals(GENREARR[j - 1])) {
                         if (histEnt.getBookStatus()) {
                             totalTimeBorrowed[j] += totalSeconds;
                             numBooksCheckedIn[j]++;

@@ -20,7 +20,7 @@ import obj.*;
 public class Utilities {
     // Variables
     // Stores all accepted genres (24)
-    public static final String genreArr [] = {"Adventure stories", "Classics"
+    public static final String GENREARR [] = {"Adventure stories", "Classics"
             , "Crime", "Fairy tales, fables, and folk tales", "Fantasy"
             , "Historical fiction", "Horror", "Humour and satire"
             , "Literary fiction", "Mystery", "Poetry", "Plays", "Romance"
@@ -33,11 +33,11 @@ public class Utilities {
     
     // Variables relating to dates (loading and saving to access)
     // Loading from access formatter
-    public static final DateTimeFormatter fromAccessFormatter = 
+    public static final DateTimeFormatter FROMACCESSFORMATTER = 
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS");
     
     // Output format
-    public static final DateTimeFormatter outputFormatter = 
+    public static final DateTimeFormatter OUTPUTFORMATTER = 
             DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss");
     
     /* Loads all databases into a common place so that no other class creates
@@ -203,40 +203,6 @@ public class Utilities {
                 .toInstant());
     }
     
-    /* Converts the given array of strings separated by the given oldSeparator 
-       to a new array of strings that are separated by the given newSeparator */
-    public static String [] convertSeparators(String oldSeparator
-            , String newSeparator, String [] list) {
-        // Prepares the string array that will use the new separator
-        String convertedList [] = new String [list.length];
-        
-        // Initialises the string array
-        for (int i = 0; i < convertedList.length; i++) {
-            convertedList[i] = "";
-        }
-        
-        /* Iterates through each item in the string array with the old separator
-           , converts it to use the new separator and saves it in the new 
-           separator array */
-        for (int i = 0; i < list.length; i++) {
-            // Prepares a scanner to break up the string with the old separator
-            Scanner sc = new Scanner(list[i]).useDelimiter(oldSeparator);
-            
-            /* Joins the broken up strings with the new separator and moves it
-               to the new separator array */
-            while (sc.hasNext()) {
-                convertedList[i] += sc.next() + newSeparator;
-            }
-            
-            // Removes the extra separator at the end
-            int entryLength = convertedList[i].length() - newSeparator.length();
-            convertedList[i] = convertedList[i].substring(0
-                    , entryLength);
-        }
-        
-        return convertedList; // Returns the array using the new separator
-    }
-    
     /* Gets the due date of the history entry with the given bookID, memberID
        and is checked out */
     public static String getDueDate(int bookID, int memberID) {
@@ -259,13 +225,13 @@ public class Utilities {
             if (DB.length != 0) {
                 // Conv from string to date                    
                 LocalDateTime checkOutDate = LocalDateTime.parse(DB[0][0]
-                        , fromAccessFormatter);
+                        , FROMACCESSFORMATTER);
                     
                 // Get due date
                 LocalDateTime dueDate = checkOutDate.plusDays(14);
                     
                 // Add to string
-                return dueDate.format(outputFormatter) + "";
+                return dueDate.format(OUTPUTFORMATTER) + "";
             } else return "";
         } else return "";
     }

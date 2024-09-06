@@ -337,22 +337,12 @@ public class MemberUI extends javax.swing.JFrame {
     private void SignOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SignOutBtnActionPerformed
         main.LoginUI loginUI = new main.LoginUI();
         
-        /* See main.LoginUI's accountHandler method for comments for below code
-           (done so that there aren't a lot of repeated comments) */
+        /* Gets if the MemberUI is maximised, if so sets LoginUI to be 
+           maximised, if not sets its location to MemberUI's location*/
         if(this.getExtendedState() == MemberUI.MAXIMIZED_BOTH){
             loginUI.setExtendedState(main.LoginUI.MAXIMIZED_BOTH);
         } else {
             loginUI.setLocation(this.getLocation());
-            
-            if (this.getHeight() >= loginUI.getHeight()) {
-                loginUI.setSize(loginUI.getWidth()
-                        , this.getHeight());
-            }
-            
-            if (this.getWidth() >= loginUI.getWidth()) {
-                loginUI.setSize(this.getWidth()
-                        , loginUI.getHeight());
-            }
         }
         
         loginUI.setVisible(true);

@@ -2,7 +2,7 @@ package obj;
 
 import java.util.Arrays;
 import main.DatabaseManager;
-import static main.Utilities.genreArr;
+import static main.Utilities.GENREARR;
 import static main.Utilities.getDueDate;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
@@ -431,8 +431,8 @@ public class BookManager {
         /* Checks if the genre matches any of the genre's in the list of
         accepted genres and if it does it will update the genreFound var to
         show that it does match one (true) and breaks from the search*/
-        for (String genreArr1 : genreArr) {
-            if (genre.equals(genreArr1)) {
+        for (String GENREARR1 : GENREARR) {
+            if (genre.equals(GENREARR1)) {
                 genreFound = true;
                 break;
             }

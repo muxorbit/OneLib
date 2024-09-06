@@ -9,7 +9,7 @@ import java.sql.ResultSetMetaData;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import java.sql.Timestamp;
-import static main.Utilities.outputFormatter;
+import static main.Utilities.OUTPUTFORMATTER;
 
 /**
  *
@@ -25,7 +25,7 @@ public class DatabaseManager {
     
     /* Variable to access database, char array and different name so that it 
        cannot be grabbed from memory */
-    private static final char [] openSesame = {'v', 'X', '7', '3', 'v', '&', '1'
+    private static final char [] OPENSESAME = {'v', 'X', '7', '3', 'v', '&', '1'
             , '2', 'T', 'U', 'n', '6', '7', '!', '8', 'T', 'H', '&', '!', 'g'};
     
     /* Runs a select command on the DB with all given parameters
@@ -48,7 +48,7 @@ public class DatabaseManager {
         
         try {
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
-                    , String.valueOf(openSesame));
+                    , String.valueOf(OPENSESAME));
             String sql = "SELECT ";
             
             // Adds the TOP part of the statement if there is
@@ -179,7 +179,7 @@ public class DatabaseManager {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
-                    , String.valueOf(openSesame));
+                    , String.valueOf(OPENSESAME));
             String sql = "INSERT INTO ";
             
             sql += tbl;
@@ -245,7 +245,7 @@ public class DatabaseManager {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
-                    , String.valueOf(openSesame));
+                    , String.valueOf(OPENSESAME));
             String sql = "UPDATE ";
             
             // No need for check for whether the change array is empty as this
@@ -287,7 +287,7 @@ public class DatabaseManager {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
-                    , String.valueOf(openSesame));
+                    , String.valueOf(OPENSESAME));
             String sql = "DELETE FROM ";
             
             sql += tbl;
@@ -316,7 +316,7 @@ public class DatabaseManager {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
-                    , String.valueOf(openSesame));
+                    , String.valueOf(OPENSESAME));
             String sql = "SELECT AVG(";
             
             // Adds the column & table to get the average from
@@ -354,7 +354,7 @@ public class DatabaseManager {
         try {
             // Variables
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
-                    , String.valueOf(openSesame));
+                    , String.valueOf(OPENSESAME));
             String sql = "SELECT COUNT(";
             
             // Adds the column & table to get the average from
@@ -407,7 +407,7 @@ public class DatabaseManager {
                         /* Parses the LocalDateTime from a string (string so all
                            var types can be passed) */
                         LocalDateTime ldt = LocalDateTime.parse(values[i]
-                                , outputFormatter);
+                                , OUTPUTFORMATTER);
                         
                         /* Converts the ldt to a timestamp so that it can be 
                            added to the database and then adds it to the 

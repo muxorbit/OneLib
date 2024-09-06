@@ -2,10 +2,10 @@ package member.backEnd;
 
 import member.Member;
 import static main.Utilities.bookManager;
-import static main.Utilities.genreArr;
+import static main.Utilities.GENREARR;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
-import static main.Utilities.outputFormatter;
+import static main.Utilities.OUTPUTFORMATTER;
 import static main.Utilities.searchTable;
 import static main.Utilities.userManager;
 import obj.Book;
@@ -129,18 +129,18 @@ public class StatsAndHistory {
         
         // Gets the data from the history entry and stores it
         historyTableEntry[4] = currHistoryEntry.getCheckOutDate()
-                .format(outputFormatter);
+                .format(OUTPUTFORMATTER);
         
         /* Checks whether the book has been checked back in and outputs the
            returned/due date accordingly */
         if (currHistoryEntry.getCheckInDate() != null) {
             historyTableEntry[5] = currHistoryEntry.getCheckInDate()
-                    .format(outputFormatter);
+                    .format(OUTPUTFORMATTER);
         } else {
             /* Due date is 14 days after check out date so adds that to the 
                check out date */
             historyTableEntry[5] = currHistoryEntry.getCheckOutDate()
-                    .plusDays(14).format(outputFormatter);
+                    .plusDays(14).format(OUTPUTFORMATTER);
         }
             
         /* Converts the history entry's book's status from true/false to In/Out 
@@ -163,7 +163,7 @@ public class StatsAndHistory {
         /* Iterates through each of the genres and uses that to format each
            stat */
         for (int i = 1; i < booksBorrowedGenreArr.length; i++) {
-            booksBorrowedGenreArr[i] = genreArr[i - 1] + " - " 
+            booksBorrowedGenreArr[i] = GENREARR[i - 1] + " - " 
                     + rawStatistics[i];
         }
         
@@ -203,7 +203,7 @@ public class StatsAndHistory {
         /* Iterates through each of the genres and uses that to format each
            stat */
         for (int i = 1; i < lengthLoanGenreArr.length; i++) {
-            lengthLoanGenreArr[i] = genreArr[i - 1] + " - " 
+            lengthLoanGenreArr[i] = GENREARR[i - 1] + " - " 
                     + formatSeconds(rawStatistics[i + 25]);
         }
         

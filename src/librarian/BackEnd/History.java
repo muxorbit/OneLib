@@ -2,7 +2,7 @@ package librarian.backEnd;
 
 import static main.Utilities.bookManager;
 import static main.Utilities.historyManager;
-import static main.Utilities.outputFormatter;
+import static main.Utilities.OUTPUTFORMATTER;
 import static main.Utilities.userManager;
 import static main.Utilities.searchTable;
 import member.Member;
@@ -69,7 +69,7 @@ public class History {
         
         // Gets the data from the history entry and stores it
         historyTableEntry[4] = currHistoryEntry.getCheckOutDate()
-                .format(outputFormatter);
+                .format(OUTPUTFORMATTER);
         
         // Gets the username of the Member that took out the entry and stores it
         int pos = userManager.findMemberIDPos(
@@ -81,12 +81,12 @@ public class History {
            returned/due date accordingly */
         if (currHistoryEntry.getCheckInDate() != null) {
             historyTableEntry[6] = currHistoryEntry.getCheckInDate()
-                    .format(outputFormatter);
+                    .format(OUTPUTFORMATTER);
         } else {
             /* Due date is 14 days after check out date so adds that to the 
                check out date */
             historyTableEntry[6] = currHistoryEntry.getCheckOutDate()
-                    .plusDays(14).format(outputFormatter);
+                    .plusDays(14).format(OUTPUTFORMATTER);
         }
             
         /* Converts the history entry's book's status from true/false to In/Out 

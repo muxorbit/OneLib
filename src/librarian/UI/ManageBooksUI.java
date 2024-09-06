@@ -369,7 +369,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         };
         
         // Setups then options for a genre message
-        Object[] options = main.Utilities.genreArr;
+        Object[] options = main.Utilities.GENREARR;
         
         // Displays the add book message
         JOptionPane.showMessageDialog(rootPane, message
@@ -423,7 +423,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         };
         
         // Setups then options for a genre message
-        Object[] options = main.Utilities.genreArr;
+        Object[] options = main.Utilities.GENREARR;
         
         // Displays the update book message
         JOptionPane.showMessageDialog(rootPane, message

@@ -106,7 +106,7 @@ public class ManageBooks {
         }
         
         // Adds a new entry to the library's history
-        historyManager.addEntry(historyManager.findAvailablehistoryID()
+        historyManager.addEntry(historyManager.findAvailableHistoryID()
                 , bookID, CHECKED_OUT, LocalDateTime.now()
                 , memberID);
         

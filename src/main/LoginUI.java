@@ -136,9 +136,9 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
-        gridBagConstraints.gridwidth = 6;
+        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 143;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(12, 6, 0, 0);
         getContentPane().add(UsernameTextFld, gridBagConstraints);
@@ -147,12 +147,13 @@ public class LoginUI extends javax.swing.JFrame {
         UserPasswordFld.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         UserPasswordFld.setForeground(new java.awt.Color(225, 225, 225));
         UserPasswordFld.setToolTipText("Enter password here");
+        UserPasswordFld.setMaximumSize(new java.awt.Dimension(100, 2147483647));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
-        gridBagConstraints.gridwidth = 6;
+        gridBagConstraints.gridwidth = 4;
         gridBagConstraints.gridheight = 2;
-        gridBagConstraints.ipadx = 143;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(UserPasswordFld, gridBagConstraints);
@@ -249,8 +250,10 @@ public class LoginUI extends javax.swing.JFrame {
             
             // Gets the users date of birth with a date picker
             JDateChooser jd = new JDateChooser();
-            String message ="Select your date of birth:\n";
-            Object[] dateMessage = {message,jd};
+            Object[] dateMessage = {
+                "Select your date of birth:\n", jd
+            };
+            
             JOptionPane.showMessageDialog(rootPane
                     , dateMessage, "New account details"
                     , JOptionPane.PLAIN_MESSAGE);

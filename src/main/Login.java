@@ -26,7 +26,7 @@ public class Login {
     }
     
     /* Checks whether the user is the first person to use the current instance
-       of the application */
+       of the application (1st since install) */
     public static boolean isFirstUser() {
         return userManager.findAvailableLibrarianID() == 0;
     }

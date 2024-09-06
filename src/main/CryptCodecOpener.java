@@ -15,12 +15,20 @@ import com.healthmarketscience.jackcess.DatabaseBuilder;
 
 public class CryptCodecOpener implements JackcessOpenerInterface   {
 
+    // Opens the encrypted database using the Jackcess encrypted library
+    // Used by UCanAccess to access the encrypted database
     @Override
     public Database open(File fl, String pwd) throws IOException {
+        // Creates a new database maker
         DatabaseBuilder dbd = new DatabaseBuilder(fl);
+        
+        // Sets its properties
         dbd.setAutoSync(false);
+        // One below allow the ability to open the encrypted database
         dbd.setCodecProvider(new CryptCodecProvider(pwd));
         dbd.setReadOnly(false);
+        
+        // Opens the database and returns it
         return dbd.open();
 
     }
