@@ -14,8 +14,7 @@ import static main.Utilities.*;
 public class Member {
     // Variables
     private int memberID;
-    private String IDNumber;
-    private String fullName, username, password;
+    private String fullName, username, password, IDNumber;
     private LocalDateTime dateOfBirth;
     private char gender;
     private String[] historyArr;
@@ -159,7 +158,8 @@ public class Member {
             int pos = historyManager.findHistoryIDPos(
                     Integer.parseInt(historyArr1));
             
-            if (pos != -1 && historyManager.getEntry(pos).getBookID() != bookID) {
+            if (pos != -1 && historyManager.getEntry(pos).getBookID() != bookID)
+            {
                 tempArr[numEntries] = historyArr1;
                 numEntries++;
             }

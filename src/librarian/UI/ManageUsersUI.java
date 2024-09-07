@@ -351,31 +351,20 @@ public class ManageUsersUI extends javax.swing.JFrame {
             JTextField fullName = new JTextField();
             JTextField gender = new JTextField();
             JTextField IDNumber = new JTextField();
+            JDateChooser jd = new JDateChooser();
             
             // Prepares the message for the second message
             Object[] memberMessage = {
                 "Full Name:", fullName,
                 "Gender (only 1 character):", gender,
-                "ID Number:", IDNumber
+                "ID Number:", IDNumber,
+                "Select date of birth:", jd
             };
             
             // Displays the second message
             JOptionPane.showMessageDialog(rootPane
                     , memberMessage, "Add a member"
                     , JOptionPane.PLAIN_MESSAGE);
-            
-            // Displays the third message (a date picker)
-            // Prepares the date picker and message for the third message
-            JDateChooser jd = new JDateChooser();
-            Object[] dateMessage = {
-                "Select date of birth:", jd
-            };
-            
-            // Displays the third message
-            JOptionPane.showMessageDialog(rootPane
-                    , dateMessage, "Add a member"
-                    , JOptionPane.PLAIN_MESSAGE);
-            
             
             /* Creates a user with the inputed info & displays a message based
                on what the method returned */
@@ -531,6 +520,12 @@ public class ManageUsersUI extends javax.swing.JFrame {
         JPasswordField newPasswordField = new JPasswordField();
         JButton passwordBtn = new JButton("Show Password");
         
+        /* Gets the Member's date of birth, converts it to a Date and then adds 
+           a date picker with it */
+        LocalDateTime dobLdt = selectedMember.getDateOfBirth();
+        JDateChooser dobPicker = new JDateChooser(
+                localDateTimeToDate(dobLdt));
+        
         // Adds what code the button will run when it is pressed
         passwordBtn.addActionListener((ActionEvent e) -> {
             /* Checks what action the button says it will do and does it & then 
@@ -555,36 +550,14 @@ public class ManageUsersUI extends javax.swing.JFrame {
             "Username:", usernameField,
             "Old Password:", oldPasswordField,
             "New Password (min 8 characters):", newPasswordField,
-            passwordBtn
+            passwordBtn,
+            "Select the date of birth:",
+            dobPicker
         };
         
         // Shows the first message
         JOptionPane.showMessageDialog(rootPane, message
                 , "Edit Member", JOptionPane.PLAIN_MESSAGE);
-        
-        // Gets the users date of birth with a date picker
-        JDateChooser dobPicker = new JDateChooser();
-        
-        /* Gets the date of birth of the Member and converts it from a 
-           LocalDateTime to a Date by getting it at the system's current time 
-           zone and converting that to a Instant and from that to a Date */
-        LocalDateTime dobLdt = selectedMember.getDateOfBirth() ;
-        Date dobDate;
-        dobDate = localDateTimeToDate(dobLdt);
-        
-        // Sets the date picker's default selection to the date of birth
-        dobPicker.setDate(dobDate);
-        
-        // Prepares the date picker's message's layout
-        Object[] dateMessage = {
-            "Select the date of birth:",
-            dobPicker
-        };
-        
-        // Shows the date picker message
-        JOptionPane.showMessageDialog(rootPane
-                , dateMessage, "Edit Member - Date of birth"
-                , JOptionPane.PLAIN_MESSAGE);
         
         /* Runs the method to update the Member and displays messages based on
            what the method returned */

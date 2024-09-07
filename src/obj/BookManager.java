@@ -331,6 +331,7 @@ public class BookManager {
         
         // Creates smaller array with just the number of books found
         Book[] returnArr = new Book[tempNumBooks];
+        
         // Moves to the new array
         System.arraycopy(temp, 0, returnArr, 0
                 , tempNumBooks);

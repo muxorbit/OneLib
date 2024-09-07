@@ -130,10 +130,17 @@ public class DatabaseManager {
             ResultSet rs = sqlStmt.executeQuery();
             ResultSetMetaData rsmd = rs.getMetaData();
             
-            // Stores data returned from statement in array with unlimited rows
-            // as number of rows currently unknown
-            String tempArray [][] = new String [1000000][20];
+            /* Closes the database connection & the prepared statement as done 
+            with it */
+            sqlStmt.close();
+            conn.close();
+            
+            /* Stores data returned from statement in array with 10M rows
+               as number of rows currently unknown and realisticly it should 
+               never interact with more than 10M rows */
+            String tempArray [][] = new String [10000000][20];
             int numRows = 0;
+            
             while (rs.next()) {
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
                     tempArray[numRows][i] = rs.getString(i + 1);
@@ -143,13 +150,11 @@ public class DatabaseManager {
             
             // Copies data to a new array with the now known amount of rows
             returnStr = new String[numRows][rsmd.getColumnCount()];
+            
             for (int i = 0; i < numRows; i++) {
                 System.arraycopy(tempArray[i], 0, returnStr[i], 0
                         , rsmd.getColumnCount());
             }
-            
-            // Closes the database connection as done with it
-            conn.close();
         } catch (SQLException ex) {
             displayDatabaseError(ex);
         }

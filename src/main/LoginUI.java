@@ -231,16 +231,18 @@ public class LoginUI extends javax.swing.JFrame {
             /* If it isn't the first user it will create a member account
             
                Prepares fields for the details message; The details message will
-               get the user's full name, gender & ID number */
+               get the user's full name, gender, ID number & date of birth */
             JTextField fullName = new JTextField();
             JTextField gender = new JTextField();
             JTextField IDNumber = new JTextField();
+            JDateChooser jd = new JDateChooser();
             
             // Prepares the stucture of the details message
             Object [] detailsMessage = {
                 "Full Name:", fullName,
                 "Gender (1 character):", gender,
-                "ID Number:", IDNumber
+                "ID Number:", IDNumber,
+                "Select your date of birth:", jd
             };
             
             // Shows the details message
@@ -248,16 +250,7 @@ public class LoginUI extends javax.swing.JFrame {
                     , detailsMessage, "New account details"
                     , JOptionPane.PLAIN_MESSAGE);
             
-            // Gets the users date of birth with a date picker
-            JDateChooser jd = new JDateChooser();
-            Object[] dateMessage = {
-                "Select your date of birth:\n", jd
-            };
-            
-            JOptionPane.showMessageDialog(rootPane
-                    , dateMessage, "New account details"
-                    , JOptionPane.PLAIN_MESSAGE);
-            
+            // Runs the method to create a Member and saves what it returns
             String mem = createMember(fullName, IDNumber, username
                     , password, jd, gender);
             password = new char[0]; // Deletes password array for security

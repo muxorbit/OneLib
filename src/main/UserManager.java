@@ -473,6 +473,7 @@ public class UserManager {
         if (pos == -1) { // If not
             pos = findLibrarianUnamePos(uname); // Gets pos of lib with uname
             if (pos == -1) return false; // If not found, leaves as none with it
+            
             // Returns whether the password was correct
             return librarianArr[pos].checkPassword(pword);
         } else { // If Member was found

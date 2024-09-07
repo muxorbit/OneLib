@@ -138,6 +138,9 @@ public class StatisticsCalculator {
         int top1Hour = 0;
         int top2Hour = 0;
         int top3Hour = 0;
+        
+        /* Checks if each hour is bigger than the others and if so shifts the
+           others down */
         for (int i = 0; i < numHourCheckInOut.length; i++) {
             if (numHourCheckInOut[i] > numHourCheckInOut[top1Hour]) {
                 top3Hour = top2Hour;
