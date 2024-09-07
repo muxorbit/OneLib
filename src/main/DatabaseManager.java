@@ -135,29 +135,43 @@ public class DatabaseManager {
             sqlStmt.close();
             conn.close();
             
-            /* Stores data returned from statement in array with a start of 1 
-              row and the number of columns (will be expanded for each entry) */
-            String tempArray [][] = new String [1][rsmd.getColumnCount()];
+            /* Stores data returned from statement in array with a start of 1000
+               rows and the number of columns (will be expanded every 1000th 
+               row as if it expanded every row it would become incredibly 
+               inefficient incredibly fast (~5x slower than this at only 100 
+               rows) */
+            String tempArray [][] = new String [1000][rsmd.getColumnCount()];
             int numRows = 0;
             
+            /* Goes through each row the database returned and then saves each
+               column in that row and saves it to a string array and if the
+               string array needs to be extended it will be extended */
             while (rs.next()) {
+                // Goes through each column in the row
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
                     tempArray[numRows][i] = rs.getString(i + 1);
                 }
                 
-                /* Increases the size of the array;
-                   Creates another temporary array that is 1 length bigger than
-                   the smaller temp array */
-                String [][] bigTempArray = new String[tempArray.length + 1]
-                        [tempArray[0].length];
+                numRows++; // Increments the number of rows
                 
-                // Copies the smaller temp array over
-                System.arraycopy(tempArray, 0, bigTempArray, 0
-                        , tempArray.length);
+                /* Checks if the array's size needs to be increased (will be a
+                   factor of 1000 if it needs to be increased as it is only
+                   increased in increments of 1000 */
+                if (numRows % 1000 == 0) {
+                    /* Increases the size of the array;
+                       Creates another temporary array is 1000 rows bigger than 
+                       the smaller temp array as it is only increasing the array
+                       every 1000 rows to try to maintain some efficiency */
+                    String [][] bigTempArray = new String
+                            [tempArray.length + 1000][tempArray[0].length];
                 
-                // Sets the smaller array to the bigger array
-                tempArray = bigTempArray;
-                numRows++;
+                    // Copies the smaller temp array over
+                    System.arraycopy(tempArray, 0, bigTempArray
+                            , 0, tempArray.length);
+                
+                    // Sets the smaller array to the bigger array
+                    tempArray = bigTempArray;
+                } 
             }
             
             // Copies data to a new array with the extra row removed
