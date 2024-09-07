@@ -8,6 +8,7 @@ import java.time.format.DateTimeFormatter;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import librarian.Librarian;
+import static main.Utilities.containsDigits;
 import static main.Utilities.userManager;
 import member.Member;
 import static main.Utilities.lengthChecker;
@@ -55,6 +56,7 @@ public class ManageUsers {
         String oldUsername = member.getUsername();
 
         // Runs checks on the given data
+        // Checks lengths
         if (!lengthChecker(username, 250, 1)) {
             return "Length; Username";
         }
@@ -63,9 +65,15 @@ public class ManageUsers {
         } 
         if (!lengthChecker(gender, 1, 1)) return "Length; Gender";
         
+        // Checks for symbol violations
         if (!violationChecker(fullName)) return "Violation; Full name";
         if (!violationChecker(username)) return "Violation; Username";
         if (!violationChecker(gender)) return "Violation; Gender";
+        
+        // Checks for number violations
+        if (containsDigits(fullName)) return "Number violation; Full "
+                + "name";
+        if (containsDigits(gender)) return "Number violation; Gender";
         
         if (dobPicker.getDate() == null) return "Invalid; Date entered";
         

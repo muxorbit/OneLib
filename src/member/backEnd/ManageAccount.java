@@ -6,6 +6,7 @@ import java.time.ZoneId;
 import java.util.Date;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
+import static main.Utilities.containsDigits;
 import member.Member;
 import static main.Utilities.lengthChecker;
 import static main.Utilities.localDateTimeToDate;
@@ -48,8 +49,10 @@ public class ManageAccount {
         
         // Makes sure that the full name is valid (returns error if not)
         if (!violationChecker(fullName)) return "Violation; Full name";
-        if (!lengthChecker(fullName, 250, 1)) 
-            return "Length; Full name";
+        if (!lengthChecker(fullName, 250, 1)) return "Length; Full "
+                + "name";
+        if (containsDigits(fullName)) return "Number violation; Full "
+                + "name";
         
         // Gets the current Member from the manager
         Member member = userManager.getMember(
@@ -76,6 +79,7 @@ public class ManageAccount {
         // Makes sure that the string is valid (returns error if not)
         if (!lengthChecker(genderStr, 1, 1)) return "Length; Gender";
         if (!violationChecker(genderStr)) return "Violation; Gender";
+        if (containsDigits(genderStr)) return "Number violation; Gender";
         
         // Converts the string to a char
         char gender = genderStr.toUpperCase().charAt(0);

@@ -3,6 +3,7 @@ package obj;
 import java.util.Arrays;
 import main.DatabaseManager;
 import static main.Utilities.GENREARR;
+import static main.Utilities.containsDigits;
 import static main.Utilities.getDueDate;
 import static main.Utilities.historyManager;
 import static main.Utilities.isWholeNumber;
@@ -132,8 +133,9 @@ public class BookManager {
         if (!lengthChecker(title, 250, 1)) return "Length; Title";
         if (!lengthChecker(author, 250, 1)) return "Length; Author";
         
-        // Makes sure the title and author don't violate any rules
+        // Makes sure the author don't have prohibited symbols or numbers
         if (!violationChecker(author)) return "Violation; Author";
+        if (containsDigits(author)) return "Number violation; Author";
         
         /* Not checking title as there are many book titles that would cause
            violations - for more info see comment about this in the insert 

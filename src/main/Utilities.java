@@ -53,7 +53,7 @@ public class Utilities {
         /* Makes sure the string isn't empty and exists (has to be separate 
            otherwise will error out in the event it is null */
         if (wholeNumberStr == null) return false;
-        if (wholeNumberStr.length() == 0) return false;
+        if (wholeNumberStr.isBlank()) return false;
         
         /* Tries to convert the string into an long and if it fails to it
            will return that it isn't a whole number (false)*/
@@ -64,6 +64,25 @@ public class Utilities {
         }
         
         return true; // If it successfully converted it returns it is an long
+    }
+    
+    /* Checks whether the given string contains any numbers and if so returns 
+       true, if not returns false */
+    public static boolean containsDigits(String numberStr) {
+        /* Makes sure the string isn't empty and exists (has to be separate 
+           otherwise will error out in the event it is null */
+        if (numberStr == null) return false;
+        if (numberStr.isBlank()) return false;
+        
+        /* Iterates through each char in the string and checks if it is a digit
+           and if it is returns true */
+        for (char letter : numberStr.toCharArray()) {
+            if (Character.isDigit(letter)) {
+                return true;
+            }
+        }
+        
+        return false; // If got this far there is no digit so returns false
     }
     
     /* Runs the given checks for any search query's (in the utilities class as 
@@ -283,11 +302,17 @@ public class Utilities {
                         , "Error: Invalid Detail"
                         , errorMessageType);
                 break;
-            // Space at the end to indicate that a detail was sent with
             case "Violation" :
                 JOptionPane.showMessageDialog(rootPane
-                    , "Error: " + detail + " violated the rules for details! "
+                    , "Error: " + detail + " contains prohibited symbols! "
                             + "Try again!"
+                    , "Error: Invalid Detail"
+                    , errorMessageType);
+                break;
+            case "Number violation" :
+                JOptionPane.showMessageDialog(rootPane
+                    , "Error: " + detail + " contains numbers when it shouldn't"
+                            + "! Try again!"
                     , "Error: Invalid Detail"
                     , errorMessageType);
                 break;

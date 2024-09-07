@@ -71,6 +71,7 @@ public class Login {
         
         /* Data validation (see above comment), also makes sure date is valid &
            makes sure the ID is a number */
+        
         // Checks lengths
         if (!lengthChecker(fN, 250, 1)) return "Length; Full name";
         if (!lengthChecker(IDN, 13, 13)) return "Length; ID number";
@@ -79,12 +80,16 @@ public class Login {
         if (!lengthChecker(g, 1, 1)) return "Length; Gender";
         if (!lengthChecker(pword, 250, 8)) return "Length; Password";
         
-        // Checks for violations
+        // Checks for symbol violations (has symbols when shouldn't)
         if (!violationChecker(fN)) return "Violation; Full name";
         if (!violationChecker(IDN)) return "Violation; ID number";
         if (!violationChecker(username)) return "Violation; Username";
         if (!violationChecker(g))  return "Violation; Gender";
         if (!violationChecker(pword)) return "Violation; Password";
+        
+        // Checks for number violations (has number when shouldn't)
+        if (containsDigits(fN)) return "Number violation; Full name";
+        if (containsDigits(g)) return "Number violation; Gender";
         
         // Checks others
         if (jd.getDate() == null) return "Invalid; Date entered";
