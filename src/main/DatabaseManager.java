@@ -135,20 +135,32 @@ public class DatabaseManager {
             sqlStmt.close();
             conn.close();
             
-            /* Stores data returned from statement in array with 10M rows
-               as number of rows currently unknown and realisticly it should 
-               never interact with more than 10M rows */
-            String tempArray [][] = new String [10000000][20];
+            /* Stores data returned from statement in array with a start of 1 
+              row and the number of columns (will be expanded for each entry) */
+            String tempArray [][] = new String [1][rsmd.getColumnCount()];
             int numRows = 0;
             
             while (rs.next()) {
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
                     tempArray[numRows][i] = rs.getString(i + 1);
                 }
+                
+                /* Increases the size of the array;
+                   Creates another temporary array that is 1 length bigger than
+                   the smaller temp array */
+                String [][] bigTempArray = new String[tempArray.length + 1]
+                        [tempArray[0].length];
+                
+                // Copies the smaller temp array over
+                System.arraycopy(tempArray, 0, bigTempArray, 0
+                        , tempArray.length);
+                
+                // Sets the smaller array to the bigger array
+                tempArray = bigTempArray;
                 numRows++;
             }
             
-            // Copies data to a new array with the now known amount of rows
+            // Copies data to a new array with the extra row removed
             returnStr = new String[numRows][rsmd.getColumnCount()];
             
             for (int i = 0; i < numRows; i++) {

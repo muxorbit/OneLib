@@ -197,29 +197,37 @@ public class RequestManager {
     
     // Searches all Requests for the given query
     public Request [] searchRequests(String query) {
-        // Creates temp array with max possible requests returned
+        // Checks if the query contains the forbidden char & return if so
+        if (query.contains("^")) return new Request[0];
+        
+        /* Creates temp array with max possible requests returned to store
+           the Requests found */
         Request[] temp = new Request[numberRequests];
         int tempNumRequests = 0; // Counts no. of requests found
         
-        // Searches for the data
-        for (int i = 0; i < numberRequests; i++) {
-            String data = requestArr[i].toString().toLowerCase();
-            // Checks if the query contains the forbidden char & return if so
-            if (query.contains("^")) return new Request[0];
+        /* Searches for the data by iterating through each Request in the array
+           and then checking if that Request contains the query and if so adds
+           it to the array of request found */
+        for (Request request : requestArr) {
+            // Changes it so that it is case insensitive
+            String data = request.toString().toLowerCase();
+            
+            /* Checks if data has the query and if so adds the current Request
+               to the array of Requests found */
             if (data.contains(query.toLowerCase())) {
-                temp[tempNumRequests] = requestArr[i];
+                temp[tempNumRequests] = request;
                 tempNumRequests++;
             }
         }
         
         // Creates smaller array with just the number of requests found
         Request[] returnArr = new Request[tempNumRequests];
+        
         // Moves to the new array
         System.arraycopy(temp, 0, returnArr, 0
                 , tempNumRequests);
         return returnArr;
     }
-    
     
     // Find the pos of the given ISBN in requestArr; -1 means not found
     public int findRequestISBNPos(String ISBN) {
