@@ -167,6 +167,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         checkInBtn.setBackground(new java.awt.Color(50, 50, 50));
         checkInBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         checkInBtn.setText("Check In");
+        checkInBtn.setToolTipText("Checks in the currently selected book");
         checkInBtn.setEnabled(false);
         checkInBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -183,6 +184,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         checkOutBtn.setBackground(new java.awt.Color(50, 50, 50));
         checkOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         checkOutBtn.setText("Check Out");
+        checkOutBtn.setToolTipText("Checks out the currently selected book");
         checkOutBtn.setEnabled(false);
         checkOutBtn.setOpaque(true);
         checkOutBtn.addActionListener(new java.awt.event.ActionListener() {

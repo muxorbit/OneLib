@@ -156,6 +156,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         AveLengthTxtf.setBackground(new java.awt.Color(50, 50, 50));
         AveLengthTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         AveLengthTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        AveLengthTxtf.setToolTipText("Shows the average loan length");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -287,6 +288,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.setToolTipText("Goes back to the previous page");
         backBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 backBtnActionPerformed(evt);

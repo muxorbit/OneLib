@@ -101,6 +101,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Help - Opens help pop-up for this page");
         HelpBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 HelpBtnActionPerformed(evt);
@@ -117,6 +118,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         DeleteAccBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         DeleteAccBtn.setForeground(new java.awt.Color(225, 225, 225));
         DeleteAccBtn.setText("Delete Account");
+        DeleteAccBtn.setToolTipText("Deletes the account you are currently logged into and then logs out");
         DeleteAccBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 DeleteAccBtnActionPerformed(evt);
@@ -185,7 +187,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         DOBTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         DOBTxtf.setForeground(new java.awt.Color(225, 225, 225));
         DOBTxtf.setText("dd/mm/yyyy");
-        DOBTxtf.setToolTipText("Enter date of birth here - Format: dd/mm/yyyy - Edit the text here and press save button to update date of birth");
+        DOBTxtf.setToolTipText("Date of birth displayed here - press the edit button to open a box where you can edit the date");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -415,6 +417,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.setToolTipText("Goes back to the Member page");
         backBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 backBtnActionPerformed(evt);
@@ -571,7 +574,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         /* If the username was updated successfully it updates the username
            variable so that the new username can be used to interact with the
            current Member (obj) */
-        if (message.equals("Username updated")) {
+        if (message.equals("Updated; Username")) {
             username = UsernameTxtf.getText();
         }
         

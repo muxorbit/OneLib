@@ -86,6 +86,7 @@ public class MemberUI extends javax.swing.JFrame {
         ManageBooksBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageBooksBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageBooksBtn.setText("Manage Books");
+        ManageBooksBtn.setToolTipText("Opens a page where you can view all the books at the library and check them in/out");
         ManageBooksBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageBooksBtn.setPreferredSize(new java.awt.Dimension(108, 30));
         ManageBooksBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -107,6 +108,7 @@ public class MemberUI extends javax.swing.JFrame {
         ManageAccountBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ManageAccountBtn.setForeground(new java.awt.Color(50, 50, 50));
         ManageAccountBtn.setText("Manage Account");
+        ManageAccountBtn.setToolTipText("Opens a page where you can manage your account's details");
         ManageAccountBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ManageAccountBtn.setPreferredSize(new java.awt.Dimension(120, 30));
         ManageAccountBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -128,6 +130,7 @@ public class MemberUI extends javax.swing.JFrame {
         StatsHistoryBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         StatsHistoryBtn.setForeground(new java.awt.Color(50, 50, 50));
         StatsHistoryBtn.setText("Statistics and History");
+        StatsHistoryBtn.setToolTipText("Opens a page where you can see your history and statistics");
         StatsHistoryBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         StatsHistoryBtn.setPreferredSize(new java.awt.Dimension(150, 30));
         StatsHistoryBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -149,6 +152,7 @@ public class MemberUI extends javax.swing.JFrame {
         SignOutBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SignOutBtn.setForeground(new java.awt.Color(225, 225, 225));
         SignOutBtn.setText("Sign out");
+        SignOutBtn.setToolTipText("Signs you out of your account and returns to the login screen.");
         SignOutBtn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         SignOutBtn.setPreferredSize(new java.awt.Dimension(74, 30));
         SignOutBtn.addActionListener(new java.awt.event.ActionListener() {
@@ -205,6 +209,7 @@ public class MemberUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         NotificationList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        NotificationList.setToolTipText("Displays all the notifications for you");
         NotificationList.setPreferredSize(new java.awt.Dimension(212, 84));
         NotificationScrlPn.setViewportView(NotificationList);
 

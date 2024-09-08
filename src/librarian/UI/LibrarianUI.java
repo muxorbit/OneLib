@@ -470,7 +470,7 @@ public class LibrarianUI extends javax.swing.JFrame {
 
     private void UpdateCredsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UpdateCredsBtnActionPerformed
         // Prepares fields for the message
-        JTextField usernameField = new JTextField();
+        JTextField usernameField = new JTextField(username);
         JPasswordField oldPassword = new JPasswordField();
         JPasswordField newPassword = new JPasswordField();
         JButton passwordBtn = new JButton("Show Passwords");
@@ -513,7 +513,7 @@ public class LibrarianUI extends javax.swing.JFrame {
         /* If the username was updated successfully it updates the username
            variable so that the new username can be used to interact with the
            current Librarian (obj) */
-        if (update[0].equals("Username updated")) {
+        if (update[0].equals("Updated; Username")) {
             username = usernameField.getText();
         }
         

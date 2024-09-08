@@ -182,7 +182,7 @@ public class DatabaseManager {
                         , rsmd.getColumnCount());
             }
         } catch (SQLException ex) {
-            displayDatabaseError(ex);
+            ex.printStackTrace();
         }
         return returnStr;
     }

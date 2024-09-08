@@ -58,6 +58,7 @@
           <Color blue="e1" green="e1" red="e1" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Back"/>
+        <Property name="toolTipText" type="java.lang.String" value="Goes back to the previous page"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="backBtnActionPerformed"/>
@@ -80,7 +81,7 @@
           <Color blue="e1" green="e1" red="e1" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="?"/>
-        <Property name="toolTipText" type="java.lang.String" value="Opens a help idialog"/>
+        <Property name="toolTipText" type="java.lang.String" value="Opens a help dialog"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="HelpBtnActionPerformed"/>

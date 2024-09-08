@@ -118,7 +118,7 @@ public class Utilities {
         // Prepares variables for the validation checking
         str = str.toLowerCase();
         boolean valid = true;
-        String violations [] = {"(", ")", "{", "}", "[", "]", "\""
+        String violations [] = {"(", ")", "{", "}", "[", "]", "\"", "/"
                 , ";", "<", ">", "\\", "|", "+", "=", "~", "*", "^"};
         
         /* Loops through every possible violation & checks if any match, if so
@@ -288,8 +288,13 @@ public class Utilities {
         
         // Displays a specific message based on what was returned by the methods
         switch(result) {
-            case "Successful", "Member", "Librarian", "Password updated"
-                    , "Username updated":
+            case "Updated" :
+                JOptionPane.showMessageDialog(rootPane
+                        , "The " + detail + " was updated successfully!"
+                        , "Update successful"
+                        , JOptionPane.PLAIN_MESSAGE);
+                break;
+            case "Successful", "Member", "Librarian":
                 JOptionPane.showMessageDialog(rootPane
                         , "The operation was done successfully!"
                         , "Operation successful"

@@ -117,6 +117,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.setToolTipText("Goes back to the previous page");
         backBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 backBtnActionPerformed(evt);
@@ -134,7 +135,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
-        HelpBtn.setToolTipText("Opens a help idialog");
+        HelpBtn.setToolTipText("Opens a help dialog");
         HelpBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 HelpBtnActionPerformed(evt);
@@ -644,7 +645,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
            strings and it easier to do that in a switch than use multiple ors in
            a if statement */
         switch (result) {
-            case "Member", "Librarian", "Password updated", "Username updated" 
+            case "Member", "Librarian", "Updated; Password", "Updated; Username" 
                     -> updateUserTableUI();
         }
         

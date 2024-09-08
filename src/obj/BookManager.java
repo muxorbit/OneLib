@@ -240,14 +240,6 @@ public class BookManager {
         String ISBN = bookArr[pos].getISBN();
         int bookID = bookArr[pos].getBookID();
         
-        /* Checks if there are no other books with the removed book's ISBN & if
-           there is a request with the ISBN of the book being removed, if there 
-           is no other book with the ISBN and there is a request with the ISBN
-           then it will set the request's ownership status to not owned */
-        if (findBookISBNPos(ISBN) == -1) {
-            requestManager.updateOwnership(ISBN, false);
-        }
-        
         /* Deletes any history entries with this book in the library's history
            and in each Member's history */
         historyManager.removeBookHistory(bookID);
@@ -265,6 +257,15 @@ public class BookManager {
         
         // Saves the temporary array to the new array
         bookArr = bookArrTemp;
+        
+        /* Checks if there are no other books with the removed book's ISBN & if
+           there is a request with the ISBN of the book being removed, if there 
+           is no other book with the ISBN and there is a request with the ISBN
+           then it will set the request's ownership status to not owned */
+        if (findBookISBNPos(ISBN) == -1) {
+            requestManager.updateOwnership(ISBN, false);
+        }
+        
         saveBooks();
     }
     
@@ -447,8 +448,11 @@ public class BookManager {
     
     // Checks whether the given string is a valid ISBN number
     public static boolean ISBNChecker(String ISBN) {
+        // Removes any formatting the user may have inputted it in with
+        ISBN = ISBN.replaceAll("\\W", ""); // Dels all non let/num
+        ISBN = ISBN.replaceAll("\\s", ""); // Dels spaces
+        
         // Makes sure the it doesn't violate any of the rules
-        ISBN = ISBN.replace("-", "");
         if (!violationChecker(ISBN)) return false;
         
         // Makes sure that it is a valid number

@@ -143,6 +143,7 @@
           <Font name="Segoe UI Variable" size="12" style="0"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Check In"/>
+        <Property name="toolTipText" type="java.lang.String" value="Checks in the currently selected book"/>
         <Property name="enabled" type="boolean" value="false"/>
       </Properties>
       <Events>
@@ -163,6 +164,7 @@
           <Font name="Segoe UI Variable" size="12" style="0"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Check Out"/>
+        <Property name="toolTipText" type="java.lang.String" value="Checks out the currently selected book"/>
         <Property name="enabled" type="boolean" value="false"/>
         <Property name="opaque" type="boolean" value="true"/>
       </Properties>

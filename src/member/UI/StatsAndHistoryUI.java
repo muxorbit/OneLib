@@ -110,6 +110,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         backBtn.setForeground(new java.awt.Color(225, 225, 225));
         backBtn.setText("Back");
+        backBtn.setToolTipText("Goes back to the Member page");
         backBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 backBtnActionPerformed(evt);
@@ -126,6 +127,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         HelpBtn.setForeground(new java.awt.Color(225, 225, 225));
         HelpBtn.setText("?");
+        HelpBtn.setToolTipText("Help - Opens help pop-up for this page");
         HelpBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 HelpBtnActionPerformed(evt);
@@ -141,6 +143,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         SearchBarTxtf.setBackground(new java.awt.Color(50, 50, 50));
         SearchBarTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBarTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        SearchBarTxtf.setToolTipText("Search bar - Type in here to search the books");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -154,6 +157,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         SearchBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         SearchBtn.setForeground(new java.awt.Color(225, 225, 225));
         SearchBtn.setText("Search");
+        SearchBtn.setToolTipText("Click here to search books");
         SearchBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 SearchBtnActionPerformed(evt);
@@ -182,6 +186,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         ResetStatsBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         ResetStatsBtn.setForeground(new java.awt.Color(225, 225, 225));
         ResetStatsBtn.setText("Reset");
+        ResetStatsBtn.setToolTipText("Deletes all of your history and therefore your statistics");
         ResetStatsBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 ResetStatsBtnActionPerformed(evt);
@@ -266,6 +271,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         BooksLoanedList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        BooksLoanedList.setToolTipText("List containing the number of books you've borrowed per genre (sorted by most to least)");
         BooksLoanedList.setMaximumSize(new java.awt.Dimension(200, 1000));
         BooksLoanedList.setMinimumSize(new java.awt.Dimension(200, 500));
         BooksLoanedList.setPreferredSize(new java.awt.Dimension(200, 500));
@@ -304,6 +310,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
             public String getElementAt(int i) { return strings[i]; }
         });
         LoanLengthList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        LoanLengthList.setToolTipText("List of the average length between loans per genre (slowest to fastest)");
         LoanLengthList.setMaximumSize(new java.awt.Dimension(200, 500));
         LoanLengthList.setMinimumSize(new java.awt.Dimension(200, 500));
         LoanLengthList.setPreferredSize(new java.awt.Dimension(200, 500));

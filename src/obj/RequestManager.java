@@ -1,6 +1,7 @@
 package obj;
 
 import java.util.Arrays;
+import static main.Utilities.bookManager;
 
 /**
  *
@@ -278,16 +279,11 @@ public class RequestManager {
     
     // Checks if the given ISBN is already in the collection of books
     private boolean checkOwned(String ISBN) {
-        // Variables
-        String empty[] = new String[0];
-        String fields[] = {"bookISBN"};
-        
-        // Searches for the ISBN
-        String DB[][] = main.DatabaseManager.select("tblBooks"
-                , fields, 0, false, empty, ""
-                , empty, "WHERE BookISBN=" + ISBN);
-        
-        return DB.length > 0; // Returns whether it was found (> 0/true) or not
+        /* Trys to get the position of the given ISBN, if it is not in the
+           collection of books it will return -1 and therefore returns whether
+           that position is not equal to -1 (will be owned and therefore will 
+           return true, otherwise returns false) */
+        return bookManager.findBookISBNPos(ISBN) != -1;
     }
     
     // Save the array to the database

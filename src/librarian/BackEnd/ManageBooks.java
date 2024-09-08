@@ -29,8 +29,10 @@ public class ManageBooks {
         /* Finds the first available book id and stores it to create the new 
            book with it */
         int id = bookManager.findAvailableBookID();
-        // Removes any - in the ISBN before saving (for easier operations)
-        ISBN = ISBN.replace("-", ""); 
+        
+        // Removes any formatting the user may have inputted it in with
+        ISBN = ISBN.replaceAll("\\W", ""); // Dels all non let/num
+        ISBN = ISBN.replaceAll("\\s", ""); // Dels spaces
         
         // Adds the book to the database and returns the messages it returns
         return bookManager.addBook(id, ISBN, title, author, true
@@ -84,8 +86,9 @@ public class ManageBooks {
         if (statusBox == null) return "Invalid; Checked in status";
         boolean status = statusBox.isSelected();
         
-        // Removes any - in the ISBN before saving (for easier operations)
-        ISBN = ISBN.replace("-", ""); 
+        // Removes any formatting the user may have inputted it in with
+        ISBN = ISBN.replaceAll("\\W", ""); // Dels all non let/num
+        ISBN = ISBN.replaceAll("\\s", ""); // Dels spaces
         
         // Updates the book in the database and returns the messages it returns
         return bookManager.updateBook(ID, ISBN, title, author

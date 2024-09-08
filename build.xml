@@ -10,6 +10,15 @@
 <project name="OneLib" default="default" basedir=".">
     <description>Builds, tests, and runs the project OneLib.</description>
     <import file="nbproject/build-impl.xml"/>
+    
+    <!-- Copies resources over -->
+    <target name="-post-jar">
+        <echo>Copying over extra jars into OneLib</echo>
+        <copy todir="./dist/res">
+            <!-- put in order from least important to most important to prevent file overwrites -->
+            <fileset dir="res"></fileset>
+        </copy>
+    </target>
     <!--
 
     There exist several targets which are by default empty and which can be 

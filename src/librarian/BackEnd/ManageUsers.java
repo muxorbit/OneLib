@@ -98,7 +98,7 @@ public class ManageUsers {
                 /* Checks whether the method was run successfully (Password 
                    updated) and if so will update the return string to show that
                    a update was done successfully, if not returns the error */
-                if (methodReturned.equals("Password updated")) {
+                if (methodReturned.equals("Updated; Password")) {
                     returnStr = "Member";
                 } else {
                     return methodReturned;
@@ -119,7 +119,7 @@ public class ManageUsers {
                    password was updated, if not then it will just return the 
                    error, if it was updated then it will return the error and 
                    the fact that the password was updated*/
-                if (methodReturned.equals("Username updated")) {
+                if (methodReturned.equals("Updated; Username")) {
                     returnStr = "Member";
                 } else if (!returnStr.equals("Member")) {
                     return methodReturned;

@@ -401,7 +401,7 @@ public class UserManager {
             saveLibrarians();
         }
         
-        return "Username updated"; // Returns that the operation was successful
+        return "Updated; Username"; // Returns that the operation was successful
     }
     
     /* Checks if valid and then changes the user's password; returns a string to
