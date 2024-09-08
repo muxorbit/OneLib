@@ -1,6 +1,5 @@
 package member.UI;
 
-import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
@@ -31,8 +30,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File("res/Cropped400x400"
-                    + "Logo.png")));
+            super.setIconImage(ImageIO.read(getClass()
+                    .getResourceAsStream("/Cropped400x400Logo.png")));
             }
         catch (IOException exc) {
             /* If the icon isn't found it sends a message to the user telling 

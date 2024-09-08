@@ -13,11 +13,7 @@
     
     <!-- Copies resources over -->
     <target name="-post-jar">
-        <echo>Copying over extra jars into OneLib</echo>
-        <copy todir="./dist/res">
-            <!-- put in order from least important to most important to prevent file overwrites -->
-            <fileset dir="res"></fileset>
-        </copy>
+        <copy file="res/OneLib.accdb" todir="dist/res/"/>
     </target>
     <!--
 

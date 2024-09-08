@@ -1,7 +1,6 @@
 package librarian.UI;
 
 import java.awt.event.ActionEvent;
-import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.JButton;
@@ -29,8 +28,8 @@ public class LibrarianUI extends javax.swing.JFrame {
         
         // Sets icon
         try {
-            super.setIconImage(ImageIO.read(new File(
-                    "res/Cropped400x400Logo.png")));
+            super.setIconImage(ImageIO.read(getClass()
+                    .getResourceAsStream("/Cropped400x400Logo.png")));
             }
         catch (IOException exc) {
             /* If the icon isn't found it sends a message to the user telling 
