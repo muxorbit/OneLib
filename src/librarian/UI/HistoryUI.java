@@ -206,7 +206,7 @@ public class HistoryUI extends javax.swing.JFrame {
             }
         });
         HistoryTable.setToolTipText("Table containing the library's history and each entry's data");
-        HistoryTable.setPreferredSize(new java.awt.Dimension(350, 0));
+        HistoryTable.setPreferredSize(null);
         HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         HistoryTable.getTableHeader().setReorderingAllowed(false);

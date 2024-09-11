@@ -275,7 +275,7 @@ public class RequestsUI extends javax.swing.JFrame {
             }
         });
         RequestsTable.setToolTipText("Table of all the books requested at the library and their data.");
-        RequestsTable.setPreferredSize(new java.awt.Dimension(350, 0));
+        RequestsTable.setPreferredSize(null);
         RequestsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         RequestsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         RequestsTable.getTableHeader().setReorderingAllowed(false);

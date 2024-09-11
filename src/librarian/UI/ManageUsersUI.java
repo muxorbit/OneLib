@@ -264,7 +264,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
             }
         });
         UsersTable.setToolTipText("Table of users at the library - select a row to either edit or remove them");
-        UsersTable.setPreferredSize(new java.awt.Dimension(350, 0));
+        UsersTable.setPreferredSize(null);
         UsersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         UsersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         UsersTable.getTableHeader().setReorderingAllowed(false);

@@ -246,7 +246,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
             }
         });
         BooksTable.setToolTipText("Table of books at the library and their data - select a row to either check in or out the corresponding book");
-        BooksTable.setPreferredSize(new java.awt.Dimension(350, 0));
+        BooksTable.setPreferredSize(null);
         BooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         BooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         BooksTable.getTableHeader().setReorderingAllowed(false);

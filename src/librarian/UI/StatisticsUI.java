@@ -332,7 +332,7 @@ public class StatisticsUI extends javax.swing.JFrame {
             }
         });
         TopBooksTable.setToolTipText("Table containing the top 3 books at the library and their data");
-        TopBooksTable.setPreferredSize(new java.awt.Dimension(350, 60));
+        TopBooksTable.setPreferredSize(null);
         TopBooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         TopBooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         TopBooksTable.getTableHeader().setReorderingAllowed(false);

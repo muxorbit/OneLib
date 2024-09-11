@@ -230,7 +230,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         });
         HistoryTable.setToolTipText("Table containing your history and each entry's data");
         HistoryTable.setMinimumSize(new java.awt.Dimension(200, 0));
-        HistoryTable.setPreferredSize(new java.awt.Dimension(300, 250));
+        HistoryTable.setPreferredSize(null);
         HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         HistoryTable.getTableHeader().setReorderingAllowed(false);
