@@ -4,11 +4,14 @@ import member.UI.MemberUI;
 import librarian.UI.LibrarianUI;
 import com.toedter.calendar.JDateChooser;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.Month;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import static main.Login.*;
 import static main.Utilities.messageSender;
+import static main.Utilities.localDateTimeToDate;
 
 /**
  *
@@ -235,6 +238,13 @@ public class LoginUI extends javax.swing.JFrame {
             JTextField gender = new JTextField();
             JTextField IDNumber = new JTextField();
             JDateChooser jd = new JDateChooser();
+            
+            /* Sets the min and max dates that the user can set to at least 
+               semi-realistic dates */
+            LocalDateTime min = LocalDateTime.of(1900, Month.JANUARY
+                    , 1, 0, 0);
+            jd.setSelectableDateRange(localDateTimeToDate(min)
+                    , localDateTimeToDate(LocalDateTime.now()));
             
             // Prepares the stucture of the details message
             Object [] detailsMessage = {

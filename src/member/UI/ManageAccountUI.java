@@ -2,8 +2,11 @@ package member.UI;
 
 import com.toedter.calendar.JDateChooser;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.Month;
 import javax.imageio.ImageIO;
 import javax.swing.JOptionPane;
+import static main.Utilities.localDateTimeToDate;
 import static main.Utilities.messageSender;
 import static main.Utilities.userManager;
 import static member.backEnd.ManageAccount.*;
@@ -534,6 +537,13 @@ public class ManageAccountUI extends javax.swing.JFrame {
     private void DOBSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DOBSaveBtnActionPerformed
         // Allows the user to edit their date of birth with a date picker
         JDateChooser dobPicker = new JDateChooser();
+        
+        /* Sets the min and max dates that the user can set to at least 
+               semi-realistic dates */
+        LocalDateTime min = LocalDateTime.of(1900, Month.JANUARY
+                , 1, 0, 0);
+        dobPicker.setSelectableDateRange(localDateTimeToDate(min)
+                , localDateTimeToDate(LocalDateTime.now()));
         
         // Sets the date picker's default selection to the date of birth
         dobPicker.setDate(getDateOfBirth(username));
