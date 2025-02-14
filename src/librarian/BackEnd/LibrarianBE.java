@@ -1,5 +1,6 @@
 package librarian.backEnd;
 
+import java.util.ArrayList;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import static main.Utilities.lengthChecker;
@@ -95,14 +96,15 @@ public class LibrarianBE {
            than 100 requests */
         String empty[] = {};
         String fields[] = {"RequestISBN", "RequestAmount"};
-        String DB[][] = main.DatabaseManager.select("tblRequests", fields,
-                0, false, empty, "", empty
-                , "WHERE RequestAmount >= 100");
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblRequests", fields, 0, false, empty
+                , "", empty, "WHERE RequestAmount >= 100");
         
         // Moves those requests into an array that can be returned
-        String returnArr [] = new String[DB.length];
-        for (int i = 0; i < DB.length; i++) {
-            returnArr[i] = DB[i][0] + " (ISBN) has over 100 requests";
+        String returnArr [] = new String[DB.size()];
+        for (int i = 0; i < DB.size(); i++) {
+            returnArr[i] = DB.get(i).get(0) 
+                    + " (ISBN) has over 100 requests";
         }
         
         return returnArr; // Returns the array they were moved to
@@ -116,17 +118,19 @@ public class LibrarianBE {
            30d+ overdue by using the database */
         String empty[] = {};
         String fields[] = {"BookID", "DAY(NOW() - CheckOutDate)"};
-        String DB[][] = main.DatabaseManager.select("tblHistory", fields,
-                0, false, empty, "", empty
-                , "WHERE BookStatus = false AND DAY(NOW() - CheckOutDate) >= "
-                        + "44");
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblHistory", fields, 0, false, empty
+                , "", empty, "WHERE BookStatus = false AND DAY(NOW()"
+                        + " - CheckOutDate) >= 44");
         
         // Moves them into an array that can be returned
-        String returnArr[] = new String[DB.length];
-        for (int i = 0; i < DB.length; i++) {
-            int daysOverdue = Integer.parseInt(DB[i][1]) - 14;
-            returnArr[i] = DB[i][0] + " (ID) has been overdue for " 
-                    + daysOverdue + "d";
+        String returnArr[] = new String[DB.size()];
+        for (int i = 0; i < DB.size(); i++) {
+            int daysOverdue = Integer.parseInt(DB.get(i).get(1)) 
+                    - 14;
+            
+            returnArr[i] = DB.get(i).get(0) 
+                    + " (ID) has been overdue for " + daysOverdue + "d";
         }
         
         return returnArr; // Returns said array

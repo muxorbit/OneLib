@@ -1,5 +1,6 @@
 package member.backEnd;
 
+import java.util.ArrayList;
 import static main.Utilities.userManager;
 
 /**
@@ -38,17 +39,18 @@ public class MemberBE {
            entries) that are 14d+ overdue by using the database */
         String empty[] = {};
         String fields[] = {"BookID", "DAY(NOW() - CheckOutDate)", "MemberID"};
-        String DB[][] = main.DatabaseManager.select("tblHistory", fields,
-                0, false, empty, "", empty
-                , "WHERE BookStatus = false AND DAY(NOW() - CheckOutDate) >= "
-                        + "14 AND MemberID=" + memberID);
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblHistory", fields, 0, false, empty
+                , "", empty, "WHERE BookStatus = false AND DAY(NOW()"
+                        + " - CheckOutDate) >= 14 AND MemberID=" + memberID);
         
         // Moves them into an array that can be returned
-        String returnArr[] = new String[DB.length];
-        for (int i = 0; i < DB.length; i++) {
-            int daysOverdue = Integer.parseInt(DB[i][1]);
-            returnArr[i] = DB[i][0] + " (ID) has been overdue for " 
-                    + daysOverdue + "d";
+        String returnArr[] = new String[DB.size()];
+        for (int i = 0; i < DB.size(); i++) {
+            int daysOverdue = Integer.parseInt(DB.get(i).get(1));
+            
+            returnArr[i] = DB.get(i).get(0) 
+                    + " (ID) has been overdue for " + daysOverdue + "d";
         }
         
         return returnArr; // Returns said array
