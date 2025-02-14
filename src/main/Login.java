@@ -2,6 +2,7 @@ package main;
 
 import com.toedter.calendar.JDateChooser;
 import java.time.LocalDateTime;
+import java.time.Month;
 import java.time.ZoneId;
 import javax.swing.JTextField;
 import static main.Utilities.*;
@@ -103,8 +104,11 @@ public class Login {
         LocalDateTime dob = jd.getDate().toInstant().atZone(
                 ZoneId.systemDefault()).toLocalDateTime();
         
-        // Makes sure the date of birth isn't in the future/is possible
-        if (dob.isAfter(LocalDateTime.now())) {
+        /* Makes sure the date of birth isn't in the future & is after 1900
+           and therefore only one that is possible */
+        LocalDateTime min = LocalDateTime.of(1900, Month.JANUARY
+                , 1, 0, 0);
+        if (dob.isAfter(LocalDateTime.now()) && dob.isBefore(min)) {
             return "Invalid; Date entered";
         }
         
