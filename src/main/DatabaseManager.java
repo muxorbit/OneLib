@@ -9,6 +9,7 @@ import java.sql.ResultSetMetaData;
 import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import static main.Utilities.OUTPUTFORMATTER;
 
 /**
@@ -31,20 +32,21 @@ public class DatabaseManager {
     /* Runs a select command on the DB with all given parameters
     Example of how to use the select method:
     String temp[] = new String[0];
-    String DB[][] = DatabaseManager.select("tblMembers", temp,
+    ArrayList<ArrayList<String>> DB = DatabaseManager.select("tblMembers", temp,
             0, false, temp, "", temp, "");
-    for (int i = 0; i < DB.length; i++) {
-            for (int j = 0; j < DB[i].length; j++) {
-                System.out.print(DB[i][j] + "\t");
+    for (int i = 0; i < DB.size(); i++) {
+            for (int j = 0; j < DB.get(i).size(); j++) {
+                System.out.print(DB.get(i).get(j) + "\t");
             }
             System.out.println("");
         }
     */
-    public static String [][] select(String tbl, String fields[], int top,
-            boolean distinct, String group[], String having, String order[],
-            String conditions) {
-        // Placeholder string array to be replaced with actual returned values
-        String[][] returnStr = new String[0][0];
+    public static ArrayList<ArrayList<String>> select(String tbl
+            , String fields[], int top, boolean distinct, String group[]
+            , String having, String order[], String conditions) {
+        // 2D ArrayList to store all of the data returned by the db as a string
+        ArrayList<ArrayList<String>> returnStrArrList = 
+                new ArrayList<>();
         
         try {
             conn = DriverManager.getConnection(DATABASEPATH, "OneLib"
@@ -135,56 +137,27 @@ public class DatabaseManager {
             sqlStmt.close();
             conn.close();
             
-            /* Stores data returned from statement in array with a start of 1000
-               rows and the number of columns (will be expanded every 1000th 
-               row as if it expanded every row it would become incredibly 
-               inefficient incredibly fast (~5x slower than this at only 100 
-               rows) */
-            String tempArray [][] = new String [1000][rsmd.getColumnCount()];
+            // Var to keep track of how many rows
             int numRows = 0;
             
             /* Goes through each row the database returned and then saves each
-               column in that row and saves it to a string array and if the
-               string array needs to be extended it will be extended */
+               column in that row and saves it to the ArrayList */
             while (rs.next()) {
-                // Goes through each column in the row
+                // Adds a new row to the ArrayList
+                returnStrArrList.add(new ArrayList<>());
+                
+                // Goes through each column in the row & adds it to the row
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
-                    tempArray[numRows][i] = rs.getString(i + 1);
+                    returnStrArrList.get(numRows).add(rs.getString(
+                            i + 1));
                 }
                 
                 numRows++; // Increments the number of rows
-                
-                /* Checks if the array's size needs to be increased (will be a
-                   factor of 1000 if it needs to be increased as it is only
-                   increased in increments of 1000 */
-                if (numRows % 1000 == 0) {
-                    /* Increases the size of the array;
-                       Creates another temporary array is 1000 rows bigger than 
-                       the smaller temp array as it is only increasing the array
-                       every 1000 rows to try to maintain some efficiency */
-                    String [][] bigTempArray = new String
-                            [tempArray.length + 1000][tempArray[0].length];
-                
-                    // Copies the smaller temp array over
-                    System.arraycopy(tempArray, 0, bigTempArray
-                            , 0, tempArray.length);
-                
-                    // Sets the smaller array to the bigger array
-                    tempArray = bigTempArray;
-                } 
-            }
-            
-            // Copies data to a new array with the extra row removed
-            returnStr = new String[numRows][rsmd.getColumnCount()];
-            
-            for (int i = 0; i < numRows; i++) {
-                System.arraycopy(tempArray[i], 0, returnStr[i], 0
-                        , rsmd.getColumnCount());
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
         }
-        return returnStr;
+        return returnStrArrList;
     }
     
     /* Inserts values into the given table in the database with the given 
