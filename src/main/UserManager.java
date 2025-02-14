@@ -1,6 +1,7 @@
 package main;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import member.*;
 import librarian.*;
@@ -22,24 +23,24 @@ public class UserManager {
         // Members
         // Loads Members from database
         String empty[] = new String[0];
-        String DB[][] = main.DatabaseManager.select("tblMembers"
-                , empty, 0, false, empty, ""
-                , empty, "");
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblMembers", empty, 0, false, empty
+                , "", empty, "");
         // Prepares variables to store data from database
-        memberArr = new Member[DB.length];
+        memberArr = new Member[DB.size()];
         numberMembers = 0;
         
         // Saves the data from each row into a new Member in memberArr
-        for (int i = 0; i < DB.length; i++) {
-            int memberID = Integer.parseInt(DB[i][0]);
-            String fN = DB[i][1];
-            LocalDateTime dob = LocalDateTime.parse(DB[i][2]
-                    , FROMACCESSFORMATTER);
-            char g = DB[i][3].charAt(0);
-            String IDN = DB[i][4];
-            String memberUsername = DB[i][5];
-            String memberPassword = DB[i][6];
-            String hBID[] = stringToArray(DB[i][7]);   
+        for (int i = 0; i < DB.size(); i++) {
+            int memberID = Integer.parseInt(DB.get(i).get(0));
+            String fN = DB.get(i).get(1);
+            LocalDateTime dob = LocalDateTime.parse(DB.get(i).get(
+                    2), FROMACCESSFORMATTER);
+            char g = DB.get(i).get(3).charAt(0);
+            String IDN = DB.get(i).get(4);
+            String memberUsername = DB.get(i).get(5);
+            String memberPassword = DB.get(i).get(6);
+            String hBID[] = stringToArray(DB.get(i).get(7));   
             
             
             memberArr[i] = new Member(memberID, IDN, fN, memberUsername
@@ -51,17 +52,17 @@ public class UserManager {
         
         // Librarians
         // Loads Librarians from database
-        String LDB[][] = main.DatabaseManager.select("tblLibrarians"
-                , empty, 0, false, empty, ""
-                , empty, "");
-        librarianArr = new Librarian[LDB.length];
+        ArrayList<ArrayList<String>> LDB = main.DatabaseManager.select(
+                "tblLibrarians", empty, 0, false, empty
+                , "", empty, "");
+        librarianArr = new Librarian[LDB.size()];
         numberLibrarians = 0;
         
         // Saves the data from each row into a new Librarian in librarianArr
-        for (int i = 0; i < LDB.length; i++) {
-            int librarianID = Integer.parseInt(LDB[i][0]);
-            String librarianUsername = LDB[i][1];
-            String librarianPassword = LDB[i][2];
+        for (int i = 0; i < LDB.size(); i++) {
+            int librarianID = Integer.parseInt(LDB.get(i).get(0));
+            String librarianUsername = LDB.get(i).get(1);
+            String librarianPassword = LDB.get(i).get(2);
             
             librarianArr[i] = new Librarian(librarianID
                     , librarianUsername, librarianPassword);
