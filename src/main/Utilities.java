@@ -3,6 +3,7 @@ package main;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Scanner;
 import javax.swing.JOptionPane;
@@ -230,20 +231,21 @@ public class Utilities {
            than 1 date) */
         String empty[] = {};
         String fields[] = {"CheckOutDate"};
-        String DB[][] = main.DatabaseManager.select("tblHistory", fields
-                ,0, false, empty, "", empty
-                , "WHERE BookStatus = false AND BookID=" + bookID + " AND "
-                + "MemberID=" + memberID);
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblHistory", fields,0, false, empty, ""
+                , empty, "WHERE BookStatus = false AND BookID=" + bookID
+                + " AND " + "MemberID=" + memberID);
             
-        /* Makes sure that the array of dates returned isn't empty & if so
+        /* Makes sure that the ArrayList of dates returned isn't empty & if so
            converts the string of the date to an actual date and then adds 
            14 days to that to get the due date and then converts it to a
            string of a date (instead of a date with time) and then returns it;
            returns an empty string if the array is empty */
         if (DB != null) {
-            if (DB.length != 0) {
+            if (!DB.isEmpty()) {
                 // Conv from string to date                    
-                LocalDateTime checkOutDate = LocalDateTime.parse(DB[0][0]
+                LocalDateTime checkOutDate = LocalDateTime.parse(
+                        DB.get(0).get(0)
                         , FROMACCESSFORMATTER);
                     
                 // Get due date
