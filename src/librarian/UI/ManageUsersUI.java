@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.Month;
 import javax.imageio.ImageIO;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
@@ -352,6 +353,13 @@ public class ManageUsersUI extends javax.swing.JFrame {
             JTextField IDNumber = new JTextField();
             JDateChooser jd = new JDateChooser();
             
+            /* Sets the min and max dates that the user can set to at least 
+               semi-realistic dates */
+            LocalDateTime min = LocalDateTime.of(1900, Month.JANUARY
+                    , 1, 0, 0);
+            jd.setSelectableDateRange(localDateTimeToDate(min)
+                    , localDateTimeToDate(LocalDateTime.now()));
+            
             // Prepares the message for the second message
             Object[] memberMessage = {
                 "Full Name:", fullName,
@@ -524,6 +532,13 @@ public class ManageUsersUI extends javax.swing.JFrame {
         LocalDateTime dobLdt = selectedMember.getDateOfBirth();
         JDateChooser dobPicker = new JDateChooser(
                 localDateTimeToDate(dobLdt));
+        
+        /* Sets the min and max dates that the user can set to at least 
+               semi-realistic dates */
+        LocalDateTime min = LocalDateTime.of(1900, Month.JANUARY
+                , 1, 0, 0);
+        dobPicker.setSelectableDateRange(localDateTimeToDate(min)
+                , localDateTimeToDate(LocalDateTime.now()));
         
         // Adds what code the button will run when it is pressed
         passwordBtn.addActionListener((ActionEvent e) -> {
