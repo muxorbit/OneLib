@@ -137,9 +137,6 @@ public class DatabaseManager {
             sqlStmt.close();
             conn.close();
             
-            // Var to keep track of how many rows
-            int numRows = 0;
-            
             /* Goes through each row the database returned and then saves each
                column in that row and saves it to the ArrayList */
             while (rs.next()) {
@@ -148,11 +145,9 @@ public class DatabaseManager {
                 
                 // Goes through each column in the row & adds it to the row
                 for (int i = 0; i < rsmd.getColumnCount(); i++) {
-                    returnStrArrList.get(numRows).add(rs.getString(
-                            i + 1));
+                    returnStrArrList.get(returnStrArrList.size() - 1).add(
+                            rs.getString(i + 1));
                 }
-                
-                numRows++; // Increments the number of rows
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
