@@ -1,6 +1,7 @@
 package obj;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import static main.Utilities.CHECKED_OUT;
 import static main.Utilities.FROMACCESSFORMATTER;
@@ -22,30 +23,32 @@ public class HistoryManager {
     public HistoryManager() {
         // Loads history entries from database
         String empty[] = new String[0];
-        String DB[][] = main.DatabaseManager.select("tblHistory"
-                , empty, 0, false, empty, ""
-                , empty, "");
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblHistory", empty, 0, false, empty
+                , "", empty, "");
         // Prepares variables to store data from database
-        historyArr = new HistoryEntry [DB.length];
+        historyArr = new HistoryEntry [DB.size()];
         numberEntries = 0;
         
         /* Stores data from database, row by row, into a HistoryEntry for each
            row using the data from the columns in that row */
-        for (int i = 0; i < DB.length; i++) {
+        for (int i = 0; i < DB.size(); i++) {
             // Stores the common data from the database into easy-to-access vars
-            int historyID = Integer.parseInt(DB[i][0]);
-            int bookID = Integer.parseInt(DB[i][1]);
-            int memberID = Integer.parseInt(DB[i][5]);
-            boolean bookStatus = Boolean.parseBoolean(DB[i][2]);
-            LocalDateTime checkOutDate = LocalDateTime.parse(DB[i][3]
+            int historyID = Integer.parseInt(DB.get(i).get(0));
+            int bookID = Integer.parseInt(DB.get(i).get(1));
+            int memberID = Integer.parseInt(DB.get(i).get(5));
+            boolean bookStatus = Boolean.parseBoolean(
+                    DB.get(i).get(2));
+            LocalDateTime checkOutDate = LocalDateTime.parse(
+                    DB.get(i).get(3)
                     , FROMACCESSFORMATTER);
             
             /* Checks if the book was checked back in (if was checkInDate 
                wouldn't be null, and if so creates a HistoryEntry with that
                data, if not, it won't pass the null to the HistoryEntry */
-            if (DB[i][4] != null) {
+            if (DB.get(i).get(4) != null) {
                 LocalDateTime checkInDate = 
-                        LocalDateTime.parse(DB[i][4]
+                        LocalDateTime.parse(DB.get(i).get(4)
                                 , FROMACCESSFORMATTER);
             
                 historyArr[i] = new HistoryEntry(historyID, bookID

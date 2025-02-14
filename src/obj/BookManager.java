@@ -1,5 +1,6 @@
 package obj;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import main.DatabaseManager;
 import static main.Utilities.GENREARR;
@@ -26,22 +27,22 @@ public class BookManager {
     public BookManager() {
         // Loads books from database
         String empty[] = new String[0];
-        String DB[][] = main.DatabaseManager.select("tblBooks"
-                , empty, 0, false, empty, ""
-                , empty, "");
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblBooks", empty, 0, false, empty
+                , "", empty, "");
         // Prepares variables to store data from database
-        bookArr = new Book [DB.length];
+        bookArr = new Book [DB.size()];
         numberBooks = 0;
         
         // Saves the data from each row in the table into a new Book in bookArr
-        for (int i = 0; i < DB.length; i++) {
-            int bookID = Integer.parseInt(DB[i][0]);
-            String ISBN = DB[i][1];
-            String title = DB[i][2];
-            String author = DB[i][3];
-            boolean status = Boolean.parseBoolean(DB[i][4]);
-            int checkOutTimes = Integer.parseInt(DB[i][5]);
-            String genre = DB[i][6];
+        for (int i = 0; i < DB.size(); i++) {
+            int bookID = Integer.parseInt(DB.get(i).get(0));
+            String ISBN = DB.get(i).get(1);
+            String title = DB.get(i).get(2);
+            String author = DB.get(i).get(3);
+            boolean status = Boolean.parseBoolean(DB.get(i).get(4));
+            int checkOutTimes = Integer.parseInt(DB.get(i).get(5));
+            String genre = DB.get(i).get(6);
             
             bookArr[i] = new Book(bookID, ISBN, checkOutTimes, title
                     , author, genre, status);
@@ -169,9 +170,9 @@ public class BookManager {
             
             /* Searches for an open history entry for this book in the history
                database table*/
-            String DB [][] = DatabaseManager.select("tblHistory", fields
-                    , 0, false, empty, "", empty
-                    , conditions);
+            ArrayList<ArrayList<String>> DB = DatabaseManager.select(
+                    "tblHistory", fields, 0, false, empty
+                    , "", empty, conditions);
             
             /* Checks if an open history entry was found & if so it gets the ID
                of said entry & checks in that entry; No need to check if the 
@@ -179,7 +180,7 @@ public class BookManager {
                effect anything & it wouldn't get this far either as the status 
                would be the same or it wouldn't find an open history entry */
             if (DB != null) {
-                int historyID = Integer.parseInt(DB[0][0]);
+                int historyID = Integer.parseInt(DB.get(0).get(0));
                 historyManager.checkInEntry(historyManager.findHistoryIDPos(
                         historyID)); // Checks in entry
             }

@@ -1,5 +1,6 @@
 package obj;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import static main.Utilities.bookManager;
 
@@ -18,20 +19,20 @@ public class RequestManager {
     public RequestManager() {
         // Loads requests from database
         String empty[] = new String[0];
-        String DB[][] = main.DatabaseManager.select("tblRequests"
-                , empty, 0, false, empty, ""
-                , empty, "");
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblRequests", empty, 0, false, empty
+                , "", empty, "");
         
         // Prepares variables to store data from database
-        requestArr = new Request [DB.length];
+        requestArr = new Request [DB.size()];
         numberRequests = 0;
         
         // Saves each row in the table into a new Request in requestArr
-        for (int i = 0; i < DB.length; i++) {
-            int requestID = Integer.parseInt(DB[i][0]);
-            String ISBN = DB[i][1];
-            boolean owned = Boolean.parseBoolean(DB[i][2]);
-            int requestAmount = Integer.parseInt(DB[i][3]);
+        for (int i = 0; i < DB.size(); i++) {
+            int requestID = Integer.parseInt(DB.get(i).get(0));
+            String ISBN = DB.get(i).get(1);
+            boolean owned = Boolean.parseBoolean(DB.get(i).get(2));
+            int requestAmount = Integer.parseInt(DB.get(i).get(3));
             
             requestArr[i] = new Request(requestID, ISBN, requestAmount
                     , owned);
