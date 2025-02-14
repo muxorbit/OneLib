@@ -3,6 +3,7 @@ package librarian;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import static main.Utilities.FROMACCESSFORMATTER;
 
 /**
@@ -27,24 +28,26 @@ public class StatisticsCalculator {
         
         // Loads dates for Loans/d & top 3 Loans & returns/h
         String fieldsLoans [] = {"CheckOutDate"};
-        String DBLoans[][] = main.DatabaseManager.select("tblHistory"
-                , fieldsLoans, 0, false, EMPTY, ""
-                , EMPTY, "");
+        ArrayList<ArrayList<String>> DBLoans = main.DatabaseManager.select(
+                "tblHistory", fieldsLoans, 0, false
+                , EMPTY, "", EMPTY, "");
+        
         String fieldsReturns [] = {"CheckInDate"};
-        String DBReturns [][] = main.DatabaseManager.select("tblHistory"
-                , fieldsReturns, 0, false, EMPTY, ""
-                , EMPTY, "WHERE BookStatus=true");
+        ArrayList<ArrayList<String>> DBReturns = main.DatabaseManager.select(
+                "tblHistory", fieldsReturns, 0, false
+                , EMPTY, "", EMPTY, 
+                "WHERE BookStatus=true");
         
         int numHourCheckIns [] = new int[24];
         int numHourCheckOuts [] = new int[24];
         int numDayWeekCheckOuts [] = new int[7];
         
         // Goes through each of the CheckOutDates to get loans per hour/day
-        for (String[] DBLoan : DBLoans) {
+        for (ArrayList<String> DBLoan : DBLoans) {
             // Loans per hour
             // Converts strings into proper dates
-            LocalDateTime checkOutDate = LocalDateTime.parse(DBLoan[0]
-                    , FROMACCESSFORMATTER);
+            LocalDateTime checkOutDate = LocalDateTime.parse(
+                    DBLoan.get(0), FROMACCESSFORMATTER);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkOutDate.getHour() == j) {
@@ -60,10 +63,10 @@ public class StatisticsCalculator {
         }
         
         // Goes through each of the CheckInDates to get returns per hour
-        for (String[] DBReturn : DBReturns) {
+        for (ArrayList<String> DBReturn : DBReturns) {
             // Returns per hour
-            LocalDateTime checkInDate = LocalDateTime.parse(DBReturn[0]
-                    , FROMACCESSFORMATTER);
+            LocalDateTime checkInDate = LocalDateTime.parse(
+                    DBReturn.get(0), FROMACCESSFORMATTER);
             // Checks which hour is the current date and adds to its counter
             for (int j = 0; j < 24; j++) {
                 if (checkInDate.getHour() == j) {
@@ -181,36 +184,43 @@ public class StatisticsCalculator {
         String fields[] = {"BookGenre", "SUM(BookCheckOutTimes)"};
         String group[] = {"BookGenre"};
         String order[] = {"SUM(BookCheckOutTimes) DESC"};
-        String DB[][] = main.DatabaseManager.select("tblBooks"
-                , fields, 3, false, group, ""
+        ArrayList<ArrayList<String>> DB = main.DatabaseManager.select(
+                "tblBooks", fields, 3, false, group, ""
                 , order, "");
         
         // Outputs a smaller amount of genres if there is less than 3 being used
-        if (DB.length == 0) return "";
-        if (DB.length == 1) return "[" + DB[0][0] + " - " + DB[0][1] + "]";
-        if (DB.length == 2) return "[" + DB[0][0] + " - " + DB[0][1] + ", "
-                + DB[1][0] + " - " + DB[1][1] + "]";
+        if (DB.isEmpty()) return "";
+        if (DB.size() == 1) return "[" + DB.get(0).get(0) + " - " 
+                + DB.get(0).get(1) + "]";
+        if (DB.size() == 2) return "[" + DB.get(0).get(0) + " - " 
+                + DB.get(0).get(1) + ", " + DB.get(1).get(0)
+                + " - " + DB.get(1).get(1) + "]";
         
-        return "[" + DB[0][0] + " - " + DB[0][1] + ", " + DB[1][0] + " - " 
-                + DB[1][1] + ", " + DB[2][0] + " - " + DB[2][1] + "]";
+        return "[" + DB.get(0).get(0) + " - " 
+                + DB.get(0).get(1) + ", " + DB.get(1).get(0)
+                + " - " + DB.get(1).get(1) + ", " 
+                + DB.get(2).get(0) + " - " 
+                + DB.get(2).get(1) + "]";
     }
     
     // Gets the bookIDs of the 3 most popular books
     private static String calcTop3Books() {
         String fieldsBooks[] = {"BookID", "BookCheckOutTimes"};
         String orderBooks [] = {"BookCheckOutTimes DESC"};
-        String DBBooks[][] = main.DatabaseManager.select("tblBooks"
-                , fieldsBooks, 3, true, EMPTY, ""
-                , orderBooks, "");
+        ArrayList<ArrayList<String>> DBBooks = main.DatabaseManager.select(
+                "tblBooks", fieldsBooks, 3, true, EMPTY
+                , "", orderBooks, "");
         
         // Outputs a smaller amount of books if there are less than 3
-        if (DBBooks.length == 0) return "";
-        if (DBBooks.length == 1) return "[" + DBBooks[0][0] + "]";
-        if (DBBooks.length == 2) return "[" + DBBooks[0][0] + ", " 
-                + DBBooks[1][0] + "]";
+        if (DBBooks.isEmpty()) return "";
+        if (DBBooks.size() == 1) return "[" + DBBooks.get(0).get(0) 
+                + "]";
+        if (DBBooks.size() == 2) return "[" + DBBooks.get(0).get(0) 
+                + ", " + DBBooks.get(1).get(0) + "]";
         
-        return "[" + DBBooks[0][0] + ", " + DBBooks[1][0] + ", "
-                + DBBooks[2][0] + "]";
+        return "[" + DBBooks.get(0).get(0) + ", " 
+                + DBBooks.get(1).get(0) + ", "
+                + DBBooks.get(2).get(0) + "]";
     }
     
 }
