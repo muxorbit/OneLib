@@ -369,7 +369,7 @@ public class RequestsUI extends javax.swing.JFrame {
 
     private void ResetRequestsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetRequestsBtnActionPerformed
         // Prepares the message text for the confirmation dialog
-        String message = "Are you sure you want to delete all of the Requests?";
+        String message = "Are you sure you want to delete all of the requests?";
         
         /* Shows the user the confirmation dialog message and stores what the 
            user pressed */

@@ -308,6 +308,8 @@ public class LoginUI extends javax.swing.JFrame {
        the global message sender to send an appropriate message */
     private void accountHandler(String result, String username) {
         switch (result) {
+            case "Member; new":
+                main.Utilities.messageSender("Successful", rootPane);
             case "Member" :
                 MemberUI memberUI = new MemberUI(username);
                 
@@ -348,6 +350,8 @@ public class LoginUI extends javax.swing.JFrame {
                 memberUI.setVisible(true);
                 this.dispose();
                 break;
+            case "Librarian; new":
+                main.Utilities.messageSender("Successful", rootPane);
             case "Librarian" :
                 LibrarianUI librarianUI = new LibrarianUI(username);
                 

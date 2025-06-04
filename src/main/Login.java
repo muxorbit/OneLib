@@ -54,7 +54,9 @@ public class Login {
         
         // Creates a new librarian using the data
         userManager.addLibrarian(ID, username, pword);
-        return "Librarian"; // Retuns that a librarian was successfully created
+        
+        // Retuns that a librarian was successfully created
+        return "Librarian; new"; 
     }
     
     // Validates data & if valid it creates a new member with the given data
@@ -117,6 +119,8 @@ public class Login {
         // Creates a new member using the data
         userManager.addMember(mID, fN, dob, g.toUpperCase().charAt(0)
                 , IDN, username, pword, hBID);
-        return "Member"; // Returns that a new member was successfully created
+        
+        // Returns that a new member was successfully created
+        return "Member; new"; 
     }
 }

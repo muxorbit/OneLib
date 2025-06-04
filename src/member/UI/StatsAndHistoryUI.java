@@ -383,9 +383,8 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
 
     private void ResetStatsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetStatsBtnActionPerformed
         // Prepares the message text for the confirmation dialog
-        String message = "Are you sure you want to delete all of your history "
-                + "entries?\nYou will also reset your statistics!\nThis cannot "
-                + "be undone!";
+        String message = "Are you sure you want to reset your statistics & "
+                + "history?\nThis cannot be undone!";
         
         /* Shows the user the confirmation dialog message and stores what the 
            user pressed */

@@ -438,7 +438,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
 
     private void DeleteAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DeleteAccBtnActionPerformed
         // Prepares the message text for the confirmation dialog
-        String message = "Are you sure you want to delete your account?\nIt " 
+        String message = "Are you sure you want to delete your account?\nThis " 
                 + "cannot be undone!";
         
         /* Shows the user the confirmation dialog message and stores what the 
