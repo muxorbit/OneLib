@@ -55,10 +55,10 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         updateStatisticsListUI();
         
         // Enables the addition of new rows to the table by getting its model
-        table = (DefaultTableModel) HistoryTable.getModel();
+        table = (DefaultTableModel) HistoryTbl.getModel();
         
         // Makes sure the table fills up all the space available to it
-        HistoryTable.setFillsViewportHeight(true);
+        HistoryTbl.setFillsViewportHeight(true);
         updateHistoryTableUI();
     }
 
@@ -73,17 +73,17 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
-        backBtn = new javax.swing.JButton();
+        BackBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         SearchBtn = new javax.swing.JButton();
         HistoryLbl = new javax.swing.JLabel();
         ResetStatsBtn = new javax.swing.JButton();
         HistoryScrPn = new javax.swing.JScrollPane();
-        HistoryTable = new javax.swing.JTable();
-        BooksLoanedLbl = new javax.swing.JLabel();
-        BooksLoanedScrPn = new javax.swing.JScrollPane();
-        BooksLoanedList = new javax.swing.JList<>();
+        HistoryTbl = new javax.swing.JTable();
+        BooksBorrowedLbl = new javax.swing.JLabel();
+        BooksBorrowedScrPn = new javax.swing.JScrollPane();
+        BooksBorrowedList = new javax.swing.JList<>();
         LoanLengthLbl = new javax.swing.JLabel();
         LoanLengthScrPn = new javax.swing.JScrollPane();
         LoanLengthList = new javax.swing.JList<>();
@@ -105,14 +105,14 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
 
-        backBtn.setBackground(new java.awt.Color(50, 50, 50));
-        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        backBtn.setForeground(new java.awt.Color(225, 225, 225));
-        backBtn.setText("Back");
-        backBtn.setToolTipText("Goes back to the Member page");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        BackBtn.setBackground(new java.awt.Color(50, 50, 50));
+        BackBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BackBtn.setForeground(new java.awt.Color(225, 225, 225));
+        BackBtn.setText("Back");
+        BackBtn.setToolTipText("Goes back to the Member page");
+        BackBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                BackBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -120,7 +120,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 44);
-        getContentPane().add(backBtn, gridBagConstraints);
+        getContentPane().add(BackBtn, gridBagConstraints);
 
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -202,10 +202,10 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         HistoryScrPn.setForeground(new java.awt.Color(225, 225, 225));
         HistoryScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        HistoryTable.setBackground(new java.awt.Color(50, 50, 50));
-        HistoryTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HistoryTable.setForeground(new java.awt.Color(225, 225, 225));
-        HistoryTable.setModel(new javax.swing.table.DefaultTableModel(
+        HistoryTbl.setBackground(new java.awt.Color(50, 50, 50));
+        HistoryTbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HistoryTbl.setForeground(new java.awt.Color(225, 225, 225));
+        HistoryTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -228,13 +228,13 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        HistoryTable.setToolTipText("Table containing your history and each entry's data");
-        HistoryTable.setMinimumSize(new java.awt.Dimension(200, 0));
-        HistoryTable.setPreferredSize(null);
-        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryTable.getTableHeader().setReorderingAllowed(false);
-        HistoryScrPn.setViewportView(HistoryTable);
+        HistoryTbl.setToolTipText("Table containing your history and each entry's data");
+        HistoryTbl.setMinimumSize(new java.awt.Dimension(200, 0));
+        HistoryTbl.setPreferredSize(null);
+        HistoryTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTbl.getTableHeader().setReorderingAllowed(false);
+        HistoryScrPn.setViewportView(HistoryTbl);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -247,34 +247,34 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 0);
         getContentPane().add(HistoryScrPn, gridBagConstraints);
 
-        BooksLoanedLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        BooksLoanedLbl.setForeground(new java.awt.Color(225, 225, 225));
-        BooksLoanedLbl.setText("<html>\nNo. books borrowed (by genre):\n<br>\nSorted by most/top to least\n<html>");
+        BooksBorrowedLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BooksBorrowedLbl.setForeground(new java.awt.Color(225, 225, 225));
+        BooksBorrowedLbl.setText("<html>\nNo. books borrowed (by genre):\n<br>\nSorted by most/top to least\n<html>");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 12, 0, 0);
-        getContentPane().add(BooksLoanedLbl, gridBagConstraints);
+        getContentPane().add(BooksBorrowedLbl, gridBagConstraints);
 
-        BooksLoanedScrPn.setMinimumSize(new java.awt.Dimension(153, 16));
-        BooksLoanedScrPn.setPreferredSize(new java.awt.Dimension(168, 146));
+        BooksBorrowedScrPn.setMinimumSize(new java.awt.Dimension(153, 16));
+        BooksBorrowedScrPn.setPreferredSize(new java.awt.Dimension(168, 146));
 
-        BooksLoanedList.setBackground(new java.awt.Color(50, 50, 50));
-        BooksLoanedList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        BooksLoanedList.setForeground(new java.awt.Color(225, 225, 225));
-        BooksLoanedList.setModel(new javax.swing.AbstractListModel<String>() {
+        BooksBorrowedList.setBackground(new java.awt.Color(50, 50, 50));
+        BooksBorrowedList.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BooksBorrowedList.setForeground(new java.awt.Color(225, 225, 225));
+        BooksBorrowedList.setModel(new javax.swing.AbstractListModel<String>() {
             String[] strings = { "All - 50", "Genre 1 - 50" };
             public int getSize() { return strings.length; }
             public String getElementAt(int i) { return strings[i]; }
         });
-        BooksLoanedList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        BooksLoanedList.setToolTipText("List containing the number of books you've borrowed per genre (sorted by most to least)");
-        BooksLoanedList.setMaximumSize(new java.awt.Dimension(200, 1000));
-        BooksLoanedList.setMinimumSize(new java.awt.Dimension(200, 500));
-        BooksLoanedList.setPreferredSize(new java.awt.Dimension(200, 500));
-        BooksLoanedScrPn.setViewportView(BooksLoanedList);
+        BooksBorrowedList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        BooksBorrowedList.setToolTipText("List containing the number of books you've borrowed per genre (sorted by most to least)");
+        BooksBorrowedList.setMaximumSize(new java.awt.Dimension(200, 1000));
+        BooksBorrowedList.setMinimumSize(new java.awt.Dimension(200, 500));
+        BooksBorrowedList.setPreferredSize(new java.awt.Dimension(200, 500));
+        BooksBorrowedScrPn.setViewportView(BooksBorrowedList);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 6;
@@ -285,7 +285,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(6, 12, 6, 0);
-        getContentPane().add(BooksLoanedScrPn, gridBagConstraints);
+        getContentPane().add(BooksBorrowedScrPn, gridBagConstraints);
 
         LoanLengthLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         LoanLengthLbl.setForeground(new java.awt.Color(225, 225, 225));
@@ -341,7 +341,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         MemberUI memberUI = new MemberUI(username);
         
         /* See main.LoginUI's accountHandler method for comments for below code
@@ -364,7 +364,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         
         memberUI.setVisible(true);
         this.dispose(); // Perma close
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_BackBtnActionPerformed
 
     private void SearchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SearchBtnActionPerformed
         // Prepares variables
@@ -412,7 +412,7 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
         this.statsList = buildStatisticsList(username);
         
         // Updates the lists so that they display the statistics
-        BooksLoanedList.setListData(statsList[0]);
+        BooksBorrowedList.setListData(statsList[0]);
         LoanLengthList.setListData(statsList[1]);
     }
     
@@ -470,13 +470,14 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel BooksLoanedLbl;
-    private javax.swing.JList<String> BooksLoanedList;
-    private javax.swing.JScrollPane BooksLoanedScrPn;
+    private javax.swing.JButton BackBtn;
+    private javax.swing.JLabel BooksBorrowedLbl;
+    private javax.swing.JList<String> BooksBorrowedList;
+    private javax.swing.JScrollPane BooksBorrowedScrPn;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JLabel HistoryLbl;
     private javax.swing.JScrollPane HistoryScrPn;
-    private javax.swing.JTable HistoryTable;
+    private javax.swing.JTable HistoryTbl;
     private javax.swing.JLabel LoanLengthLbl;
     private javax.swing.JList<String> LoanLengthList;
     private javax.swing.JScrollPane LoanLengthScrPn;
@@ -484,6 +485,5 @@ public class StatsAndHistoryUI extends javax.swing.JFrame {
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
-    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }

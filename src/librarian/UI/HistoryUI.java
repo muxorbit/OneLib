@@ -50,10 +50,10 @@ public class HistoryUI extends javax.swing.JFrame {
         this.username = username;
         
         // Enables the addition of new rows to the table by getting its model
-        table = (DefaultTableModel) HistoryTable.getModel();
+        table = (DefaultTableModel) HistoryTbl.getModel();
         
         // Makes sure the table fills up all the space available to it
-        HistoryTable.setFillsViewportHeight(true);
+        HistoryTbl.setFillsViewportHeight(true);
         updateHistoryTableUI(); // Updates the table with the history
     }
 
@@ -69,12 +69,12 @@ public class HistoryUI extends javax.swing.JFrame {
 
         TitleLbl = new javax.swing.JLabel();
         ResetBtn = new javax.swing.JButton();
-        backBtn = new javax.swing.JButton();
+        BackBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         HistoryScrPn = new javax.swing.JScrollPane();
-        HistoryTable = new javax.swing.JTable();
+        HistoryTbl = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - History");
@@ -110,14 +110,14 @@ public class HistoryUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 5, 0, 95);
         getContentPane().add(ResetBtn, gridBagConstraints);
 
-        backBtn.setBackground(new java.awt.Color(50, 50, 50));
-        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        backBtn.setForeground(new java.awt.Color(225, 225, 225));
-        backBtn.setText("Back");
-        backBtn.setToolTipText("Goes back to the previous page");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        BackBtn.setBackground(new java.awt.Color(50, 50, 50));
+        BackBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BackBtn.setForeground(new java.awt.Color(225, 225, 225));
+        BackBtn.setText("Back");
+        BackBtn.setToolTipText("Goes back to the previous page");
+        BackBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                BackBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -125,7 +125,7 @@ public class HistoryUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LAST_LINE_END;
         gridBagConstraints.insets = new java.awt.Insets(0, 6, 0, 41);
-        getContentPane().add(backBtn, gridBagConstraints);
+        getContentPane().add(BackBtn, gridBagConstraints);
 
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -179,10 +179,10 @@ public class HistoryUI extends javax.swing.JFrame {
         HistoryScrPn.setForeground(new java.awt.Color(225, 225, 225));
         HistoryScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        HistoryTable.setBackground(new java.awt.Color(50, 50, 50));
-        HistoryTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HistoryTable.setForeground(new java.awt.Color(225, 225, 225));
-        HistoryTable.setModel(new javax.swing.table.DefaultTableModel(
+        HistoryTbl.setBackground(new java.awt.Color(50, 50, 50));
+        HistoryTbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        HistoryTbl.setForeground(new java.awt.Color(225, 225, 225));
+        HistoryTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -205,12 +205,12 @@ public class HistoryUI extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        HistoryTable.setToolTipText("Table containing the library's history and each entry's data");
-        HistoryTable.setPreferredSize(null);
-        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryTable.getTableHeader().setReorderingAllowed(false);
-        HistoryScrPn.setViewportView(HistoryTable);
+        HistoryTbl.setToolTipText("Table containing the library's history and each entry's data");
+        HistoryTbl.setPreferredSize(null);
+        HistoryTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        HistoryTbl.getTableHeader().setReorderingAllowed(false);
+        HistoryScrPn.setViewportView(HistoryTbl);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -227,7 +227,7 @@ public class HistoryUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         // Goes back to LibrarianUI
         LibrarianUI librarianUI = new LibrarianUI(username);
         
@@ -251,7 +251,7 @@ public class HistoryUI extends javax.swing.JFrame {
         
         librarianUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_BackBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
         // Shows a help message
@@ -374,13 +374,13 @@ public class HistoryUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BackBtn;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JScrollPane HistoryScrPn;
-    private javax.swing.JTable HistoryTable;
+    private javax.swing.JTable HistoryTbl;
     private javax.swing.JButton ResetBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
-    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }

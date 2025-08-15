@@ -67,10 +67,10 @@ public class ManageUsersUI extends javax.swing.JFrame {
         this.username = username;
         
         // Enables the addition of new rows to the table by getting its model
-        table = (DefaultTableModel) UsersTable.getModel();
+        table = (DefaultTableModel) UsersTbl.getModel();
         
         // Makes sure the table fills up all the space available to it
-        UsersTable.setFillsViewportHeight(true);
+        UsersTbl.setFillsViewportHeight(true);
         updateUserTableUI(); // Updates the table of users
     }
 
@@ -85,7 +85,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
-        backBtn = new javax.swing.JButton();
+        BackBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         AddUserBtn = new javax.swing.JButton();
         EditUserBtn = new javax.swing.JButton();
@@ -93,7 +93,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         UsersScrPn = new javax.swing.JScrollPane();
-        UsersTable = new javax.swing.JTable();
+        UsersTbl = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Users");
@@ -112,14 +112,14 @@ public class ManageUsersUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
 
-        backBtn.setBackground(new java.awt.Color(50, 50, 50));
-        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        backBtn.setForeground(new java.awt.Color(225, 225, 225));
-        backBtn.setText("Back");
-        backBtn.setToolTipText("Goes back to the previous page");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        BackBtn.setBackground(new java.awt.Color(50, 50, 50));
+        BackBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BackBtn.setForeground(new java.awt.Color(225, 225, 225));
+        BackBtn.setText("Back");
+        BackBtn.setToolTipText("Goes back to the previous page");
+        BackBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                BackBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -128,7 +128,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 41);
-        getContentPane().add(backBtn, gridBagConstraints);
+        getContentPane().add(BackBtn, gridBagConstraints);
 
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -238,10 +238,10 @@ public class ManageUsersUI extends javax.swing.JFrame {
         UsersScrPn.setForeground(new java.awt.Color(225, 225, 225));
         UsersScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        UsersTable.setBackground(new java.awt.Color(50, 50, 50));
-        UsersTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsersTable.setForeground(new java.awt.Color(225, 225, 225));
-        UsersTable.setModel(new javax.swing.table.DefaultTableModel(
+        UsersTbl.setBackground(new java.awt.Color(50, 50, 50));
+        UsersTbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsersTbl.setForeground(new java.awt.Color(225, 225, 225));
+        UsersTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -264,12 +264,12 @@ public class ManageUsersUI extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        UsersTable.setToolTipText("Table of users at the library - select a row to either edit or remove them");
-        UsersTable.setPreferredSize(null);
-        UsersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        UsersTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        UsersTable.getTableHeader().setReorderingAllowed(false);
-        UsersScrPn.setViewportView(UsersTable);
+        UsersTbl.setToolTipText("Table of users at the library - select a row to either edit or remove them");
+        UsersTbl.setPreferredSize(null);
+        UsersTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        UsersTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        UsersTbl.getTableHeader().setReorderingAllowed(false);
+        UsersScrPn.setViewportView(UsersTbl);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -382,7 +382,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         password = new char[0]; // Overwrites the password for security
     }//GEN-LAST:event_AddUserBtnActionPerformed
 
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         // Goes back to LibrarianUI
         LibrarianUI librarianUI = new LibrarianUI(username);
         
@@ -406,12 +406,12 @@ public class ManageUsersUI extends javax.swing.JFrame {
         
         librarianUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_BackBtnActionPerformed
 
     private void EditUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditUserBtnActionPerformed
         /* Checks if a user is selected, if not disables btns, leaves method &
            tells user that it was an invalid seleciton */
-        if (UsersTable.getSelectedRow() < 0) {
+        if (UsersTbl.getSelectedRow() < 0) {
            usernameSelected = "";
            updateBtns(false);
            messageSender("Invalid; The selection in the table");
@@ -431,7 +431,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
     private void RemoveUserBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveUserBtnActionPerformed
         /* Checks if a user is selected, if not disables btns, leaves method &
            tells user that it was an invalid seleciton */
-        if (UsersTable.getSelectedRow() < 0) {
+        if (UsersTbl.getSelectedRow() < 0) {
            usernameSelected = "";
            updateBtns(false);
            messageSender("Invalid; The selection in the table");
@@ -670,7 +670,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
     // What to do when there is a change in selection in the table
     private void usersTableSelectionChanged() {
         // Gets which row was selected
-        int selectedRow = UsersTable.getSelectedRow();
+        int selectedRow = UsersTbl.getSelectedRow();
         
         // Makes sure that it is a valid selection
         if (selectedRow >= 0) {
@@ -711,7 +711,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
         /* Adds a listener for when something is selected in the table
            and then sets it so that when the something is selected the
            usersTalbeSelectionChanged method runs */
-        ListSelectionModel cellSelectionModel = UsersTable.getSelectionModel();
+        ListSelectionModel cellSelectionModel = UsersTbl.getSelectionModel();
         cellSelectionModel.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION);
         
@@ -779,6 +779,7 @@ public class ManageUsersUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AddUserBtn;
+    private javax.swing.JButton BackBtn;
     private javax.swing.JButton EditUserBtn;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JButton RemoveUserBtn;
@@ -786,7 +787,6 @@ public class ManageUsersUI extends javax.swing.JFrame {
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
     private javax.swing.JScrollPane UsersScrPn;
-    private javax.swing.JTable UsersTable;
-    private javax.swing.JButton backBtn;
+    private javax.swing.JTable UsersTbl;
     // End of variables declaration//GEN-END:variables
 }

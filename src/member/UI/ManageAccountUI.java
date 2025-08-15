@@ -61,11 +61,11 @@ public class ManageAccountUI extends javax.swing.JFrame {
         DeleteAccBtn = new javax.swing.JButton();
         FullNameLbl = new javax.swing.JLabel();
         FullNameTxtf = new javax.swing.JTextField();
-        FullNameSaveBtn = new javax.swing.JButton();
+        FullNameBtn = new javax.swing.JButton();
         DOBLbl = new javax.swing.JLabel();
         DOBTxtf = new javax.swing.JTextField();
-        DOBSaveBtn = new javax.swing.JButton();
-        IDNumberbl = new javax.swing.JLabel();
+        DOBBtn = new javax.swing.JButton();
+        IDNumberLbl = new javax.swing.JLabel();
         IDNumberTxtf = new javax.swing.JTextField();
         IDNumberBtn = new javax.swing.JButton();
         GenderLbl = new javax.swing.JLabel();
@@ -80,7 +80,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         NewPasswordLbl = new javax.swing.JLabel();
         NewPasswordPf = new javax.swing.JPasswordField();
         PasswordBtn = new javax.swing.JButton();
-        backBtn = new javax.swing.JButton();
+        BackBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Account");
@@ -157,13 +157,13 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(FullNameTxtf, gridBagConstraints);
 
-        FullNameSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
-        FullNameSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        FullNameSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
-        FullNameSaveBtn.setText("Save");
-        FullNameSaveBtn.addActionListener(new java.awt.event.ActionListener() {
+        FullNameBtn.setBackground(new java.awt.Color(50, 50, 50));
+        FullNameBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        FullNameBtn.setForeground(new java.awt.Color(225, 225, 225));
+        FullNameBtn.setText("Save");
+        FullNameBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                FullNameSaveBtnActionPerformed(evt);
+                FullNameBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -172,7 +172,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
-        getContentPane().add(FullNameSaveBtn, gridBagConstraints);
+        getContentPane().add(FullNameBtn, gridBagConstraints);
 
         DOBLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         DOBLbl.setForeground(new java.awt.Color(225, 225, 225));
@@ -199,13 +199,13 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(DOBTxtf, gridBagConstraints);
 
-        DOBSaveBtn.setBackground(new java.awt.Color(50, 50, 50));
-        DOBSaveBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        DOBSaveBtn.setForeground(new java.awt.Color(225, 225, 225));
-        DOBSaveBtn.setText("Edit");
-        DOBSaveBtn.addActionListener(new java.awt.event.ActionListener() {
+        DOBBtn.setBackground(new java.awt.Color(50, 50, 50));
+        DOBBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        DOBBtn.setForeground(new java.awt.Color(225, 225, 225));
+        DOBBtn.setText("Edit");
+        DOBBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                DOBSaveBtnActionPerformed(evt);
+                DOBBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -214,16 +214,16 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.gridheight = 2;
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
-        getContentPane().add(DOBSaveBtn, gridBagConstraints);
+        getContentPane().add(DOBBtn, gridBagConstraints);
 
-        IDNumberbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        IDNumberbl.setForeground(new java.awt.Color(225, 225, 225));
-        IDNumberbl.setText("ID Number:");
+        IDNumberLbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        IDNumberLbl.setForeground(new java.awt.Color(225, 225, 225));
+        IDNumberLbl.setText("ID Number:");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
-        getContentPane().add(IDNumberbl, gridBagConstraints);
+        getContentPane().add(IDNumberLbl, gridBagConstraints);
 
         IDNumberTxtf.setEditable(false);
         IDNumberTxtf.setBackground(new java.awt.Color(30, 30, 30));
@@ -415,14 +415,14 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         getContentPane().add(PasswordBtn, gridBagConstraints);
 
-        backBtn.setBackground(new java.awt.Color(50, 50, 50));
-        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        backBtn.setForeground(new java.awt.Color(225, 225, 225));
-        backBtn.setText("Back");
-        backBtn.setToolTipText("Goes back to the Member page");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        BackBtn.setBackground(new java.awt.Color(50, 50, 50));
+        BackBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BackBtn.setForeground(new java.awt.Color(225, 225, 225));
+        BackBtn.setText("Back");
+        BackBtn.setToolTipText("Goes back to the Member page");
+        BackBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                BackBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -431,7 +431,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
-        getContentPane().add(backBtn, gridBagConstraints);
+        getContentPane().add(BackBtn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -491,7 +491,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
                 "OneLib - Members Page - Help", 1);
     }//GEN-LAST:event_HelpBtnActionPerformed
 
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         MemberUI memberUI = new MemberUI(username);
         
         /* See main.LoginUI's accountHandler method for comments for below code
@@ -514,7 +514,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
         
         memberUI.setVisible(true);
         this.dispose(); // Perma close
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_BackBtnActionPerformed
 
     private void IDNumberBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IDNumberBtnActionPerformed
         // Checks what action the button says it will do and then does it
@@ -527,14 +527,14 @@ public class ManageAccountUI extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_IDNumberBtnActionPerformed
 
-    private void FullNameSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FullNameSaveBtnActionPerformed
+    private void FullNameBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FullNameBtnActionPerformed
         /* Runs the method to update the full name and sends a message to the
            user based on what it returns */
         messageSender(updateFullName(FullNameTxtf, username)
                 , rootPane);
-    }//GEN-LAST:event_FullNameSaveBtnActionPerformed
+    }//GEN-LAST:event_FullNameBtnActionPerformed
 
-    private void DOBSaveBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DOBSaveBtnActionPerformed
+    private void DOBBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_DOBBtnActionPerformed
         // Allows the user to edit their date of birth with a date picker
         JDateChooser dobPicker = new JDateChooser();
         
@@ -567,7 +567,7 @@ public class ManageAccountUI extends javax.swing.JFrame {
           the other fields aren't reset */
        userData = getUserData(username);
        DOBTxtf.setText(userData[1]);
-    }//GEN-LAST:event_DOBSaveBtnActionPerformed
+    }//GEN-LAST:event_DOBBtnActionPerformed
 
     private void GenderBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_GenderBtnActionPerformed
         /* Runs the method to update the gender and sends a message to the user
@@ -670,20 +670,21 @@ public class ManageAccountUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BackBtn;
+    private javax.swing.JButton DOBBtn;
     private javax.swing.JLabel DOBLbl;
-    private javax.swing.JButton DOBSaveBtn;
     private javax.swing.JTextField DOBTxtf;
     private javax.swing.JButton DeleteAccBtn;
+    private javax.swing.JButton FullNameBtn;
     private javax.swing.JLabel FullNameLbl;
-    private javax.swing.JButton FullNameSaveBtn;
     private javax.swing.JTextField FullNameTxtf;
     private javax.swing.JButton GenderBtn;
     private javax.swing.JLabel GenderLbl;
     private javax.swing.JTextField GenderTxtf;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JButton IDNumberBtn;
+    private javax.swing.JLabel IDNumberLbl;
     private javax.swing.JTextField IDNumberTxtf;
-    private javax.swing.JLabel IDNumberbl;
     private javax.swing.JLabel NewPasswordLbl;
     private javax.swing.JPasswordField NewPasswordPf;
     private javax.swing.JLabel OldPasswordLbl;
@@ -694,6 +695,5 @@ public class ManageAccountUI extends javax.swing.JFrame {
     private javax.swing.JButton UsernameBtn;
     private javax.swing.JLabel UsernameLbl;
     private javax.swing.JTextField UsernameTxtf;
-    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
