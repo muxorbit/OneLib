@@ -53,7 +53,7 @@ If you answer "yes" to either of these two questions, then it is probably a secu
 When filing an issue, make sure to answer these five questions:
 
 1. What version of OneLib are you using?
-2. What Windows version are you on?
+2. What OS and OS version are you on?
 3. What did you do?
 4. What did you expect to see?
 5. What did you see instead?
@@ -82,7 +82,8 @@ If a Pull Request is accepted it will be merged into the project codebase shortl
 * Break up different sections of code.
 * Use camelCase.
 * Use descriptive variable and label names.
-* Use ```REM``` for comments **NOT** ```::```.
+* Use ```//``` for single-line comments.
+* Use ```/* */``` for multi-line comments.
 
 ### Labeling conventions for issues:
 * **Issue Types:**
