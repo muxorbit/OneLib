@@ -46,10 +46,10 @@ public class StatisticsUI extends javax.swing.JFrame {
         this.username = username;
         
         // Enables the addition of new rows to the table by getting its model
-        table = (DefaultTableModel) TopBooksTable.getModel();
+        table = (DefaultTableModel) TopBooksTbl.getModel();
         
         // Makes sure the table fills up all the space available to it
-        TopBooksTable.setFillsViewportHeight(true);
+        TopBooksTbl.setFillsViewportHeight(true);
         
         updateStatisticsUI(); // Updates the lists of statistics
     }
@@ -79,9 +79,9 @@ public class StatisticsUI extends javax.swing.JFrame {
         AveLoanList = new javax.swing.JList<>();
         TopHourScrPn = new javax.swing.JScrollPane();
         TopHourList = new javax.swing.JList<>();
-        backBtn = new javax.swing.JButton();
+        BackBtn = new javax.swing.JButton();
         TopBooksScrPn = new javax.swing.JScrollPane();
-        TopBooksTable = new javax.swing.JTable();
+        TopBooksTbl = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Statistics");
@@ -283,14 +283,14 @@ public class StatisticsUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 6);
         getContentPane().add(TopHourScrPn, gridBagConstraints);
 
-        backBtn.setBackground(new java.awt.Color(50, 50, 50));
-        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        backBtn.setForeground(new java.awt.Color(225, 225, 225));
-        backBtn.setText("Back");
-        backBtn.setToolTipText("Goes back to the previous page");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        BackBtn.setBackground(new java.awt.Color(50, 50, 50));
+        BackBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BackBtn.setForeground(new java.awt.Color(225, 225, 225));
+        BackBtn.setText("Back");
+        BackBtn.setToolTipText("Goes back to the previous page");
+        BackBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                BackBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -298,17 +298,17 @@ public class StatisticsUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTHEAST;
         gridBagConstraints.insets = new java.awt.Insets(0, 6, 0, 41);
-        getContentPane().add(backBtn, gridBagConstraints);
+        getContentPane().add(BackBtn, gridBagConstraints);
 
         TopBooksScrPn.setBackground(new java.awt.Color(50, 50, 50));
         TopBooksScrPn.setForeground(new java.awt.Color(225, 225, 225));
         TopBooksScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
         TopBooksScrPn.setPreferredSize(new java.awt.Dimension(452, 90));
 
-        TopBooksTable.setBackground(new java.awt.Color(50, 50, 50));
-        TopBooksTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        TopBooksTable.setForeground(new java.awt.Color(225, 225, 225));
-        TopBooksTable.setModel(new javax.swing.table.DefaultTableModel(
+        TopBooksTbl.setBackground(new java.awt.Color(50, 50, 50));
+        TopBooksTbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        TopBooksTbl.setForeground(new java.awt.Color(225, 225, 225));
+        TopBooksTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -331,12 +331,12 @@ public class StatisticsUI extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        TopBooksTable.setToolTipText("Table containing the top 3 books at the library and their data");
-        TopBooksTable.setPreferredSize(null);
-        TopBooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        TopBooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        TopBooksTable.getTableHeader().setReorderingAllowed(false);
-        TopBooksScrPn.setViewportView(TopBooksTable);
+        TopBooksTbl.setToolTipText("Table containing the top 3 books at the library and their data");
+        TopBooksTbl.setPreferredSize(null);
+        TopBooksTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        TopBooksTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        TopBooksTbl.getTableHeader().setReorderingAllowed(false);
+        TopBooksScrPn.setViewportView(TopBooksTbl);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -352,7 +352,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         // Goes back to LibrarianUI
         LibrarianUI librarianUI = new LibrarianUI(username);
         
@@ -376,7 +376,7 @@ public class StatisticsUI extends javax.swing.JFrame {
         
         librarianUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_BackBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
         // Displays a help message
@@ -408,7 +408,7 @@ public class StatisticsUI extends javax.swing.JFrame {
     private void ResetBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetBtnActionPerformed
         // Prepares the message text for the confirmation dialog
         String message = "Are you sure you want to reset the statistics (It " 
-                + "will also reset the libraries history)?";
+                + "will also reset the library's history)?";
         
         /* Shows the user the confirmation dialog message and stores what the 
            user pressed */
@@ -495,6 +495,7 @@ public class StatisticsUI extends javax.swing.JFrame {
     private javax.swing.JTextField AveLengthTxtf;
     private javax.swing.JList<String> AveLoanList;
     private javax.swing.JScrollPane AveLoanScrPn;
+    private javax.swing.JButton BackBtn;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JLabel MostPopBooksLbl;
     private javax.swing.JLabel MostPopGenreLbl;
@@ -502,11 +503,10 @@ public class StatisticsUI extends javax.swing.JFrame {
     private javax.swing.JButton ResetBtn;
     private javax.swing.JLabel TitleLbl;
     private javax.swing.JScrollPane TopBooksScrPn;
-    private javax.swing.JTable TopBooksTable;
+    private javax.swing.JTable TopBooksTbl;
     private javax.swing.JList<String> TopGenreList;
     private javax.swing.JScrollPane TopGenreScrPn;
     private javax.swing.JList<String> TopHourList;
     private javax.swing.JScrollPane TopHourScrPn;
-    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }

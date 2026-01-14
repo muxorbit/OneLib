@@ -60,10 +60,10 @@ public class ManageBooksUI extends javax.swing.JFrame {
         this.username = username;
         
         // Enables the addition of new rows to the table by getting its model
-        table = (DefaultTableModel) BooksTable.getModel();
+        table = (DefaultTableModel) BooksTbl.getModel();
         
         // Makes sure the table fills up all the space available to it
-        BooksTable.setFillsViewportHeight(true);
+        BooksTbl.setFillsViewportHeight(true);
         updateBookTableUI(); // Updates the table of books
     }
 
@@ -85,10 +85,8 @@ public class ManageBooksUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         BooksScrPn = new javax.swing.JScrollPane();
-        BooksTable = new javax.swing.JTable();
-        backBtn = new javax.swing.JButton();
-        BooksScrPn1 = new javax.swing.JScrollPane();
-        HistoryTable = new javax.swing.JTable();
+        BooksTbl = new javax.swing.JTable();
+        BackBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Manage Books");
@@ -218,10 +216,10 @@ public class ManageBooksUI extends javax.swing.JFrame {
         BooksScrPn.setForeground(new java.awt.Color(225, 225, 225));
         BooksScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        BooksTable.setBackground(new java.awt.Color(50, 50, 50));
-        BooksTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        BooksTable.setForeground(new java.awt.Color(225, 225, 225));
-        BooksTable.setModel(new javax.swing.table.DefaultTableModel(
+        BooksTbl.setBackground(new java.awt.Color(50, 50, 50));
+        BooksTbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BooksTbl.setForeground(new java.awt.Color(225, 225, 225));
+        BooksTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -244,12 +242,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        BooksTable.setToolTipText("Table of books at the library - select a row to either edit or remove it");
-        BooksTable.setPreferredSize(null);
-        BooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        BooksTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        BooksTable.getTableHeader().setReorderingAllowed(false);
-        BooksScrPn.setViewportView(BooksTable);
+        BooksTbl.setToolTipText("Table of books at the library - select a row to either edit or remove it");
+        BooksTbl.setPreferredSize(null);
+        BooksTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        BooksTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        BooksTbl.getTableHeader().setReorderingAllowed(false);
+        BooksScrPn.setViewportView(BooksTbl);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -262,14 +260,14 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
         getContentPane().add(BooksScrPn, gridBagConstraints);
 
-        backBtn.setBackground(new java.awt.Color(50, 50, 50));
-        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        backBtn.setForeground(new java.awt.Color(225, 225, 225));
-        backBtn.setText("Back");
-        backBtn.setToolTipText("Goes back to the previous page");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        BackBtn.setBackground(new java.awt.Color(50, 50, 50));
+        BackBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BackBtn.setForeground(new java.awt.Color(225, 225, 225));
+        BackBtn.setText("Back");
+        BackBtn.setToolTipText("Goes back to the previous page");
+        BackBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                BackBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -277,58 +275,12 @@ public class ManageBooksUI extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHEAST;
         gridBagConstraints.insets = new java.awt.Insets(10, 18, 0, 35);
-        getContentPane().add(backBtn, gridBagConstraints);
-
-        BooksScrPn1.setBackground(new java.awt.Color(50, 50, 50));
-        BooksScrPn1.setForeground(new java.awt.Color(225, 225, 225));
-        BooksScrPn1.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-
-        HistoryTable.setBackground(new java.awt.Color(50, 50, 50));
-        HistoryTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        HistoryTable.setForeground(new java.awt.Color(225, 225, 225));
-        HistoryTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "Title", "Author", "Book ID", "ISBN", "Genre", "Times checked out", "Status"
-            }
-        ) {
-            Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
-            };
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false
-            };
-
-            public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
-            }
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        HistoryTable.setPreferredSize(new java.awt.Dimension(350, 0));
-        HistoryTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        HistoryTable.getTableHeader().setReorderingAllowed(false);
-        BooksScrPn1.setViewportView(HistoryTable);
-
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 5;
-        gridBagConstraints.gridwidth = 5;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.weightx = 1.0;
-        gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
-        getContentPane().add(BooksScrPn1, gridBagConstraints);
+        getContentPane().add(BackBtn, gridBagConstraints);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         // Goes back to LibrarianUI
         LibrarianUI librarianUI = new LibrarianUI(username);
         
@@ -352,7 +304,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         
         librarianUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_BackBtnActionPerformed
 
     private void AddBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddBookBtnActionPerformed
         // Prepares fields for the message
@@ -388,7 +340,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private void EditBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditBookBtnActionPerformed
         /* Checks if a Book is selected, if not disables btns, leaves method &
            tells user that it was an invalid seleciton */
-        if (BooksTable.getSelectedRow() < 0) {
+        if (BooksTbl.getSelectedRow() < 0) {
            IDSelected = -1;
            updateBtns(false);
            messageSender("Invalid; The selection in the table");
@@ -446,7 +398,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     private void RemoveBookBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveBookBtnActionPerformed
         /* Checks if a Book is selected, if not disables btns, leaves method &
            tells user that it was an invalid seleciton */
-        if (BooksTable.getSelectedRow() < 0) {
+        if (BooksTbl.getSelectedRow() < 0) {
            IDSelected = -1;
            updateBtns(false);
            messageSender("Invalid; The selection in the table");
@@ -509,7 +461,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
     // What to do when there is a change in selection in the table
     private void booksTableSelectionChanged() {
         // Gets which row was selected
-        int selectedRow = BooksTable.getSelectedRow();
+        int selectedRow = BooksTbl.getSelectedRow();
         
         // Makes sure that it is a valid selection
         if (selectedRow >= 0) {
@@ -558,7 +510,7 @@ public class ManageBooksUI extends javax.swing.JFrame {
         /* Adds a listener for when something is selected in the table
            and then sets it so that when the something is selected the
            BooksTalbeSelectionChanged method runs */
-        ListSelectionModel cellSelectionModel = BooksTable.getSelectionModel();
+        ListSelectionModel cellSelectionModel = BooksTbl.getSelectionModel();
         cellSelectionModel.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION);
         
@@ -623,16 +575,14 @@ public class ManageBooksUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AddBookBtn;
+    private javax.swing.JButton BackBtn;
     private javax.swing.JScrollPane BooksScrPn;
-    private javax.swing.JScrollPane BooksScrPn1;
-    private javax.swing.JTable BooksTable;
+    private javax.swing.JTable BooksTbl;
     private javax.swing.JButton EditBookBtn;
     private javax.swing.JButton HelpBtn;
-    private javax.swing.JTable HistoryTable;
     private javax.swing.JButton RemoveBookBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
-    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }

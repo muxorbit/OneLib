@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for thinking about contributing to Ping-Tester! Please take a couple minutes to go through this file **before submitting a pull request or creating an issue**.
+Thank you for thinking about contributing to OneLib! Please take a couple minutes to go through this file **before submitting a pull request or creating an issue**.
 
 ### Why you should read this
 
@@ -21,7 +21,7 @@ Everybody can contribute to this project, whether it's adding a feature to the s
 * Write clean, readable and effecient code.
 
 # Your First Contribution
-Not sure of where to start contributing to Ping-Tester? Start by looking through the currently open issues and see if there are any there that you can fix.
+Not sure of where to start contributing to OneLib? Start by looking through the currently open issues and see if there are any there that you can fix.
 
 ### Resources for first time contributors:
 There are some really good resources for first time contributors such as: 
@@ -53,7 +53,7 @@ If you answer "yes" to either of these two questions, then it is probably a secu
 When filing an issue, make sure to answer these five questions:
 
 1. What version of OneLib are you using?
-2. What Windows version are you on?
+2. What OS and OS version are you on?
 3. What did you do?
 4. What did you expect to see?
 5. What did you see instead?
@@ -61,7 +61,7 @@ When filing an issue, make sure to answer these five questions:
 # How to suggest a feature or enhancement
 ### Suggesting a feature:
 1. Open an issue on the OneLib Github page with the feature tag.
-2. Describe the feature you would like to see in Ping-Tester.
+2. Describe the feature you would like to see in OneLib.
 3. Explain why you need it and how this feature would work.
 
 # Code review process
@@ -82,7 +82,8 @@ If a Pull Request is accepted it will be merged into the project codebase shortl
 * Break up different sections of code.
 * Use camelCase.
 * Use descriptive variable and label names.
-* Use ```REM``` for comments **NOT** ```::```.
+* Use ```//``` for single-line comments.
+* Use ```/* */``` for multi-line comments.
 
 ### Labeling conventions for issues:
 * **Issue Types:**

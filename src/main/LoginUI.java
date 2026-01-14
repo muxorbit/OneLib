@@ -60,7 +60,7 @@ public class LoginUI extends javax.swing.JFrame {
         UsernameLbl = new javax.swing.JLabel();
         PasswordLbl = new javax.swing.JLabel();
         PasswordBtn = new javax.swing.JButton();
-        UsernameTextFld = new javax.swing.JTextField();
+        UsernameTxtf = new javax.swing.JTextField();
         UserPasswordFld = new javax.swing.JPasswordField();
         LogInBtn = new javax.swing.JButton();
         CreateAccountBtn = new javax.swing.JButton();
@@ -131,10 +131,10 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(PasswordBtn, gridBagConstraints);
 
-        UsernameTextFld.setBackground(new java.awt.Color(50, 50, 50));
-        UsernameTextFld.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        UsernameTextFld.setForeground(new java.awt.Color(225, 225, 225));
-        UsernameTextFld.setToolTipText("Enter username here");
+        UsernameTxtf.setBackground(new java.awt.Color(50, 50, 50));
+        UsernameTxtf.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        UsernameTxtf.setForeground(new java.awt.Color(225, 225, 225));
+        UsernameTxtf.setToolTipText("Enter username here");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 2;
@@ -143,7 +143,7 @@ public class LoginUI extends javax.swing.JFrame {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(12, 6, 0, 0);
-        getContentPane().add(UsernameTextFld, gridBagConstraints);
+        getContentPane().add(UsernameTxtf, gridBagConstraints);
 
         UserPasswordFld.setBackground(new java.awt.Color(50, 50, 50));
         UserPasswordFld.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -219,7 +219,7 @@ public class LoginUI extends javax.swing.JFrame {
 
     private void CreateAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CreateAccountBtnActionPerformed
         // Stores the common data
-        String username = UsernameTextFld.getText();
+        String username = UsernameTxtf.getText();
         char [] password = UserPasswordFld.getPassword();
         
         /* Checks whether this is the first user for this instance and creates 
@@ -283,7 +283,7 @@ public class LoginUI extends javax.swing.JFrame {
 
     private void LogInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogInBtnActionPerformed
         // Attempts to log the user in
-        String username = UsernameTextFld.getText();
+        String username = UsernameTxtf.getText();
         String loginStatus = loginUser(username
                 , String.valueOf(UserPasswordFld.getPassword()));
         accountHandler(loginStatus, username);
@@ -308,6 +308,8 @@ public class LoginUI extends javax.swing.JFrame {
        the global message sender to send an appropriate message */
     private void accountHandler(String result, String username) {
         switch (result) {
+            case "Member; new":
+                main.Utilities.messageSender("Successful", rootPane);
             case "Member" :
                 MemberUI memberUI = new MemberUI(username);
                 
@@ -348,6 +350,8 @@ public class LoginUI extends javax.swing.JFrame {
                 memberUI.setVisible(true);
                 this.dispose();
                 break;
+            case "Librarian; new":
+                main.Utilities.messageSender("Successful", rootPane);
             case "Librarian" :
                 LibrarianUI librarianUI = new LibrarianUI(username);
                 
@@ -424,6 +428,6 @@ public class LoginUI extends javax.swing.JFrame {
     private javax.swing.JLabel PasswordLbl;
     private javax.swing.JPasswordField UserPasswordFld;
     private javax.swing.JLabel UsernameLbl;
-    private javax.swing.JTextField UsernameTextFld;
+    private javax.swing.JTextField UsernameTxtf;
     // End of variables declaration//GEN-END:variables
 }

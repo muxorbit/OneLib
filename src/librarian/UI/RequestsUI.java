@@ -58,10 +58,10 @@ public class RequestsUI extends javax.swing.JFrame {
         this.username = username;
         
         // Enables the addition of new rows to the table by getting its model
-        table = (DefaultTableModel) RequestsTable.getModel();
+        table = (DefaultTableModel) RequestsTbl.getModel();
         
         // Makes sure the table fills up all the space available to it
-        RequestsTable.setFillsViewportHeight(true);
+        RequestsTbl.setFillsViewportHeight(true);
         updateRequestTableUI();
     }
 
@@ -76,7 +76,7 @@ public class RequestsUI extends javax.swing.JFrame {
         java.awt.GridBagConstraints gridBagConstraints;
 
         TitleLbl = new javax.swing.JLabel();
-        backBtn = new javax.swing.JButton();
+        BackBtn = new javax.swing.JButton();
         HelpBtn = new javax.swing.JButton();
         AddRequestBtn = new javax.swing.JButton();
         EditRequestBtn = new javax.swing.JButton();
@@ -85,7 +85,7 @@ public class RequestsUI extends javax.swing.JFrame {
         SearchBtn = new javax.swing.JButton();
         SearchBarTxtf = new javax.swing.JTextField();
         RequestsScrPn = new javax.swing.JScrollPane();
-        RequestsTable = new javax.swing.JTable();
+        RequestsTbl = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("OneLib - Requests");
@@ -104,14 +104,14 @@ public class RequestsUI extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 6, 0, 0);
         getContentPane().add(TitleLbl, gridBagConstraints);
 
-        backBtn.setBackground(new java.awt.Color(50, 50, 50));
-        backBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        backBtn.setForeground(new java.awt.Color(225, 225, 225));
-        backBtn.setText("Back");
-        backBtn.setToolTipText("Goes back to the previous page");
-        backBtn.addActionListener(new java.awt.event.ActionListener() {
+        BackBtn.setBackground(new java.awt.Color(50, 50, 50));
+        BackBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        BackBtn.setForeground(new java.awt.Color(225, 225, 225));
+        BackBtn.setText("Back");
+        BackBtn.setToolTipText("Goes back to the previous page");
+        BackBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                backBtnActionPerformed(evt);
+                BackBtnActionPerformed(evt);
             }
         });
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -120,7 +120,7 @@ public class RequestsUI extends javax.swing.JFrame {
         gridBagConstraints.gridwidth = 3;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LAST_LINE_END;
         gridBagConstraints.insets = new java.awt.Insets(0, 6, 0, 41);
-        getContentPane().add(backBtn, gridBagConstraints);
+        getContentPane().add(BackBtn, gridBagConstraints);
 
         HelpBtn.setBackground(new java.awt.Color(50, 50, 50));
         HelpBtn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
@@ -248,10 +248,10 @@ public class RequestsUI extends javax.swing.JFrame {
         RequestsScrPn.setForeground(new java.awt.Color(225, 225, 225));
         RequestsScrPn.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
 
-        RequestsTable.setBackground(new java.awt.Color(50, 50, 50));
-        RequestsTable.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
-        RequestsTable.setForeground(new java.awt.Color(225, 225, 225));
-        RequestsTable.setModel(new javax.swing.table.DefaultTableModel(
+        RequestsTbl.setBackground(new java.awt.Color(50, 50, 50));
+        RequestsTbl.setFont(new java.awt.Font("Segoe UI Variable", 0, 12)); // NOI18N
+        RequestsTbl.setForeground(new java.awt.Color(225, 225, 225));
+        RequestsTbl.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
@@ -274,12 +274,12 @@ public class RequestsUI extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        RequestsTable.setToolTipText("Table of all the books requested at the library and their data.");
-        RequestsTable.setPreferredSize(null);
-        RequestsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        RequestsTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        RequestsTable.getTableHeader().setReorderingAllowed(false);
-        RequestsScrPn.setViewportView(RequestsTable);
+        RequestsTbl.setToolTipText("Table of all the books requested at the library and their data.");
+        RequestsTbl.setPreferredSize(null);
+        RequestsTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        RequestsTbl.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        RequestsTbl.getTableHeader().setReorderingAllowed(false);
+        RequestsScrPn.setViewportView(RequestsTbl);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -295,7 +295,7 @@ public class RequestsUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
+    private void BackBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BackBtnActionPerformed
         // Goes back to LibrarianUI
         LibrarianUI librarianUI = new LibrarianUI(username);
         
@@ -319,7 +319,7 @@ public class RequestsUI extends javax.swing.JFrame {
         
         librarianUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_backBtnActionPerformed
+    }//GEN-LAST:event_BackBtnActionPerformed
 
     private void HelpBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_HelpBtnActionPerformed
         // Shows a help message
@@ -369,7 +369,7 @@ public class RequestsUI extends javax.swing.JFrame {
 
     private void ResetRequestsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResetRequestsBtnActionPerformed
         // Prepares the message text for the confirmation dialog
-        String message = "Are you sure you want to delete all of the Requests?";
+        String message = "Are you sure you want to delete all of the requests?";
         
         /* Shows the user the confirmation dialog message and stores what the 
            user pressed */
@@ -410,7 +410,7 @@ public class RequestsUI extends javax.swing.JFrame {
     private void EditRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditRequestBtnActionPerformed
         /* Checks if a Request is selected, if not disables btns, leaves method
            & tells user that it was an invalid seleciton */
-        if (RequestsTable.getSelectedRow() < 0) {
+        if (RequestsTbl.getSelectedRow() < 0) {
            ISBNSelected = "";
            updateBtns(false);
            messageSender("Invalid; The selection in the table");
@@ -452,7 +452,7 @@ public class RequestsUI extends javax.swing.JFrame {
     private void RemoveRequestBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemoveRequestBtnActionPerformed
         /* Checks if a Request is selected, if not disables btns, leaves method
            & tells user that it was an invalid seleciton */
-        if (RequestsTable.getSelectedRow() < 0) {
+        if (RequestsTbl.getSelectedRow() < 0) {
            ISBNSelected = "";
            updateBtns(false);
            messageSender("Invalid; The selection in the table");
@@ -480,7 +480,7 @@ public class RequestsUI extends javax.swing.JFrame {
     // What to do when there is a change in selection in the table
     private void requestsTableSelectionChanged() {
         // Gets which row was selected
-        int selectedRow = RequestsTable.getSelectedRow();
+        int selectedRow = RequestsTbl.getSelectedRow();
         
         // Makes sure that it is a valid selection
         if (selectedRow >= 0) {
@@ -528,7 +528,7 @@ public class RequestsUI extends javax.swing.JFrame {
         /* Adds a listener for when something is selected in the table
            and then sets it so that when the something is selected the
            requestsTalbeSelectionChanged method runs */
-        ListSelectionModel cellSelectionModel = RequestsTable.getSelectionModel();
+        ListSelectionModel cellSelectionModel = RequestsTbl.getSelectionModel();
         cellSelectionModel.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION);
         
@@ -594,15 +594,15 @@ public class RequestsUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton AddRequestBtn;
+    private javax.swing.JButton BackBtn;
     private javax.swing.JButton EditRequestBtn;
     private javax.swing.JButton HelpBtn;
     private javax.swing.JButton RemoveRequestBtn;
     private javax.swing.JScrollPane RequestsScrPn;
-    private javax.swing.JTable RequestsTable;
+    private javax.swing.JTable RequestsTbl;
     private javax.swing.JButton ResetRequestsBtn;
     private javax.swing.JTextField SearchBarTxtf;
     private javax.swing.JButton SearchBtn;
     private javax.swing.JLabel TitleLbl;
-    private javax.swing.JButton backBtn;
     // End of variables declaration//GEN-END:variables
 }
