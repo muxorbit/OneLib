@@ -26,7 +26,7 @@ import member.Member;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class ManageUsersUI extends javax.swing.JFrame {
 

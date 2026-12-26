@@ -12,7 +12,7 @@ import obj.*;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  * This class stores the methods that are most commonly used across a lot of 
  * different classes

@@ -16,7 +16,7 @@ import static main.Utilities.violationChecker;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  * Back-end of ManageAccountUI
  */

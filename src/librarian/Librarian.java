@@ -2,7 +2,7 @@ package librarian;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  */
 

@@ -13,7 +13,7 @@ import static member.backEnd.ManageAccount.*;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class ManageAccountUI extends javax.swing.JFrame {
 

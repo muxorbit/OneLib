@@ -11,7 +11,7 @@ import static main.Utilities.stringToArray;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class StatisticsUI extends javax.swing.JFrame {
 

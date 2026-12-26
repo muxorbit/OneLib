@@ -14,7 +14,7 @@ import static main.Utilities.OUTPUTFORMATTER;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * IT PAT - OneLib
  */
 

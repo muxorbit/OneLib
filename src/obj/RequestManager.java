@@ -6,7 +6,7 @@ import static main.Utilities.bookManager;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  */
 

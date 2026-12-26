@@ -9,7 +9,7 @@ import static main.Utilities.checkQuery;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class HistoryUI extends javax.swing.JFrame {
 

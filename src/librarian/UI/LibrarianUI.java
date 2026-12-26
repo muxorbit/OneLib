@@ -12,7 +12,7 @@ import static main.Utilities.messageSender;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class LibrarianUI extends javax.swing.JFrame {
     

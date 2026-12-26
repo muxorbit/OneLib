@@ -15,7 +15,7 @@ Everybody can contribute to this project, whether it's adding a feature to the s
 # Basic Rules
 ### Expectations:
 
-* Follow the [Code of Conduct](https://github.com/Djkcool/OneLib/blob/main/CODE_OF_CONDUCT.md).
+* Follow the [Code of Conduct](https://github.com/muxorbit/OneLib/blob/main/CODE_OF_CONDUCT.md).
 * Create issues for any major changes and improvements that you wish to make. Discuss things openly and get community feedback.
 * Keep feature versions as small as possible, preferably one new feature per version.
 * Write clean, readable and effecient code.
@@ -40,7 +40,7 @@ There are some really good resources for first time contributors such as:
 
 # How to report a bug
 ### Security disclosures:
-If you find a security vulnerability, do **NOT** open an issue. Contact @djkcool on Discord instead.
+If you find a security vulnerability, do **NOT** open an issue. Contact @muxorbit on Discord instead.
 
 In order to determine whether you are dealing with a security vulnerability, ask yourself these two questions:
 * Can I access something that's not mine, or something I shouldn't have access to?

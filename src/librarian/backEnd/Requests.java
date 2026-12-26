@@ -9,7 +9,7 @@ import obj.Request;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  * Back-end of the RequestsUI front-end class
  */

@@ -10,7 +10,7 @@ import static member.backEnd.StatsAndHistory.*;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class StatsAndHistoryUI extends javax.swing.JFrame {
 

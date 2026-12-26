@@ -19,7 +19,7 @@ import obj.Book;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class ManageBooksUI extends javax.swing.JFrame {
 

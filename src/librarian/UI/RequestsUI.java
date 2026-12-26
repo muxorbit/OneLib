@@ -18,7 +18,7 @@ import obj.Request;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class RequestsUI extends javax.swing.JFrame {
 

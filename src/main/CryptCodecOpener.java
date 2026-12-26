@@ -9,7 +9,7 @@ import com.healthmarketscience.jackcess.DatabaseBuilder;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  */
 

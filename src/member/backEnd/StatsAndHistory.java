@@ -13,7 +13,7 @@ import obj.HistoryEntry;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  * Back-end of StatsAndHistoryUI
  */

@@ -9,7 +9,7 @@ import static obj.BookManager.buildBookTableEntry;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  */
 

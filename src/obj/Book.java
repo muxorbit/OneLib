@@ -4,7 +4,7 @@ import static main.Utilities.getDueDate;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  */
 

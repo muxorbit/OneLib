@@ -15,7 +15,7 @@ import static main.Utilities.localDateTimeToDate;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class LoginUI extends javax.swing.JFrame {
 

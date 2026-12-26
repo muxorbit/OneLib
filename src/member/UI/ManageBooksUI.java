@@ -14,7 +14,7 @@ import static member.backEnd.ManageBooks.*;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class ManageBooksUI extends javax.swing.JFrame {
 

@@ -7,7 +7,7 @@ import com.password4j.types.Argon2;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  * OneLib
  * This is a separate class because it is used with Members and Librarians so to
  * avoid duplication

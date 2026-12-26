@@ -9,7 +9,7 @@ import static member.backEnd.MemberBE.updateNotifications;
 
 /**
  *
- * @author Djkcool
+ * @author muxorbit
  */
 public class MemberUI extends javax.swing.JFrame {
 
